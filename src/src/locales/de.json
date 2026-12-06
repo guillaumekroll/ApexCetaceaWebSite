@@ -1,0 +1,562 @@
+{
+  "nav": {
+    "links": {
+      "expeditions": "Expeditionen",
+      "research": "Forschung",
+      "observation": "Beobachtungsgebiet",
+      "rescue": "Rettung",
+      "education": "Bildung",
+      "whatsOn": "Aktuelles",
+      "booking": "Buchen",
+      "contact": "Kontakt"
+    },
+    "cta": "Jetzt buchen",
+    "lang": { "fr": "FR", "en": "EN", "es": "ES", "de": "DE" }
+  },
+
+  "home": {
+    "hero": {
+      "title": "Vollständige Immersion in die Welt der Wale",
+      "subtitle": "Begeben Sie sich auf eine verantwortungsvolle Expedition, um die Delfine und Wale des Gouf de Capbreton zu treffen und an unserer wissenschaftlichen Forschung teilzunehmen",
+      "ctaPrimary": "Eine Expedition buchen",
+      "ctaSecondary": "Mehr erfahren",
+      "scroll": "Entdecken"
+    },
+    "stats": {
+      "label": "Schlüsselzahlen",
+      "members": { "value": "20", "label": "aktive Mitglieder" },
+      "animals": { "value": "+600", "label": "identifizierte Tiere" },
+      "rescues": { "value": "25", "label": "Rettungen" },
+      "species": { "value": "17", "label": "beobachtete Arten" }
+    },
+    "pillars": {
+      "label": "Unser Zielen",
+      "title": "4 Aktionssäulen",
+      "observation": {
+        "title": "Beobachtungsexpeditionen",
+        "text": "Beobachten, lernen und erleben Sie eine bereichernde Erfahrung in der Welt der Wale und anderer Meerestiere.",
+        "cta": "Mehr erfahren"
+      },
+      "research": {
+        "title": "Wissenschaftliche Forschung",
+        "text": "Kartierung und Bewegungsstudien, passive Akustik, Fotoidentifikation und Verhaltensüberwachung von Walpopulationen.",
+        "cta": "Mehr erfahren"
+      },
+      "rescue": {
+        "title": "Rettung",
+        "text": "Einsätze eines zertifizierten Teams mit Spezialausrüstung. Eine der wenigen Strukturen, die an der französischen Küste eingreifen darf.",
+        "cta": "Mehr erfahren"
+      },
+      "education": {
+        "title": "Bildung & Sensibilisierung",
+        "text": "Feldeinsätze und Bildungsprogramme zur Sensibilisierung der Öffentlichkeit, Schulen und Fachleute für Wale und ihren Schutz.",
+        "cta": "Mehr erfahren"
+      }
+    },
+    "ctaBanner": {
+      "label": "Expeditionen",
+      "title": "An einer Expedition teilnehmen",
+      "text": "Ein einzigartiges Erlebnis im Herzen des Gouf de Capbreton. An Bord unseres Forschungsschiffs, beim Treffen mit Delfinen und Walen.",
+      "cta": "Meinen Platz buchen",
+      "ctaGift": "Einen Gutschein verschenken"
+    },
+    "quote": {
+      "text": "Wale zu schützen bedeutet, ein lebenswichtiges Glied der marinen Biodiversität zu bewahren und zum Überleben der Ozeane und damit der Menschheit beizutragen.",
+      "author": "Clément Brouste",
+      "role": "Gründer und Direktor"
+    }
+  },
+
+  "expeditions": {
+    "hero": {
+      "title": "Unsere Expeditionen auf See",
+      "subtitle": "Beobachten, lernen und erleben Sie eine bereichernde Erfahrung in vollständiger Immersion in der Welt der Wale und anderer Meerestiere."
+    },
+    "intro": "Nehmen Sie an wissenschaftlichen Forschungsexpeditionen teil",
+    "steps": {
+      "label": "Wie es funktioniert",
+      "title": "Eine Expedition an Bord des Pilot Whale",
+      "items": [
+        {
+          "id": "boarding",
+          "title": "Einschiffung",
+          "text": "Wir begrüßen Sie im Apex Cetacea Zentrum im Hafen von Capbreton zu einer kurzen Vorstellung der Besatzung, Sicherheitseinweisung und Überblick der Fahrt. Einmal an Bord unseres Forschungsschiffs \"der Pilot Whale\", steuern wir die wichtigsten Walbeobachtungsgebiete an."
+        },
+        {
+          "id": "navigation",
+          "title": "Navigation",
+          "text": "Während der gesamten Fahrt beobachten wir den Horizont und diskutieren das Meeresleben, die Dynamik der Walgruppen und die idealen Bedingungen, um ihnen zu nähern, ohne sie zu stören. Jede Expedition ist anders: Wir passen uns dem Verhalten der Tiere und den aktuellen Bedingungen an. Bei jeder Fahrt sind Sie aktive Teilnehmer unserer Forschung und können lernen und zur wissenschaftlichen Datenerfassung beitragen."
+        },
+        {
+          "id": "immersion",
+          "title": "Immersion (wenn die Bedingungen es erlauben)",
+          "text": "Im Rahmen unserer wissenschaftlichen Datenerhebung werden Sie bei einer Immersion ausgerüstet und können die Tiere in ihrer natürlichen Umgebung beobachten. Immersionen sind passiv und nicht systematisch. Sie finden nur statt, wenn die Bedingungen stimmen und im Rahmen unserer Studie. Die von Natur aus neugierigen und verspielten Tiere entscheiden selbst, ob sie sich nähern und interagieren. Unsere Mission ist es, uns ständig ihrem Verhalten und ihren Wünschen anzupassen und dabei stets ihr Wohlbefinden in den Vordergrund zu stellen."
+        },
+        {
+          "id": "education",
+          "title": "Bildung",
+          "text": "Während der Fahrt teilen wir unser Wissen über die angetroffenen Arten, die Walbiologie, Naturschutzfragen und unsere besten Praktiken zur Minimierung unserer Auswirkungen auf ihren Lebensraum. Zurück am Steg werden Sie zu einer pädagogischen Sitzung von etwa vierzig Minuten eingeladen."
+        }
+      ]
+    },
+    "practical": {
+      "title": "Praktische Informationen",
+      "duration": {
+        "title": "Dauer",
+        "text": "Zwischen 4 und 6 Stunden, je nach Bedingungen und dem Tempo der Begegnungen mit Arten."
+      },
+      "equipment": {
+        "title": "Ausrüstung",
+        "items": [
+          "Neoprenanzug, Flossen, Maske und Schnorchel bei Immersion gestellt",
+          "Badeanzug, Handtuch, Sonnenschutz und Windjacke mitbringen",
+          "Persönliche Kameraausrüstung erlaubt"
+        ]
+      },
+      "pricing": {
+        "title": "Preis",
+        "items": [
+          "199 € pro Person",
+          "Privatcharterfahrt / private Fahrt: auf Anfrage"
+        ]
+      },
+      "capacity": {
+        "title": "Teilnehmerzahl",
+        "text": "Maximal 10 Passagiere an Bord"
+      }
+    },
+    "team": {
+      "title": "Unser Team",
+      "subtitle": "Ein leidenschaftliches und erfahrenes Team",
+      "text": "Unser wissenschaftliches Team engagiert sich für den Schutz der Wale. Ihr Ansatz verbindet wissenschaftliche Kompetenz, Respekt vor den Tieren und Leidenschaft für das Teilen.",
+      "members": [
+        {
+          "name": "Clément",
+          "role": "Comportementaliste animalier & Skipper",
+          "bio": "Comportementaliste animalier avec plus de 15 ans d'expériences auprès des cétacés.",
+          "photo": "/images/team-clement.jpg"
+        },
+        {
+          "name": "Leyna",
+          "role": "Skipper",
+          "bio": "Skipper spécialisée dans l'approche de mammifère marins.",
+          "photo": "/images/team-leyna.jpg"
+        },
+        {
+          "name": "Ella",
+          "role": "Biologiste marine",
+          "bio": "Diplomée spécialisée dans les aires marines protégées et les mammifères marins.",
+          "photo": "/images/team-ella.jpg"
+        }
+      ]
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "Was passiert, wenn Wetter oder Seebedingungen die Expedition nicht erlauben?",
+          "a": "Die Expedition wird am Vorabend um 18 Uhr bestätigt. Falls die Bedingungen die Fahrt nicht erlauben, werden Sie umgebucht oder erstattet."
+        },
+        {
+          "q": "Was passiert, wenn die Bedingungen keine Immersion erlauben?",
+          "a": "Sicherheit und Tierwohl haben immer Vorrang. Falls eine Immersion nicht möglich ist, wird die Fahrt im Beobachtungsmodus fortgesetzt: Sie genießen ein reiches, lehrreiches und respektvolles Erlebnis."
+        },
+        {
+          "q": "Was passiert, wenn wir keine Wale sehen?",
+          "a": "Die Natur bleibt unberechenbar. Unsere Erkundungsgebiete sind reich an Meeresleben, aber kein Treffen kann garantiert werden. Wir tun immer unser Bestes, Tiere zu finden, ohne sie je zu stören. Falls wir keine Wale sehen, laden wir Sie zu einer anderen Expedition ein."
+        },
+        {
+          "q": "Sind Expeditionen für Kinder geeignet?",
+          "a": "Ja, ab 5-6 Jahren, da die Expedition lang sein kann. Aus Sicherheitsgründen kann die Immersion Erwachsenen oder wassersicheren Kindern vorbehalten sein."
+        }
+      ]
+    },
+    "cta": "Meinen Platz buchen",
+    "ctaGift": "Eine Expedition verschenken",
+    "booking": {
+      "title": "Buchen",
+      "subtitle": "Kontaktieren Sie uns, um Ihren Platz zu reservieren",
+      "price": "199 €",
+      "priceLabel": "pro Person",
+      "phone": "+33 (0)6 10 76 28 16",
+      "email": "info@apex-cetacea.com",
+      "intro": "Füllen Sie das untenstehende Formular aus und wir melden uns innerhalb von 48 Stunden.",
+      "gift": "Eine Expedition verschenken",
+      "giftText": "Schenken Sie Ihren Lieben ein einzigartiges Erlebnis.",
+      "whatsapp": "Kontaktieren Sie uns auf WhatsApp",
+      "instagram": "Folgen Sie uns auf Instagram",
+      "contactDirect": "Direktkontakt",
+      "form": {
+        "firstname": "Vorname",
+        "lastname": "Nachname",
+        "phone": "Telefon",
+        "email": "E-Mail",
+        "date": "Bevorzugtes Datum",
+        "persons": "Anzahl Personen",
+        "message": "Nachricht (optional)",
+        "submit": "Meine Anfrage senden",
+        "success": "Ihre Anfrage wurde gesendet. Wir melden uns innerhalb von 48 Stunden.",
+        "error": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per E-Mail."
+      }
+    }
+  },
+
+  "research": {
+    "hero": { "title": "Wissenschaftliche Forschung", "subtitle": "Verstehen, um besser zu schützen" },
+    "mission": { "title": "Unsere Mission", "text": "Nützliche Daten für den Naturschutz zu produzieren, wissenschaftliches Wissen zu erweitern und zu einem respektvolleren Umgang mit den Ozeanen beizutragen." },
+    "nav": {
+      "data": "Gesammelte Daten",
+      "partners": "Partner & Beiträge",
+      "results": "Ergebnisse & Publikationen",
+      "participate": "Mitmachen"
+    },
+    "data": {
+      "title": "Gesammelte Daten",
+      "axes": [
+        { "key": "cartography", "title": "Kartierung & Routen", "text": "GPS-Datenerfassung und Abgleich mit direkten Beobachtungen zur Kartierung sensibler Zonen, Bewegungskorridore und saisonaler Variationen." },
+        { "key": "photoId", "title": "Foto-Identifikation", "text": "Erstellung und Aktualisierung von Individualkatalogen anhand natürlicher Merkmale (Rückenflossen, Flossen). Ziele: Populationsmonitoring, Bewegungsverfolgung, Gruppenidentifikation und Verhaltensanalyse." },
+        { "key": "acoustics", "title": "Akustik", "text": "Aufzeichnung und Analyse von Lautäußerungen zum Verständnis von Kommunikationsmustern, sozialer Organisation und kontextabhängigen Verhaltensweisen (Nahrungsaufnahme, Wanderung, Ruhe…)." },
+        { "key": "health", "title": "Gesundheitszustand & Verhalten", "text": "Beobachtung des körperlichen Zustands, sozialer Interaktionen, Reproduktion und Verhaltensstress. Nicht-intrusiver und 100% opportunistischer Ansatz." }
+      ]
+    },
+    "partners": {
+      "title": "Partner & Beiträge",
+      "text": "Wir arbeiten mit Universitäten, Forschungszentren, Laboren und Verbänden zusammen, die sich für die Erforschung und den Schutz von Walen einsetzen. Dank unserer Beobachtungen und der Qualität unserer Daten trägt Apex Cetacea bei zu:",
+      "contributions": [
+        "Regionalen Monitoring-Programmen",
+        "Foto-ID-Datenbanken",
+        "Akustischen Analyseprojekten",
+        "Intern und in Zusammenarbeit mit Forschern durchgeführten Arbeiten"
+      ],
+      "ctaObs": "Mehr über unser Beobachtungsgebiet erfahren",
+      "list": [
+        "Université Côte d'Azur",
+        "Université de Nantes",
+        "Université de Pau",
+        "Université de La Rochelle",
+        "Université de Bordeaux",
+        "Université des Antilles",
+        "Université de Floride",
+        "Bureau d'études Aquasearch",
+        "Association Al Lark"
+      ]
+    },
+    "results": {
+      "title": "Ergebnisse & Publikationen",
+      "publications": { "title": "Wissenschaftliche Publikationen & Mitteilungen", "items": ["Demnächst — unsere Arbeiten werden derzeit abgeschlossen"] },
+      "stats": { "title": "Schlüsselzahlen", "items": [
+        { "value": "+500", "label": "Stunden Beobachtung auf See" },
+        { "value": "+600", "label": "identifizierte Individuen" },
+        { "value": "4+", "label": "Jahre kontinuierlicher Beobachtung" },
+        { "value": "17", "label": "beobachtete Arten" }
+      ]},
+      "highlights": { "title": "Entdeckungen & bemerkenswerte Beiträge", "items": [
+        "Verfolgung residenter Großer Tümmler-Gruppen über mehrere Saisons",
+        "Seltene Verhaltensbeobachtungen: kooperative Nahrungsaufnahme, interspezifische Interaktionen",
+        "Nachweis saisonaler Variationen in der Gruppenzusammensetzung"
+      ]}
+    },
+    "contribute": {
+      "citizen": { "title": "Als Bürger beitragen", "text": "Wenn Sie an unseren Beobachtungsfahrten teilnehmen, tragen Sie bereits zur Forschung bei: jedes Foto, jede Beobachtung, jede Immersion kann zu nützlichen Daten werden." },
+      "join": { "title": "Dem Team beitreten", "intro": "Je nach aktuellem Bedarf nimmt Apex Cetacea auf:", "roles": ["Praktikanten (Meeresbiologie, Akustik, Foto-ID…)", "Freiwillige", "Forscher und Master-/Doktoranden"] },
+      "cta": { "title": "Möchten Sie sich engagieren?", "text": "Kontaktieren Sie uns, um aktuelle Möglichkeiten zu erfahren.", "ctaContact": "Kontaktieren Sie uns", "ctaBook": "Eine Expedition buchen" }
+    }
+  },
+
+  "observation": {
+    "meta": {
+      "title": "Beobachtungsgebiet | Apex Cetacea",
+      "description": "Unser Beobachtungsgebiet liegt über dem Gouf de Capbreton, einem außergewöhnlichen Unterwassercañon, der bis zu 3.500 m Tiefe reicht."
+    },
+    "hero": {
+      "title": "Beobachtungsgebiet: Der Gouf de Capbreton",
+      "subtitle": "Ein einzigartiger Forschungsstandort",
+      "description": "Unser Beobachtungsgebiet liegt über dem Gouf de Capbreton, einem außergewöhnlichen Unterwassercañon, der bis zu 3.500 m Tiefe reicht. Seine seltene Geologie konzentriert Nährstoffe und Meeresleben und schafft einen der reichsten Walhotspots Europas.",
+      "cta": "Unsere Expeditionen entdecken"
+    },
+    "why": {
+      "title": "Warum dieser Ort besonders ist",
+      "geology": {
+        "title": "Bemerkenswerte Geologie",
+        "stats": [
+          "Cañontiefe: 3.500 m",
+          "Länge: +300 km",
+          "Aufwärtsströmungen → hohe biologische Produktivität"
+        ]
+      },
+      "magnet": {
+        "title": "Ein Walmagnet",
+        "intro": "Der Gouf zieht Meeressäuger an, um:",
+        "reasons": ["Sich zu ernähren", "Zu migrieren", "Sich zu fortpflanzen, zu gebären oder auszuruhen"],
+        "result": "Ergebnis: eine außergewöhnliche Vielfalt von ~17 je nach Jahreszeit beobachteten Arten."
+      }
+    },
+    "species": {
+      "title": "Häufig beobachtete Arten",
+      "items": [
+        { "name": "Gemeiner Delfin", "frequency": "Häufig" },
+        { "name": "Streifendelfin", "frequency": "Häufig" },
+        { "name": "Großer Tümmler", "frequency": "Regelmäßig" },
+        { "name": "Langflossen-Grindwal", "frequency": "Regelmäßig" },
+        { "name": "Andere Zugarten", "frequency": "Saisonal" }
+      ]
+    },
+    "science": {
+      "title": "Ein wertvolles Forschungsfeld",
+      "intro": "Der Gouf bietet:",
+      "items": [
+        "Regelmäßige Beobachtungen",
+        "Langzeitmonitoring",
+        "Privilegierter Zugang für Akustik, Foto-Identifikation und Geolokalisierung"
+      ],
+      "text": "Die gesammelten Daten nähren unsere wissenschaftlichen Kooperationen und vertiefen das Verständnis lokaler Populationen.",
+      "cta": "Eine Expedition buchen"
+    }
+  },
+
+  "rescue": {
+    "meta": {
+      "title": "Meeresrettung | Apex Cetacea",
+      "description": "Über Beobachtung und Forschung hinaus ist das Apex Cetacea Team ausgebildet, zertifiziert und bereit, bei in Not geratenen Meerestieren einzugreifen."
+    },
+    "hero": {
+      "title": "Meeresrettung",
+      "subtitle": "Unser Engagement: eingreifen, schützen, retten",
+      "description": "Über Beobachtung und Forschung hinaus ist das Apex Cetacea Team ausgebildet, zertifiziert und bereit, bei in Not geratenen Meerestieren einzugreifen.",
+      "cta": "Unsere Aktionen entdecken"
+    },
+    "stats": {
+      "items": [
+        { "value": "26", "label": "dokumentierte Rettungen" },
+        { "value": "17", "label": "Meeresschildkröten" },
+        { "value": "6",  "label": "Wale" },
+        { "value": "3",  "label": "Robben" }
+      ]
+    },
+    "certifications": {
+      "title": "Ein zertifiziertes und anerkanntes Team",
+      "intro": "Unsere Mitglieder verfügen über mehrere wesentliche Zertifizierungen:",
+      "items": [
+        {
+          "title": "Grüne Karte \"Meeresschildkröten\" – RTMAE",
+          "text": "Offizielle Genehmigung zum Eingreifen bei Meeresschildkröten in Frankreich, ausgestellt vom Nationalen Strandings-Netzwerk."
+        },
+        {
+          "title": "Ausbildung \"Large Whale Disentanglement\" – LWDT",
+          "text": "Spezialisierte Ausbildung für die Befreiung großer Wale aus Netzen in Notsituationen."
+        },
+        {
+          "title": "BDMLR-Zertifizierungen (British Divers Marine Life Rescue)",
+          "text": "Operative Kompetenzen für den Einsatz bei gestrandeten oder verletzten Walen, Flossenfüßern in Not, Wiederaufschwimmverfahren und schnellen Gesundheitsbewertungen."
+        },
+        {
+          "title": "Aktive Zusammenarbeit mit PELAGIS",
+          "text": "Übermittlung von Strandungsdaten und Beteiligung am nationalen Überwachungsnetzwerk."
+        }
+      ],
+      "note": "Diese Ausbildungen gewährleisten, dass jeder Einsatz mit Sorgfalt, Sicherheit und Respekt gegenüber dem Tier durchgeführt wird."
+    },
+    "interventions": {
+      "title": "Bedeutende Einsätze",
+      "items": [
+        {
+          "title": "17 Unechte Karettschildkröten gerettet — Frühjahr 2024",
+          "text": "Mehrere Caretta caretta Schildkröten, unterkühlt, geschwächt oder in Schwierigkeiten, wurden aufgenommen, stabilisiert und in spezialisierte Pflegezentren transportiert. Ein regionaler Rekord und eine bedeutende Operation für unser Team."
+        },
+        {
+          "title": "Gemeiner Delphin – Juli 2023",
+          "text": "Ein Delphinus delphis in Schwierigkeiten, in einem Stück Angelschnur verfangen. Entfernung des Netzes, Gesundheitsprüfung, erfolgreiche Freilassung."
+        },
+        {
+          "title": "Beluga der Seine – August 2022",
+          "text": "Beteiligung an Überwachung, Transportlogistik und Feldeinsatz beim wissenschaftlichen Komitee. Leider überlebte das Tier trotz koordinierter Bemühungen nicht."
+        },
+        {
+          "title": "Blau-weißer Delphin – Hossegor, 2021",
+          "text": "Ein lebend gestrandeter Stenella coeruleoalba. Wiederaufschwimmen, Beurteilung, Leitung ins offene Meer und Nachverfolgung nach der Freilassung."
+        }
+      ]
+    },
+    "training": {
+      "title": "Training & Vorbereitung",
+      "intro": "Da bei einer Rettung jede Minute zählt, führen wir regelmäßige Übungen durch:",
+      "items": [
+        "Wiederaufschwimm-Simulationen",
+        "BDMLR-Training in realen Situationen",
+        "Kontinuierliche Ausbildung in Einsatzprotokollen",
+        "Arbeit mit Ausrüstung, Handhabung und Sicherheit"
+      ],
+      "text": "Diese Vorbereitung ermöglicht dem Team, schnell und effektiv einzugreifen, auch unter schwierigen Bedingungen."
+    },
+    "network": {
+      "title": "Ein wissenschaftliches und operatives Netzwerk",
+      "intro": "Unsere Arbeit ist Teil eines Ökosystems offizieller Partner:",
+      "partners": ["Observatoire Pelagis", "BDMLR – Wale & Flossenfüßer", "RTMAE – Grüne Karte Meeresschildkröten", "LWDT – Befreiung großer Wale", "Regionale Verbände und Pflegezentren"],
+      "text": "Jeder Einsatz generiert wertvolle biologische Daten, die anschließend an nationale Netzwerke weitergegeben werden, um die Forschung zu Strandungsursachen, menschlichen Einflüssen, Pathologien, Wanderungen und Langzeitstatistiken zu unterstützen."
+    },
+    "cta": "Unsere Missionen unterstützen"
+  },
+
+  "education": {
+    "meta": {
+      "title": "Bildung | Apex Cetacea",
+      "description": "Apex Cetacea sensibilisiert Jugendliche, Schüler, Erwachsene und Fachleute für den Schutz der Wale und mariner Ökosysteme."
+    },
+    "hero": {
+      "title": "Bildung und Sensibilisierung",
+      "subtitle": "Bewusstsein wecken, Wissen weitergeben",
+      "description": "Apex Cetacea entwickelt pädagogische Programme für alle Zielgruppen, um Wale, ihre Umwelt und die Herausforderungen ihres Schutzes bekannt zu machen.",
+      "cta": "Unsere Programme entdecken"
+    },
+    "actions": {
+      "title": "Unsere konkreten Programme",
+      "items": [
+        {
+          "audience": "Kinder (Kita, Grundschule)",
+          "title": "Einführung in die Meereswelt",
+          "text": "Spielerische und interaktive Workshops, um Wale, ihre Biologie und ihre Rolle im Ökosystem zu entdecken. Für die Jüngsten mit visuellen Hilfsmitteln und praktischen Aktivitäten angepasst."
+        },
+        {
+          "audience": "Schüler der Sekundarstufe",
+          "title": "Wissenschaft und Feldarbeit",
+          "text": "Unterrichtseinsätze, Exkursionen und pädagogische Immersionen. Die Schüler nehmen an unseren Forschungsprotokollen teil und verstehen die Herausforderungen des Naturschutzes."
+        },
+        {
+          "audience": "Erwachsene und Senioren",
+          "title": "Vorträge und Begegnungen",
+          "text": "Öffentliche Vorträge, Wanderausstellungen und Treffen mit unserem wissenschaftlichen Team, um das Wissen über Wale und Ozeane zu vertiefen."
+        },
+        {
+          "audience": "Fachleute",
+          "title": "Fachliche Weiterbildungen",
+          "text": "Schulungen für Fachleute im maritimen, touristischen oder Bildungsbereich: bewährte Praktiken, Vorschriften, erste Schritte bei einem in Not geratenen Tier."
+        },
+        {
+          "audience": "Unternehmen",
+          "title": "CSR-Konferenzen & Team-Building",
+          "text": "CSR-Konferenzen, private Bootscharterungen für Team-Building-Ausflüge und maßgeschneiderte Einsätze."
+        },
+        {
+          "audience": "Allgemeine Öffentlichkeit / Veranstaltungen",
+          "title": "Stände und Veranstaltungen",
+          "text": "Präsenz bei Festivals, Märkten, Weltaktionstagen… um möglichst viele Menschen zu erreichen und die Botschaft des Schutzes der Wale und mariner Umwelten zu verbreiten."
+        }
+      ]
+    },
+    "objectives": {
+      "title": "Unsere Ziele",
+      "items": [
+        "Rigoroses und zugängliches wissenschaftliches Wissen vermitteln",
+        "Empathie gegenüber Walen und marinen Umgebungen entwickeln",
+        "Neue Generationen in Naturschutzfragen ausbilden"
+      ]
+    },
+    "carousel": {
+      "title": "Nos actions en images",
+      "slides": [
+        { "src": "/images/education-carousel-1.jpg", "caption": "" },
+        { "src": "/images/education-carousel-2.jpg", "caption": "" },
+        { "src": "/images/education-carousel-3.jpg", "caption": "" },
+        { "src": "/images/education-carousel-4.jpg", "caption": "" },
+        { "src": "/images/education-carousel-5.jpg", "caption": "" },
+        { "src": "/images/education-carousel-6.jpg", "caption": "" },
+        { "src": "/images/education-carousel-7.jpg", "caption": "" },
+        { "src": "/images/education-carousel-8.jpg", "caption": "" }
+      ]
+    },
+    "cta": {
+      "title": "Möchten Sie teilnehmen oder eine Intervention beherbergen?",
+      "text": "Wir besuchen Schulen, Bibliotheken, Freizeitzentren, öffentliche Veranstaltungen und Unternehmen. Kontaktieren Sie uns, um gemeinsam ein auf Ihre Bedürfnisse zugeschnittenes Programm zu entwickeln.",
+      "email": "info@apex-cetacea.com",
+      "ctaContact": "Kontaktieren Sie uns"
+    }
+  },
+
+  "whatsOn": {
+    "hero": { "title": "Aktuelles", "subtitle": "Neueste Nachrichten und Berichte" },
+    "readMore": "Mehr lesen",
+    "backToList": "Zurück zu den Nachrichten",
+    "noArticles": "Derzeit keine Nachrichten."
+  },
+
+  "booking": {
+    "hero": { "title": "Eine Expedition buchen" },
+    "intro": "Füllen Sie das untenstehende Formular aus und wir melden uns innerhalb von 48 Stunden.",
+    "form": {
+      "firstname": "Vorname",
+      "lastname": "Nachname",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "date": "Bevorzugtes Datum",
+      "persons": "Anzahl Personen",
+      "message": "Nachricht (optional)",
+      "submit": "Meine Anfrage senden",
+      "success": "Ihre Anfrage wurde gesendet. Wir melden uns innerhalb von 48 Stunden.",
+      "error": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut oder kontaktieren Sie uns per E-Mail."
+    },
+    "gift": { "title": "Geschenkgutschein", "text": "Schenken Sie Ihren Lieben eine Apex Cetacea Expedition.", "cta": "Geschenkgutschein bestellen" },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        { "q": "Wie lange dauert eine Expedition?", "a": "Eine Expedition dauert ca. 6 Stunden." },
+        { "q": "Gibt es ein Mindestalter?", "a": "Kinder ab 6 Jahren sind willkommen, begleitet von einem Erwachsenen." },
+        { "q": "Was passiert bei schlechtem Wetter?", "a": "Die Fahrt kann je nach Wetterbedingungen abgesagt oder verschoben werden. Sie werden am Vorabend informiert." },
+        { "q": "Was soll ich mitbringen?", "a": "Warme Kleidung, rutschfeste Schuhe, Sonnenschutz und Seekrankheitsmittel falls nötig." },
+        { "q": "Wie storniere ich meine Buchung?", "a": "Stornierungen werden bis 48 Stunden vor der Fahrt akzeptiert. Danach können Gebühren anfallen." }
+      ]
+    },
+    "conditions": { "title": "Allgemeine Geschäftsbedingungen", "cta": "Bedingungen herunterladen (PDF)" }
+  },
+
+  "contact": {
+    "hero": { "title": "Kontaktieren Sie uns" },
+    "form": {
+      "firstname": "Vorname",
+      "lastname": "Nachname",
+      "email": "E-Mail",
+      "subject": "Betreff",
+      "message": "Nachricht",
+      "submit": "Senden",
+      "success": "Ihre Nachricht wurde gesendet. Vielen Dank!",
+      "error": "Ein Fehler ist aufgetreten. Bitte versuchen Sie es erneut."
+    }
+  },
+
+  "legal": { "title": "Impressum" },
+
+  "footer": {
+    "tagline": "Vollständige Immersion in die Welt der Wale",
+    "links": {
+      "title": "Navigation",
+      "expeditions": "Expeditionen",
+      "research": "Forschung",
+      "observation": "Beobachtungsgebiet",
+      "rescue": "Rettung",
+      "education": "Bildung",
+      "whatsOn": "Aktuelles",
+      "booking": "Buchen",
+      "contact": "Kontakt",
+      "legal": "Impressum"
+    },
+    "social": { "title": "Folgen Sie uns" },
+    "copyright": "© 2026 Apex Cetacea. Alle Rechte vorbehalten."
+  },
+
+  "location": {
+    "label": "Uns finden",
+    "title": "Unser Standort: Hafen von Capbreton",
+    "address": "Port de Capbreton, 40130 Capbreton, Frankreich",
+    "detail": "Apex Cetacea Zentrum — Yachthafen",
+    "openMaps": "In Google Maps öffnen",
+    "directions": "Route planen"
+  },
+
+  "common": {
+    "required": "Pflichtfeld",
+    "loading": "Laden...",
+    "back": "Zurück",
+    "learnMore": "Mehr erfahren",
+    "donate": "Spenden",
+    "bookNow": "Buchen"
+  }
+}

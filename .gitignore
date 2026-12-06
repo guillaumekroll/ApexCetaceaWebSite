@@ -1,0 +1,23 @@
+# Dépendances et build
+node_modules/
+dist/
+
+# Secrets
+.env
+.env.*
+*.pem
+*.key
+.npmrc
+
+# Visionneuse admin (jamais pushée)
+resaviewer.php
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+.agents-status.log
+
+# Matériel brut
+INFOS/

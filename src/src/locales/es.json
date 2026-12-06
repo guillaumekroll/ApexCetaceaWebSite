@@ -1,0 +1,562 @@
+{
+  "nav": {
+    "links": {
+      "expeditions": "Expediciones",
+      "research": "Investigación",
+      "observation": "Zona de Observación",
+      "rescue": "Rescate",
+      "education": "Educación",
+      "whatsOn": "Actualidad",
+      "booking": "Reservar",
+      "contact": "Contacto"
+    },
+    "cta": "Reservar ahora",
+    "lang": { "fr": "FR", "en": "EN", "es": "ES", "de": "DE" }
+  },
+
+  "home": {
+    "hero": {
+      "title": "Inmersión total en el mundo de los cetáceos",
+      "subtitle": "Embárquese en una expedición responsable al encuentro de los delfines y ballenas del Gouf de Capbreton y participe en nuestra investigación científica",
+      "ctaPrimary": "Reservar una expedición",
+      "ctaSecondary": "Más información",
+      "scroll": "Descubrir"
+    },
+    "stats": {
+      "label": "Cifras clave",
+      "members": { "value": "20", "label": "miembros activos" },
+      "animals": { "value": "+600", "label": "animales identificados" },
+      "rescues": { "value": "25", "label": "rescates" },
+      "species": { "value": "17", "label": "especies observadas" }
+    },
+    "pillars": {
+      "label": "Nuestras misiones",
+      "title": "4 pilares de acción",
+      "observation": {
+        "title": "Expediciones de observación",
+        "text": "Observe, aprenda y viva una experiencia enriquecedora en inmersión en el mundo de los cetáceos y otros animales marinos.",
+        "cta": "Más información"
+      },
+      "research": {
+        "title": "Investigación científica",
+        "text": "Cartografía y estudio de movimientos, acústica pasiva, foto-identificación y seguimiento comportamental de las poblaciones de cetáceos.",
+        "cta": "Más información"
+      },
+      "rescue": {
+        "title": "Rescate",
+        "text": "Intervenciones realizadas por un equipo certificado con material especializado. Una de las pocas estructuras autorizadas a intervenir en la costa francesa.",
+        "cta": "Más información"
+      },
+      "education": {
+        "title": "Educación y Sensibilización",
+        "text": "Acciones de campo y programas pedagógicos para sensibilizar al público general, colegios y profesionales sobre los cetáceos y su conservación.",
+        "cta": "Más información"
+      }
+    },
+    "ctaBanner": {
+      "label": "Expediciones",
+      "title": "Únase a una expedición",
+      "text": "Una experiencia única en el corazón del Gouf de Capbreton. A bordo de nuestro barco de investigación, al encuentro de delfines y ballenas.",
+      "cta": "Reservar mi plaza",
+      "ctaGift": "Regalar un bono"
+    },
+    "quote": {
+      "text": "Proteger a los cetáceos significa preservar un vínculo vital en la biodiversidad marina y contribuir a la supervivencia de los océanos, y por extensión, a la de la humanidad.",
+      "author": "Clément Brouste",
+      "role": "Fundador y Director"
+    }
+  },
+
+  "expeditions": {
+    "hero": {
+      "title": "Nuestras expediciones en el mar",
+      "subtitle": "Observe, aprenda y viva una experiencia enriquecedora en inmersión total en el mundo de los cetáceos y otros animales marinos."
+    },
+    "intro": "Participe en expediciones de investigación científica",
+    "steps": {
+      "label": "Cómo funciona",
+      "title": "Una expedición a bordo del Pilot Whale",
+      "items": [
+        {
+          "id": "boarding",
+          "title": "Embarque",
+          "text": "Le recibiremos en el centro Apex Cetacea en el puerto de Capbreton para una breve presentación del equipo, el briefing de seguridad y un resumen de la salida. Una vez instalados a bordo de nuestro barco de investigación \"el Pilot Whale\", nos dirigimos hacia las principales zonas de observación de cetáceos."
+        },
+        {
+          "id": "navigation",
+          "title": "Navegación",
+          "text": "A lo largo de la salida, escrutamos el horizonte y hablamos sobre la vida marina, la dinámica de los grupos de cetáceos y las condiciones ideales para acercarnos sin molestarlos. Cada expedición es diferente: nos adaptamos al comportamiento de los animales y a las condiciones del momento. En cada salida, son actores de nuestra investigación y pueden aprender y participar en la recopilación de datos científicos."
+        },
+        {
+          "id": "immersion",
+          "title": "Inmersión (si las condiciones lo permiten)",
+          "text": "En el marco de nuestra recopilación de datos científicos, si se realiza una inmersión, será equipado y podrá observar a los animales en su entorno natural. Las inmersiones son pasivas y no sistemáticas. Solo tienen lugar cuando las condiciones son favorables y en el marco de nuestro estudio. Los animales, naturalmente curiosos y juguetones, decidirán por sí mismos si se acercan e interactúan. Nuestro objetivo es adaptarnos constantemente a su comportamiento y deseos, priorizando siempre su bienestar."
+        },
+        {
+          "id": "education",
+          "title": "Educación",
+          "text": "A lo largo de la salida, compartimos nuestros conocimientos sobre las especies encontradas, la biología de los cetáceos, los retos de la conservación y nuestras mejores prácticas para minimizar nuestro impacto en su hábitat. De vuelta al muelle, se le invitará a participar en una sesión educativa de unos cuarenta minutos."
+        }
+      ]
+    },
+    "practical": {
+      "title": "Información práctica",
+      "duration": {
+        "title": "Duración",
+        "text": "Entre 4 y 6 horas, según las condiciones y el ritmo de los encuentros con las especies."
+      },
+      "equipment": {
+        "title": "Equipamiento",
+        "items": [
+          "Traje de neopreno, aletas, máscara y tubo proporcionados en caso de inmersión",
+          "Traer bañador, toalla, protector solar y cortavientos",
+          "Se permite el equipo fotográfico personal"
+        ]
+      },
+      "pricing": {
+        "title": "Precio",
+        "items": [
+          "199 € por persona",
+          "Alquiler privado / salida privada: bajo petición"
+        ]
+      },
+      "capacity": {
+        "title": "Número de participantes",
+        "text": "Máximo 10 pasajeros a bordo"
+      }
+    },
+    "team": {
+      "title": "Nuestro equipo",
+      "subtitle": "Un equipo apasionado y experimentado",
+      "text": "Nuestro equipo científico está comprometido con la protección de los cetáceos. Su enfoque combina experiencia científica, respeto por los animales y pasión por compartir.",
+      "members": [
+        {
+          "name": "Clément",
+          "role": "Comportementaliste animalier & Skipper",
+          "bio": "Comportementaliste animalier avec plus de 15 ans d'expériences auprès des cétacés.",
+          "photo": "/images/team-clement.jpg"
+        },
+        {
+          "name": "Leyna",
+          "role": "Skipper",
+          "bio": "Skipper spécialisée dans l'approche de mammifère marins.",
+          "photo": "/images/team-leyna.jpg"
+        },
+        {
+          "name": "Ella",
+          "role": "Biologiste marine",
+          "bio": "Diplomée spécialisée dans les aires marines protégées et les mammifères marins.",
+          "photo": "/images/team-ella.jpg"
+        }
+      ]
+    },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        {
+          "q": "¿Qué pasa si el tiempo o las condiciones del mar no permiten la expedición?",
+          "a": "La expedición se confirmará la víspera a las 18h. Si las condiciones no permiten la salida, se le reprogramará o se le reembolsará."
+        },
+        {
+          "q": "¿Qué pasa si las condiciones no permiten la inmersión?",
+          "a": "La seguridad y el bienestar animal siempre son prioritarios. Si la inmersión no es posible, la salida continúa en modo observación: disfrutará de una experiencia rica, educativa y respetuosa."
+        },
+        {
+          "q": "¿Qué pasa si no vemos cetáceos?",
+          "a": "La naturaleza sigue siendo imprevisible. Nuestras zonas de exploración son ricas en vida marina, pero ningún encuentro puede garantizarse. Siempre hacemos todo lo posible para encontrar animales sin molestarlos nunca. Si no vemos cetáceos, le invitaremos a otra expedición."
+        },
+        {
+          "q": "¿Las expediciones son aptas para niños?",
+          "a": "Sí, a partir de 5-6 años, ya que la expedición puede ser larga. Por razones de seguridad, la inmersión puede reservarse para adultos o niños que se sientan seguros en el agua."
+        }
+      ]
+    },
+    "cta": "Reservar mi plaza",
+    "ctaGift": "Regalar una expedición",
+    "booking": {
+      "title": "Reservar",
+      "subtitle": "Contáctenos para reservar su plaza",
+      "price": "199 €",
+      "priceLabel": "por persona",
+      "phone": "+33 (0)6 10 76 28 16",
+      "email": "info@apex-cetacea.com",
+      "intro": "Rellene el formulario a continuación y nos pondremos en contacto con usted en 48 horas.",
+      "gift": "Regalar una expedición",
+      "giftText": "Ofrezca una experiencia única a sus seres queridos.",
+      "whatsapp": "Contáctenos por WhatsApp",
+      "instagram": "Síguenos en Instagram",
+      "contactDirect": "Contacto directo",
+      "form": {
+        "firstname": "Nombre",
+        "lastname": "Apellidos",
+        "phone": "Teléfono",
+        "email": "Email",
+        "date": "Fecha preferida",
+        "persons": "Número de personas",
+        "message": "Mensaje (opcional)",
+        "submit": "Enviar mi solicitud",
+        "success": "Su solicitud ha sido enviada. Nos pondremos en contacto con usted en 48 horas.",
+        "error": "Se ha producido un error. Por favor, inténtelo de nuevo o contáctenos por email."
+      }
+    }
+  },
+
+  "research": {
+    "hero": { "title": "Investigación Científica", "subtitle": "Comprender para proteger mejor" },
+    "mission": { "title": "Nuestra misión", "text": "Producir datos útiles para la conservación, ampliar el conocimiento científico y contribuir a un enfoque más respetuoso con los océanos." },
+    "nav": {
+      "data": "Datos recopilados",
+      "partners": "Socios y contribuciones",
+      "results": "Resultados y publicaciones",
+      "participate": "Participar"
+    },
+    "data": {
+      "title": "Datos recopilados",
+      "axes": [
+        { "key": "cartography", "title": "Cartografía y trayectos", "text": "Recopilación de datos GPS cruzados con observaciones directas para cartografiar zonas sensibles, corredores de movimiento y variaciones estacionales." },
+        { "key": "photoId", "title": "Foto-identificación", "text": "Creación y actualización de catálogos individuales mediante marcas naturales (aletas dorsales, colas). Objetivos: seguimiento poblacional, estudio de movimientos, identificación de grupos y análisis conductual." },
+        { "key": "acoustics", "title": "Acústica", "text": "Grabación y análisis de vocalizaciones para comprender los patrones de comunicación, la organización social y los comportamientos según el contexto (alimentación, desplazamiento, descanso…)." },
+        { "key": "health", "title": "Estado sanitario y comportamientos", "text": "Observación de la condición física, interacciones sociales, reproducción y estrés conductual. Enfoque no intrusivo y 100% oportunista." }
+      ]
+    },
+    "partners": {
+      "title": "Socios y contribuciones",
+      "text": "Colaboramos con universidades, centros de investigación, laboratorios y asociaciones comprometidos con el conocimiento y la protección de los cetáceos. Gracias a nuestras observaciones y la calidad de nuestros datos, Apex Cetacea contribuye a:",
+      "contributions": [
+        "Programas de seguimiento regionales",
+        "Bases de datos de foto-ID",
+        "Proyectos de análisis acústico",
+        "Trabajos de investigación realizados internamente y en colaboración con investigadores"
+      ],
+      "ctaObs": "Más información sobre nuestra zona de observación",
+      "list": [
+        "Université Côte d'Azur",
+        "Université de Nantes",
+        "Université de Pau",
+        "Université de La Rochelle",
+        "Université de Bordeaux",
+        "Université des Antilles",
+        "Université de Floride",
+        "Bureau d'études Aquasearch",
+        "Association Al Lark"
+      ]
+    },
+    "results": {
+      "title": "Resultados y publicaciones",
+      "publications": { "title": "Publicaciones / comunicaciones científicas", "items": ["Próximamente — nuestros trabajos están en fase de finalización"] },
+      "stats": { "title": "Datos clave", "items": [
+        { "value": "+500", "label": "horas de observación en el mar" },
+        { "value": "+600", "label": "individuos identificados" },
+        { "value": "4+", "label": "años de observación continua" },
+        { "value": "17", "label": "especies observadas" }
+      ]},
+      "highlights": { "title": "Descubrimientos y contribuciones destacadas", "items": [
+        "Seguimiento de grupos residentes de delfines mulares durante varias temporadas",
+        "Observaciones conductuales raras: alimentación cooperativa, interacciones interespecíficas",
+        "Evidencia de variaciones estacionales en la composición de los grupos"
+      ]}
+    },
+    "contribute": {
+      "citizen": { "title": "Contribuir como ciudadano", "text": "Si participa en nuestras salidas de observación, ya está contribuyendo a la investigación: cada foto, cada observación, cada inmersión puede convertirse en un dato útil." },
+      "join": { "title": "Unirse al equipo", "intro": "Según las necesidades actuales, Apex Cetacea acoge:", "roles": ["Becarios (biología marina, acústica, foto-ID…)", "Voluntarios", "Investigadores y estudiantes de máster/doctorado"] },
+      "cta": { "title": "¿Quiere participar?", "text": "Contáctenos para conocer las oportunidades actuales.", "ctaContact": "Contáctenos", "ctaBook": "Reservar una expedición" }
+    }
+  },
+
+  "observation": {
+    "meta": {
+      "title": "Zona de Observación | Apex Cetacea",
+      "description": "Nuestra zona de observación se sitúa sobre el Gouf de Capbreton, un excepcional cañón submarino que se hunde hasta los 3.500 m de profundidad."
+    },
+    "hero": {
+      "title": "Zona de Observación: El Gouf de Capbreton",
+      "subtitle": "Un sitio de estudio único",
+      "description": "Nuestra zona de observación se sitúa sobre el Gouf de Capbreton, un excepcional cañón submarino que se hunde hasta los 3.500 m. Su geología concentra nutrientes y vida marina, creando uno de los puntos más ricos de cetáceos de Europa.",
+      "cta": "Descubrir nuestras expediciones"
+    },
+    "why": {
+      "title": "Por qué este lugar es especial",
+      "geology": {
+        "title": "Una geología notable",
+        "stats": [
+          "Profundidad del cañón: 3.500 m",
+          "Longitud: +300 km",
+          "Corrientes ascendentes → alta productividad biológica"
+        ]
+      },
+      "magnet": {
+        "title": "Un imán para cetáceos",
+        "intro": "El Gouf atrae a mamíferos marinos para:",
+        "reasons": ["Alimentarse", "Migrar", "Reproducirse, dar a luz o descansar"],
+        "result": "Resultado: una diversidad excepcional de ~17 especies observadas según la temporada."
+      }
+    },
+    "species": {
+      "title": "Especies observadas frecuentemente",
+      "items": [
+        { "name": "Delfín común", "frequency": "Frecuente" },
+        { "name": "Delfín listado", "frequency": "Frecuente" },
+        { "name": "Delfín mular", "frequency": "Regular" },
+        { "name": "Calderón común", "frequency": "Regular" },
+        { "name": "Otras especies migratorias", "frequency": "Estacional" }
+      ]
+    },
+    "science": {
+      "title": "Un terreno valioso para la ciencia",
+      "intro": "El Gouf ofrece:",
+      "items": [
+        "Observaciones regulares",
+        "Seguimiento a largo plazo",
+        "Acceso privilegiado para acústica, foto-identificación y geolocalización"
+      ],
+      "text": "Los datos recopilados alimentan nuestras colaboraciones científicas y profundizan la comprensión de las poblaciones locales.",
+      "cta": "Reservar una expedición"
+    }
+  },
+
+  "rescue": {
+    "meta": {
+      "title": "Rescate marino | Apex Cetacea",
+      "description": "Más allá de la observación y la investigación, el equipo Apex Cetacea está formado, certificado y movilizado para intervenir en favor de animales marinos en peligro."
+    },
+    "hero": {
+      "title": "Rescate marino",
+      "subtitle": "Nuestro compromiso: intervenir, proteger, salvar",
+      "description": "Más allá de la observación y la investigación, el equipo Apex Cetacea está formado, certificado y movilizado para intervenir en favor de animales marinos en peligro.",
+      "cta": "Descubrir nuestras acciones"
+    },
+    "stats": {
+      "items": [
+        { "value": "26", "label": "rescates registrados" },
+        { "value": "17", "label": "tortugas marinas" },
+        { "value": "6",  "label": "cetáceos" },
+        { "value": "3",  "label": "focas" }
+      ]
+    },
+    "certifications": {
+      "title": "Un equipo certificado y reconocido",
+      "intro": "Nuestros miembros cuentan con varias certificaciones esenciales:",
+      "items": [
+        {
+          "title": "Tarjeta verde \"Tortugas marinas\" – RTMAE",
+          "text": "Autorización oficial para intervenir en tortugas marinas en Francia, expedida por la Red Nacional de Varamientos."
+        },
+        {
+          "title": "Formación \"Large Whale Disentanglement\" – LWDT",
+          "text": "Formación especializada en el desenredo de grandes cetáceos en situaciones de emergencia."
+        },
+        {
+          "title": "Certificaciones BDMLR (British Divers Marine Life Rescue)",
+          "text": "Competencias operativas para intervenir en cetáceos varados o heridos, pinnípedos en peligro, procedimientos de reflotamiento y evaluaciones sanitarias rápidas."
+        },
+        {
+          "title": "Colaboración activa con PELAGIS",
+          "text": "Transmisión de datos de varamientos y participación en la red nacional de seguimiento."
+        }
+      ],
+      "note": "Estas formaciones garantizan que cada intervención se lleve a cabo con rigor, seguridad y respeto hacia el animal."
+    },
+    "interventions": {
+      "title": "Intervenciones destacadas",
+      "items": [
+        {
+          "title": "17 tortugas Caouanne rescatadas — primavera 2024",
+          "text": "Varias tortugas Caretta caretta, hipotérmicas, debilitadas o en dificultad fueron recogidas, estabilizadas y transferidas a centros de cuidados especializados. Un récord regional y una operación mayor para nuestro equipo."
+        },
+        {
+          "title": "Delfín común – julio 2023",
+          "text": "Un Delphinus delphis en dificultad, enredado en un trozo de línea de pesca. Retirada de la red, verificación sanitaria, liberación exitosa."
+        },
+        {
+          "title": "Beluga del Sena – agosto 2022",
+          "text": "Participación en el seguimiento, la logística de transporte y la experiencia de campo junto al comité científico. Lamentablemente, el individuo no sobrevivió a pesar de los esfuerzos coordinados."
+        },
+        {
+          "title": "Delfín listado – Hossegor, 2021",
+          "text": "Un Stenella coeruleoalba varado vivo. Reflotamiento, evaluación, guía hacia mar abierto y seguimiento post-liberación."
+        }
+      ]
+    },
+    "training": {
+      "title": "Entrenamientos y preparación",
+      "intro": "Porque cada minuto cuenta en un rescate, realizamos ejercicios regulares:",
+      "items": [
+        "Simulaciones de reflotamiento",
+        "Entrenamientos BDMLR en situación real",
+        "Formación continua en protocolos de intervención",
+        "Trabajo con equipos, manejo y seguridad"
+      ],
+      "text": "Esta preparación permite al equipo intervenir rápida y eficazmente, incluso en condiciones difíciles."
+    },
+    "network": {
+      "title": "Una red científica y operacional",
+      "intro": "Nuestro trabajo se inscribe en un ecosistema de socios oficiales:",
+      "partners": ["Observatoire Pelagis", "BDMLR – cetáceos y pinnípedos", "RTMAE – tarjeta verde tortugas marinas", "LWDT – desenredo de grandes cetáceos", "Asociaciones y centros de cuidados regionales"],
+      "text": "Cada intervención genera datos biológicos valiosos, transmitidos después a las redes nacionales para alimentar la investigación sobre las causas de varamientos, impactos humanos, patologías, migraciones y estadísticas a largo plazo."
+    },
+    "cta": "Apoyar nuestras misiones"
+  },
+
+  "education": {
+    "meta": {
+      "title": "Educación | Apex Cetacea",
+      "description": "Apex Cetacea sensibiliza a jóvenes, escolares, adultos y profesionales sobre la protección de los cetáceos y los ecosistemas marinos."
+    },
+    "hero": {
+      "title": "Educación y Sensibilización",
+      "subtitle": "Despertar conciencias, transmitir conocimiento",
+      "description": "Apex Cetacea desarrolla programas pedagógicos adaptados a todos los públicos para dar a conocer los cetáceos, su entorno y los retos de su protección.",
+      "cta": "Descubrir nuestros programas"
+    },
+    "actions": {
+      "title": "Nuestros programas concretos",
+      "items": [
+        {
+          "audience": "Niños (infantil, primaria)",
+          "title": "Introducción al mundo marino",
+          "text": "Talleres lúdicos e interactivos para descubrir los cetáceos, su biología y su papel en el ecosistema. Adaptados a los más pequeños con apoyos visuales y actividades manipulativas."
+        },
+        {
+          "audience": "Alumnos de secundaria",
+          "title": "Ciencia y trabajo de campo",
+          "text": "Intervenciones en clase, salidas de campo e inmersiones pedagógicas. Los alumnos participan en nuestros protocolos de investigación y comprenden los retos de la conservación."
+        },
+        {
+          "audience": "Adultos y mayores",
+          "title": "Conferencias y encuentros",
+          "text": "Conferencias públicas, exposiciones itinerantes y encuentros con nuestro equipo científico para profundizar en el conocimiento de los cetáceos y los océanos."
+        },
+        {
+          "audience": "Profesionales",
+          "title": "Formaciones especializadas",
+          "text": "Formaciones adaptadas a profesionales del sector marítimo, turístico o educativo: buenas prácticas, normativa, primeros gestos ante un animal en dificultad."
+        },
+        {
+          "audience": "Empresas",
+          "title": "Conferencias RSE y team-building",
+          "text": "Conferencias de RSE, alquiler privado del barco para salidas de team-building e intervenciones a medida."
+        },
+        {
+          "audience": "Público general / Eventos",
+          "title": "Stands y eventos",
+          "text": "Presencia en festivales, mercados, jornadas mundiales… para llegar al mayor número de personas y difundir los mensajes de protección de los cetáceos y los medios marinos."
+        }
+      ]
+    },
+    "objectives": {
+      "title": "Nuestros objetivos",
+      "items": [
+        "Transmitir un conocimiento científico riguroso y accesible",
+        "Desarrollar la empatía hacia los cetáceos y los medios marinos",
+        "Formar a las nuevas generaciones en los retos de la conservación"
+      ]
+    },
+    "carousel": {
+      "title": "Nos actions en images",
+      "slides": [
+        { "src": "/images/education-carousel-1.jpg", "caption": "" },
+        { "src": "/images/education-carousel-2.jpg", "caption": "" },
+        { "src": "/images/education-carousel-3.jpg", "caption": "" },
+        { "src": "/images/education-carousel-4.jpg", "caption": "" },
+        { "src": "/images/education-carousel-5.jpg", "caption": "" },
+        { "src": "/images/education-carousel-6.jpg", "caption": "" },
+        { "src": "/images/education-carousel-7.jpg", "caption": "" },
+        { "src": "/images/education-carousel-8.jpg", "caption": "" }
+      ]
+    },
+    "cta": {
+      "title": "¿Quiere participar o acoger una intervención?",
+      "text": "Intervenimos en colegios, bibliotecas, centros de ocio, eventos públicos y empresas. Contáctenos para construir juntos un programa adaptado a sus necesidades.",
+      "email": "info@apex-cetacea.com",
+      "ctaContact": "Contáctenos"
+    }
+  },
+
+  "whatsOn": {
+    "hero": { "title": "Actualidad", "subtitle": "Últimas noticias y relatos" },
+    "readMore": "Leer más",
+    "backToList": "Volver a las noticias",
+    "noArticles": "No hay noticias por el momento."
+  },
+
+  "booking": {
+    "hero": { "title": "Reservar una expedición" },
+    "intro": "Rellene el formulario a continuación y nos pondremos en contacto con usted en 48 horas.",
+    "form": {
+      "firstname": "Nombre",
+      "lastname": "Apellidos",
+      "phone": "Teléfono",
+      "email": "Email",
+      "date": "Fecha preferida",
+      "persons": "Número de personas",
+      "message": "Mensaje (opcional)",
+      "submit": "Enviar mi solicitud",
+      "success": "Su solicitud ha sido enviada. Nos pondremos en contacto con usted en 48 horas.",
+      "error": "Se ha producido un error. Por favor, inténtelo de nuevo o contáctenos por email."
+    },
+    "gift": { "title": "Bono regalo", "text": "Regale una expedición Apex Cetacea a sus seres queridos.", "cta": "Pedir un bono regalo" },
+    "faq": {
+      "title": "FAQ",
+      "items": [
+        { "q": "¿Cuánto dura una expedición?", "a": "Una expedición dura aproximadamente 6 horas." },
+        { "q": "¿Hay una edad mínima?", "a": "Los niños a partir de 6 años son bienvenidos, acompañados de un adulto." },
+        { "q": "¿Qué ocurre en caso de mal tiempo?", "a": "La salida puede cancelarse o aplazarse según las condiciones meteorológicas. Se le avisará la víspera." },
+        { "q": "¿Qué debo traer?", "a": "Ropa de abrigo, zapatos antideslizantes, protector solar y medicación para el mareo si es necesario." },
+        { "q": "¿Cómo cancelo mi reserva?", "a": "Las cancelaciones se aceptan hasta 48 horas antes de la salida. Después pueden aplicarse gastos." }
+      ]
+    },
+    "conditions": { "title": "Condiciones generales", "cta": "Descargar condiciones (PDF)" }
+  },
+
+  "contact": {
+    "hero": { "title": "Contáctenos" },
+    "form": {
+      "firstname": "Nombre",
+      "lastname": "Apellidos",
+      "email": "Email",
+      "subject": "Asunto",
+      "message": "Mensaje",
+      "submit": "Enviar",
+      "success": "Su mensaje ha sido enviado. ¡Gracias!",
+      "error": "Se ha producido un error. Por favor, inténtelo de nuevo."
+    }
+  },
+
+  "legal": { "title": "Aviso legal" },
+
+  "footer": {
+    "tagline": "Inmersión total en el mundo de los cetáceos",
+    "links": {
+      "title": "Navegación",
+      "expeditions": "Expediciones",
+      "research": "Investigación",
+      "observation": "Zona de Observación",
+      "rescue": "Rescate",
+      "education": "Educación",
+      "whatsOn": "Actualidad",
+      "booking": "Reservar",
+      "contact": "Contacto",
+      "legal": "Aviso legal"
+    },
+    "social": { "title": "Síguenos" },
+    "copyright": "© 2026 Apex Cetacea. Todos los derechos reservados."
+  },
+
+  "location": {
+    "label": "Cómo llegar",
+    "title": "Nuestra base: Puerto de Capbreton",
+    "address": "Port de Capbreton, 40130 Capbreton, Francia",
+    "detail": "Centro Apex Cetacea — Puerto deportivo",
+    "openMaps": "Abrir en Google Maps",
+    "directions": "Cómo llegar"
+  },
+
+  "common": {
+    "required": "Campo obligatorio",
+    "loading": "Cargando...",
+    "back": "Volver",
+    "learnMore": "Más información",
+    "donate": "Donar",
+    "bookNow": "Reservar"
+  }
+}

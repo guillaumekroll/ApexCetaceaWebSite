@@ -1,0 +1,612 @@
+// ============================================================
+// APEX CETACEA — Custom Bootstrap overrides
+// ============================================================
+
+// Google Fonts
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+
+// ── Bootstrap variable overrides ────────────────────────────
+$primary:        #00b4d8;
+$secondary:      #1a1a1a;
+$dark:           #0d0d0d;
+$light:          #f8f9fa;
+$body-bg:        #0d0d0d;
+$body-color:     #e8e8e8;
+$link-color:     $primary;
+
+$font-family-sans-serif: 'Inter', system-ui, sans-serif;
+$headings-font-family:   'Montserrat', sans-serif;
+$headings-font-weight:   600;
+$headings-color:         #ffffff;
+$headings-line-height:   1.5;
+
+$border-radius:        30px;
+$border-radius-sm:     18px;
+$border-radius-lg:     42px;
+$btn-border-radius:    999px;
+$btn-border-radius-sm: 999px;
+$btn-border-radius-lg: 999px;
+
+$navbar-dark-color:          rgba(255,255,255,.85);
+$navbar-dark-hover-color:    $primary;
+$navbar-dark-active-color:   $primary;
+$navbar-padding-y:           1rem;
+
+// ── Bootstrap import ────────────────────────────────────────
+@import 'bootstrap/scss/bootstrap';
+
+// ============================================================
+// GLOBAL
+// ============================================================
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  width: 100%;
+  scrollbar-gutter: stable;
+}
+
+body {
+  background-color: #0d0d0d;
+  color: #e8e8e8;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+// Compense la navbar fixed pour éviter l'overlap sur le contenu
+main { padding-top: 72px; }
+
+// Sur les sections hero fullscreen, annule le padding-top du main
+.hero-fullscreen-fix { margin-top: -72px; }
+
+// ── Typography ──────────────────────────────────────────────
+
+h1, h2, h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+h3 {
+  letter-spacing: 0.08em;
+}
+
+h4, h5, h6,
+.display-1, .display-2, .display-3, .display-4 {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #fff;
+}
+
+.section-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: $primary;
+}
+
+// ── Colors ──────────────────────────────────────────────────
+
+.text-accent { color: $primary !important; }
+.bg-dark-deep { background-color: #0d0d0d; }
+.bg-dark-mid  { background-color: #141414; }
+.bg-dark-card { background-color: #1a1a1a; }
+
+// ── Buttons ─────────────────────────────────────────────────
+
+.btn-primary {
+  background-color: $primary;
+  border-color: $primary;
+  color: #000;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background-color: lighten($primary, 8%);
+    border-color: lighten($primary, 8%);
+    color: #000;
+    transform: translateY(-1px);
+  }
+}
+
+.btn-outline-light {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.75rem 2rem;
+  transition: all 0.2s ease;
+
+  &:hover { transform: translateY(-1px); }
+}
+
+// ── Accent border left (style dossier de presse) ────────────
+
+.border-accent {
+  border-left: 3px solid $primary !important;
+  padding-left: 1rem;
+}
+
+// ============================================================
+// NAVBAR
+// ============================================================
+
+.navbar-apex {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  background-color: rgba(13, 13, 13, 0.75);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.4s ease, backdrop-filter 0.4s ease, padding 0.3s ease;
+  padding: 1.25rem 0;
+
+  &.scrolled {
+    background-color: rgba(13, 13, 13, 0.96) !important;
+    backdrop-filter: blur(12px);
+    padding: 0.75rem 0;
+  }
+
+  .navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+
+    img { height: 43px; filter: brightness(0) invert(1); }
+
+    .brand-text {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #fff;
+      line-height: 1;
+    }
+  }
+
+  .nav-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.8) !important;
+    padding: 0.4rem 0.75rem !important;
+    transition: color 0.2s;
+
+    &:hover, &.active { color: $primary !important; }
+  }
+
+  .lang-btn {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.12em;
+    color: rgba(255,255,255,0.5);
+    background: none;
+    border: none;
+    padding: 0.25rem 0.4rem;
+    cursor: pointer;
+    transition: color 0.2s;
+
+    &.active, &:hover { color: $primary; }
+  }
+
+  .lang-separator {
+    color: rgba(255,255,255,0.2);
+    font-size: 0.75rem;
+  }
+}
+
+// ============================================================
+// HERO
+// ============================================================
+
+// Section hero : pleine largeur fenêtre, vidéo toujours 100% de la section
+.hero-section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  background: #0d0d0d;
+
+  // Desktop : hauteur plein écran, texte superposé
+  @include media-breakpoint-up(md) {
+    height: 100vh;
+    min-height: 600px;
+  }
+}
+
+.hero-video-wrapper {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+
+  // Desktop : absolute couvrant toute la section
+  @include media-breakpoint-up(md) {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+  }
+
+  // Mobile : padding-bottom trick pour forcer ratio 16/9
+  @include media-breakpoint-down(md) {
+    height: 0;
+    padding-bottom: 56.25%; // 9/16 = 56.25%
+  }
+
+  video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 32%, rgba(0,0,0,0.08) 55%, transparent 70%);
+
+  @include media-breakpoint-down(md) {
+    display: none;
+  }
+}
+
+// Contenu desktop : superposé sur la vidéo
+.hero-content-desktop {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: clamp(90px, 13vh, 135px);
+  z-index: 2;
+
+  @include media-breakpoint-down(md) {
+    display: none !important;
+  }
+}
+
+// Contenu mobile : sous la vidéo
+.hero-content-mobile {
+  padding: 2rem 1.25rem 2.5rem;
+
+  @include media-breakpoint-up(md) {
+    display: none !important;
+  }
+}
+
+.hero-title {
+  font-size: clamp(1.6rem, 4vw, 2.8rem);
+  line-height: 1;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.5);
+}
+
+.hero-subtitle {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255,255,255,0.75);
+  letter-spacing: 0.05em;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(6px); }
+}
+
+// ============================================================
+// SECTIONS
+// ============================================================
+
+.section {
+  padding: 6rem 0;
+
+  @include media-breakpoint-down(md) { padding: 4rem 0; }
+}
+
+.section-dark    { background-color: #0d0d0d; }
+.section-darker  { background-color: #080808; }
+.section-mid     { background-color: #111; }
+
+// Hero banner des pages intérieures
+.page-hero {
+  position: relative;
+  height: 55vh;
+  min-height: 380px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+
+  @include media-breakpoint-down(md) {
+    height: 34vh;
+    min-height: 210px;
+  }
+}
+
+// Section avec image de fond
+.section-bg {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+
+  @include media-breakpoint-down(md) {
+    background-attachment: scroll; // fixed ne marche pas bien sur mobile
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0.72);
+  }
+
+  > * { position: relative; z-index: 1; }
+}
+
+// ── Section title ────────────────────────────────────────────
+
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0em;
+  font-size: clamp(0.9rem, 2.24vw, 1.57rem);
+  margin-bottom: 0.25rem;
+}
+
+.section-title-sm {
+  font-size: clamp(1.2rem, 2.4vw, 2rem);
+}
+
+// ── Stat numbers (chiffres clés) ─────────────────────────────
+
+.stat-number {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(3rem, 8vw, 4rem);
+  font-weight: 300;
+  letter-spacing: 0.2rem;
+  color: $primary;
+  line-height: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+// ── Images arrondies — même radius que les boîtes ───────────────
+
+// Toutes les images de contenu (hors hero/navbar/footer)
+main img:not(.navbar-apex img):not(.page-hero img):not(.hero-section img) {
+  border-radius: 30px;
+}
+
+// Les conteneurs d'images (overflow: hidden) doivent aussi être arrondis
+[style*="overflow: hidden"] {
+  border-radius: 30px;
+}
+
+// ── Rounded boxes — appliqué globalement sur toutes les boîtes ──
+
+// Inline-style boxes : on cible les divs avec border inline (cards JSX)
+[style*="border: 1px solid"],
+[style*="border: 2px solid"] {
+  border-radius: 30px !important;
+}
+
+[style*="border-top: 2px solid"],
+[style*="border-top: 3px solid"] {
+  border-radius: 30px !important;
+}
+
+// price-tag
+.price-tag { border-radius: 30px; }
+
+// ── Utilitaire — forcer l'absence d'arrondi sur image et bloc texte ──
+.no-radius {
+  border-radius: 0 !important;
+}
+.no-radius > div:not(.badge-round) {
+  border-radius: 0 !important;
+}
+.no-radius img {
+  border-radius: 0 !important;
+}
+
+// ── Pillar cards ─────────────────────────────────────────────
+
+.pillar-card {
+  background-color: #141414;
+  border: 1px solid rgba(255,255,255,0.06);
+  border-radius: 30px;
+  padding: 2rem 1.5rem;
+  transition: border-color 0.3s, transform 0.3s;
+  height: 100%;
+
+  &:hover {
+    border-color: rgba($primary, 0.5);
+    transform: translateY(-4px);
+  }
+
+  .pillar-icon {
+    font-size: 2rem;
+    color: $primary;
+    margin-bottom: 1rem;
+  }
+
+  .pillar-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 800;
+    font-size: 1.3rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #fff;
+    margin-bottom: 0.75rem;
+  }
+
+  .pillar-text {
+    font-size: 0.9rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.6;
+  }
+
+  .pillar-link {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: $primary;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 1rem;
+    transition: gap 0.2s;
+
+    &:hover { gap: 0.7rem; color: $primary; }
+  }
+}
+
+// ── CTA Banner ───────────────────────────────────────────────
+
+.cta-banner {
+  background-color: $primary;
+  padding: 5rem 0;
+
+  h2 { color: #000; }
+  p { color: rgba(0,0,0,0.7); }
+
+  .btn {
+    background-color: #000;
+    border-color: #000;
+    color: #fff;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+
+    &:hover { background-color: #1a1a1a; border-color: #1a1a1a; }
+  }
+}
+
+// ============================================================
+// FOOTER
+// ============================================================
+
+.footer {
+  background-color: #080808;
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding: 4rem 0 2rem;
+
+  .footer-brand img {
+    height: 40px;
+    filter: brightness(0) invert(1);
+    margin-bottom: 0.75rem;
+  }
+
+  .footer-tagline {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .footer-title {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: $primary;
+    margin-bottom: 1rem;
+  }
+
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li { margin-bottom: 0.4rem; }
+
+    a {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      transition: color 0.2s;
+
+      &:hover { color: #fff; }
+    }
+  }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    margin-top: 3rem;
+    padding-top: 1.5rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.3);
+  }
+}
+
+// ── Price tag (encart tarif) ─────────────────────────────────
+
+.price-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 1.25rem;
+  background: linear-gradient(135deg, rgba(0,180,216,0.15) 0%, rgba(0,180,216,0.05) 100%);
+  border: 2px solid $primary;
+  padding: 1rem 1.5rem;
+  margin-bottom: 2rem;
+
+  .price-amount {
+    font-family: 'Inter', sans-serif;
+    font-weight: 300;
+    font-size: clamp(2rem, 4vw, 3rem);
+    color: #fff;
+    letter-spacing: 0.05em;
+    line-height: 1;
+  }
+
+  .price-label {
+    font-family: 'Inter', sans-serif;
+    font-weight: 100;
+    font-size: 0.8rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: $primary;
+  }
+}
+
+// ============================================================
+// RESPONSIVE UTILITIES
+// ============================================================
+
+@include media-breakpoint-down(sm) {
+  .hero-title { font-size: 1.6rem; }
+  .section { padding: 3.5rem 0; }
+  .pillar-card { padding: 1.5rem 1.25rem; }
+}
