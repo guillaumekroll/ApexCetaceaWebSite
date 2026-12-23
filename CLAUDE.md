@@ -20,7 +20,7 @@ npm run lint     # doit passer sans erreur
 Première fois en local : ouvrir `http://localhost:8080/admin/install.php`, code `installation-locale`. Vite relaie `/api`, `/admin` et `/uploads` vers ce PHP. Sans Docker, le site affiche `default.json`.
 `docker compose down -v` efface la base locale.
 
-Pas de tests automatisés. Les formulaires de réservation échouent en local (pas de SMTP).
+Pas de tests automatisés. Les formulaires de réservation échouent en local (pas de SMTP). Celui de contact marche : messages visibles sur http://localhost:8025 (fausse boîte mail).
 Le build affiche beaucoup d'avertissements Sass de dépréciation (Bootstrap) : sans conséquence.
 
 ## Architecture
@@ -47,6 +47,7 @@ React 19, Vite 7, react-router 7 (`BrowserRouter`, adresses classiques), i18next
 | `src/locales/{fr,en,es,de}.json` | Presque tous les textes, **et les données** (chiffres, équipe, cartes, galerie) |
 | `src/styles/custom.scss` | Variables Bootstrap, styles globaux |
 | `public/send_booking.php`, `public/send_gift.php` | Réservation et bon cadeau : e-mail par PHPMailer |
+| `public/send_contact.php` | Formulaire de contact. Accès SMTP dans `api/inc/config.php` (`smtp_*`) |
 | `public/images/`, `public/videos/` | Médias servis tels quels, non optimisés |
 
 ### Ajouter un module ou un champ
@@ -69,7 +70,7 @@ Pour ajouter une page : `pages.json`, `COMPONENTS` dans `App.jsx`, puis le menu 
 
 ## Problèmes connus, non corrigés
 
-1. **Le formulaire de contact n'envoie rien** : `Contact.jsx` affiche « succès » sans aucun envoi.
+1. Formulaire de contact : corrigé dans le code (`send_contact.php`), **pas encore en ligne** ni testé avec la vraie messagerie OVH.
 2. Limite anti-spam désactivée (TODO) dans `send_booking.php`.
 3. Identifiants SMTP vides dans le repo : ils n'existent sans doute que sur le serveur. Ne pas écraser les PHP en ligne, ne pas committer les identifiants.
 4. Photos de fond très lourdes (`rescue-boat.jpg`, `marcos-stats-bg.jpg`, `waves-bg.jpg`, `observation-hero.jpg`… 2 à 4 Mo). Les images de Recherche sont passées en WebP ; les PNG d'origine ne servent plus.
@@ -93,7 +94,7 @@ La vidéo du hero (`hero-loop.mp4`, `hero-loop-mobile.mp4`, `hero-poster.jpg`) e
 Les chiffres différaient selon la langue : les valeurs françaises ont été retenues partout.
 Reste à saisir : les liens des partenaires et les autres membres (seules 3 fiches existent).
 
-**Mise en ligne** : créer la base MySQL chez OVH ; copier `config.example.php` en `config.php` sur le serveur et le remplir (avec un `install_token` d'au moins 12 caractères) ; envoyer le build **sans écraser** les données et les fichiers propres au serveur : `secsec/`, `send_*.php`, `uploads/`, `api/inc/config.php` ; ouvrir `/admin/install.php`. Vérifier que `/api/inc/seed.json` répond 403, que PHP a GD avec WebP, et que `uploads/` est accessible en écriture.
+**Mise en ligne** : créer la base MySQL chez OVH ; copier `config.example.php` en `config.php` sur le serveur et le remplir (base, `smtp_*` repris du `send_booking.php` du serveur, `install_token` d'au moins 12 caractères) ; envoyer le build **sans écraser** les données et les fichiers propres au serveur : `secsec/`, `send_booking.php`, `send_gift.php`, `uploads/`, `api/inc/config.php` ; ouvrir `/admin/install.php`. Vérifier que `/api/inc/seed.json` répond 403, que PHP a GD avec WebP, et que `uploads/` est accessible en écriture.
 
 ### 4. Cartes de Recherche et Sauvetage, galerie de Sensibilisation — développées le 23 décembre 2026
 ### 5. Actualités, LinkedIn, Publications, adresses classiques et SEO — développés le 23 décembre 2026

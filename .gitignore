@@ -23,7 +23,7 @@ resaviewer.php
 INFOS/
 
 # Notes locales
-CLAUDE.local.md
+*.local.md
 
 # Back-office : accès MySQL, images envoyées, copie de src/content/default.json
 src/public/api/inc/config.php

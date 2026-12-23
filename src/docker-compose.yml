@@ -6,8 +6,12 @@ services:
     volumes:
       - ./public:/var/www/html
       - ./src/content/default.json:/seed.json:ro
-    environment: { DB_HOST: mysql, DB_NAME: apex, DB_USER: apex, DB_PASSWORD: apex, INSTALL_TOKEN: installation-locale, DEV: "1", SITE_URL: "http://localhost:5173", SEED_FILE: /seed.json }
+    environment: { DB_HOST: mysql, DB_NAME: apex, DB_USER: apex, DB_PASSWORD: apex, INSTALL_TOKEN: installation-locale, DEV: "1", SITE_URL: "http://localhost:5173", SEED_FILE: /seed.json, SMTP_HOST: mail, SMTP_PORT: "1025" }
     depends_on: { mysql: { condition: service_healthy } }
+  # Fausse boîte mail : les messages envoyés en local s'affichent sur http://localhost:8025
+  mail:
+    image: axllent/mailpit
+    ports: ["127.0.0.1:8025:8025"]
   mysql:
     image: mysql:8.4
     environment: { MYSQL_DATABASE: apex, MYSQL_USER: apex, MYSQL_PASSWORD: apex, MYSQL_RANDOM_ROOT_PASSWORD: "1" }
