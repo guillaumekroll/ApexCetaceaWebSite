@@ -1,0 +1,242 @@
+{
+  "home": {
+    "path": {
+      "fr": "/",
+      "en": "/en",
+      "es": "/es",
+      "de": "/de"
+    },
+    "title": {
+      "fr": "Immersion dans l'univers des cétacés",
+      "en": "Total immersion in the world of cetaceans",
+      "es": "Inmersión total en el mundo de los cetáceos",
+      "de": "Vollständige Immersion in die Welt der Wale"
+    },
+    "description": {
+      "fr": "Embarquez pour une expédition responsable à la rencontre des dauphins et baleines du Gouf de Capbreton et participez à notre recherche scientifique",
+      "en": "Board on a responsible expedition to meet the dolphins and whales of the Gouf de Capbreton and take part in our scientific research",
+      "es": "Embárquese en una expedición responsable al encuentro de los delfines y ballenas del Gouf de Capbreton y participe en nuestra investigación científica",
+      "de": "Begeben Sie sich auf eine verantwortungsvolle Expedition, um die Delfine und Wale des Gouf de Capbreton zu treffen und an unserer wissenschaftlichen Forschung teilzunehmen"
+    }
+  },
+  "expeditions": {
+    "path": {
+      "fr": "/expeditions",
+      "en": "/en/expeditions",
+      "es": "/es/expediciones",
+      "de": "/de/expeditionen"
+    },
+    "title": {
+      "fr": "Nos expéditions en mer",
+      "en": "Our expeditions at sea",
+      "es": "Nuestras expediciones en el mar",
+      "de": "Unsere Expeditionen auf See"
+    },
+    "description": {
+      "fr": "Observez, apprenez et vivez une expérience enrichissante en immersion totale dans l'univers des cétacés et autres animaux marins.",
+      "en": "Observe, learn and live an enriching experience in total immersion in the world of cetaceans and other marine animals.",
+      "es": "Observe, aprenda y viva una experiencia enriquecedora en inmersión total en el mundo de los cetáceos y otros animales marinos.",
+      "de": "Beobachten, lernen und erleben Sie eine bereichernde Erfahrung in vollständiger Immersion in der Welt der Wale und anderer Meerestiere."
+    }
+  },
+  "research": {
+    "path": {
+      "fr": "/recherche",
+      "en": "/en/research",
+      "es": "/es/investigacion",
+      "de": "/de/forschung"
+    },
+    "title": {
+      "fr": "Recherche Scientifique",
+      "en": "Scientific Research",
+      "es": "Investigación Científica",
+      "de": "Wissenschaftliche Forschung"
+    },
+    "description": {
+      "fr": "Produire des données utiles pour la conservation, enrichir la connaissance scientifique, et contribuer à une approche plus respectueuse des océans.",
+      "en": "To produce useful data for conservation, advance scientific knowledge, and contribute to a more respectful approach to the oceans.",
+      "es": "Producir datos útiles para la conservación, ampliar el conocimiento científico y contribuir a un enfoque más respetuoso con los océanos.",
+      "de": "Nützliche Daten für den Naturschutz zu produzieren, wissenschaftliches Wissen zu erweitern und zu einem respektvolleren Umgang mit den Ozeanen beizutragen."
+    }
+  },
+  "observation": {
+    "path": {
+      "fr": "/zone-observation",
+      "en": "/en/observation-area",
+      "es": "/es/zona-observacion",
+      "de": "/de/beobachtungsgebiet"
+    },
+    "title": {
+      "fr": "Le Gouf de Capbreton",
+      "en": "Observation Area: The Gouf de Capbreton",
+      "es": "Zona de Observación: El Gouf de Capbreton",
+      "de": "Beobachtungsgebiet: Der Gouf de Capbreton"
+    },
+    "description": {
+      "fr": "Notre zone d'observation se situe au-dessus du Gouf de Capbreton, un canyon sous-marin exceptionnel plongeant jusqu'à 3500 m de profondeur.",
+      "en": "Our observation area lies above the Gouf de Capbreton, an exceptional underwater canyon plunging to depths of 3,500 m.",
+      "es": "Nuestra zona de observación se sitúa sobre el Gouf de Capbreton, un excepcional cañón submarino que se hunde hasta los 3.500 m de profundidad.",
+      "de": "Unser Beobachtungsgebiet liegt über dem Gouf de Capbreton, einem außergewöhnlichen Unterwassercañon, der bis zu 3.500 m Tiefe reicht."
+    }
+  },
+  "rescue": {
+    "path": {
+      "fr": "/sauvetage",
+      "en": "/en/rescue",
+      "es": "/es/rescate",
+      "de": "/de/rettung"
+    },
+    "title": {
+      "fr": "Sauvetage marin",
+      "en": "Marine Rescue",
+      "es": "Rescate marino",
+      "de": "Meeresrettung"
+    },
+    "description": {
+      "fr": "Au-delà de l'observation et de la recherche, l'équipe Apex Cetacea est formée, certifiée et mobilisée pour intervenir auprès d'animaux marins en détresse.",
+      "en": "Beyond observation and research, the Apex Cetacea team is trained, certified and mobilised to assist marine animals in distress.",
+      "es": "Más allá de la observación y la investigación, el equipo Apex Cetacea está formado, certificado y movilizado para intervenir en favor de animales marinos en peligro.",
+      "de": "Über Beobachtung und Forschung hinaus ist das Apex Cetacea Team ausgebildet, zertifiziert und bereit, bei in Not geratenen Meerestieren einzugreifen."
+    }
+  },
+  "education": {
+    "path": {
+      "fr": "/sensibilisation",
+      "en": "/en/education",
+      "es": "/es/educacion",
+      "de": "/de/bildung"
+    },
+    "title": {
+      "fr": "Éducation et sensibilisation",
+      "en": "Education and Awareness",
+      "es": "Educación y Sensibilización",
+      "de": "Bildung und Sensibilisierung"
+    },
+    "description": {
+      "fr": "Apex Cetacea sensibilise jeunes, scolaires, adultes et professionnels à la protection des cétacés et des écosystèmes marins.",
+      "en": "Apex Cetacea educates young people, students, adults and professionals about the protection of cetaceans and marine ecosystems.",
+      "es": "Apex Cetacea sensibiliza a jóvenes, escolares, adultos y profesionales sobre la protección de los cetáceos y los ecosistemas marinos.",
+      "de": "Apex Cetacea sensibilisiert Jugendliche, Schüler, Erwachsene und Fachleute für den Schutz der Wale und mariner Ökosysteme."
+    }
+  },
+  "whatsOn": {
+    "path": {
+      "fr": "/actualites",
+      "en": "/en/whats-on",
+      "es": "/es/actualidad",
+      "de": "/de/aktuelles"
+    },
+    "title": {
+      "fr": "Nos actualités",
+      "en": "What's On",
+      "es": "Actualidad",
+      "de": "Aktuelles"
+    },
+    "description": {
+      "fr": "Actualités et récits récents",
+      "en": "Latest news and stories",
+      "es": "Últimas noticias y relatos",
+      "de": "Neueste Nachrichten und Berichte"
+    }
+  },
+  "members": {
+    "path": {
+      "fr": "/membres",
+      "en": "/en/members",
+      "es": "/es/miembros",
+      "de": "/de/mitglieder"
+    },
+    "title": {
+      "fr": "Nos membres",
+      "en": "Our members",
+      "es": "Nuestros miembros",
+      "de": "Unsere Mitglieder"
+    },
+    "description": {
+      "fr": "Celles et ceux qui font vivre l'association, en mer comme à terre.",
+      "en": "The people who keep the association going, at sea and ashore.",
+      "es": "Las personas que dan vida a la asociación, en el mar y en tierra.",
+      "de": "Die Menschen, die den Verein tragen, auf See und an Land."
+    }
+  },
+  "partners": {
+    "path": {
+      "fr": "/partenaires",
+      "en": "/en/partners",
+      "es": "/es/socios",
+      "de": "/de/partner"
+    },
+    "title": {
+      "fr": "Partenaires",
+      "en": "Partners",
+      "es": "Socios",
+      "de": "Partner"
+    },
+    "description": {
+      "fr": "Ils nous font confiance et soutiennent nos missions d'observation, de recherche et de sauvetage.",
+      "en": "They trust us and support our observation, research and rescue missions.",
+      "es": "Confían en nosotros y apoyan nuestras misiones de observación, investigación y rescate.",
+      "de": "Sie vertrauen uns und unterstützen unsere Beobachtungs-, Forschungs- und Rettungseinsätze."
+    }
+  },
+  "booking": {
+    "path": {
+      "fr": "/reservation",
+      "en": "/en/booking",
+      "es": "/es/reservar",
+      "de": "/de/buchen"
+    },
+    "title": {
+      "fr": "Réserver une expédition",
+      "en": "Book an expedition",
+      "es": "Reservar una expedición",
+      "de": "Eine Expedition buchen"
+    },
+    "description": {
+      "fr": "Observez, apprenez et vivez une expérience enrichissante en immersion totale dans l'univers des cétacés et autres animaux marins.",
+      "en": "Observe, learn and live an enriching experience in total immersion in the world of cetaceans and other marine animals.",
+      "es": "Observe, aprenda y viva una experiencia enriquecedora en inmersión total en el mundo de los cetáceos y otros animales marinos.",
+      "de": "Beobachten, lernen und erleben Sie eine bereichernde Erfahrung in vollständiger Immersion in der Welt der Wale und anderer Meerestiere."
+    }
+  },
+  "contact": {
+    "path": {
+      "fr": "/contact",
+      "en": "/en/contact",
+      "es": "/es/contacto",
+      "de": "/de/kontakt"
+    },
+    "title": {
+      "fr": "Nous contacter",
+      "en": "Contact us",
+      "es": "Contáctenos",
+      "de": "Kontaktieren Sie uns"
+    },
+    "description": {
+      "fr": "Contactez l'association Apex Cetacea, au port de Capbreton dans les Landes.",
+      "en": "Contact the Apex Cetacea association, at the port of Capbreton in the Landes, France.",
+      "es": "Contacte con la asociación Apex Cetacea, en el puerto de Capbreton, en las Landas (Francia).",
+      "de": "Kontaktieren Sie den Verein Apex Cetacea im Hafen von Capbreton in den Landes, Frankreich."
+    }
+  },
+  "legal": {
+    "path": {
+      "fr": "/mentions-legales",
+      "en": "/en/legal-notice",
+      "es": "/es/aviso-legal",
+      "de": "/de/impressum"
+    },
+    "title": {
+      "fr": "Mentions légales",
+      "en": "Legal notice",
+      "es": "Aviso legal",
+      "de": "Impressum"
+    },
+    "description": {
+      "fr": "Mentions légales",
+      "en": "Legal notice",
+      "es": "Aviso legal",
+      "de": "Impressum"
+    }
+  }
+}

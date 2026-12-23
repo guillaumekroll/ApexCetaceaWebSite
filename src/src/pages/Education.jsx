@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import PageHero from '../components/ui/PageHero';
+import { useContent, thumbnail } from '../content/content';
 import { usePath } from '../paths';
 
 export default function Education() {
@@ -10,7 +11,8 @@ export default function Education() {
 
   const actions = t('education.actions.items', { returnObjects: true });
   const objectives = t('education.objectives.items', { returnObjects: true });
-  const slides = t('education.carousel.slides', { returnObjects: true }) || [];
+  const { gallery, tr } = useContent();
+  const slides = gallery.filter(slide => slide.image);
   const [lightbox, setLightbox] = useState(null); // index ou null
 
   return (
@@ -130,16 +132,16 @@ export default function Education() {
                   style={{ position: 'relative', aspectRatio: '4/3', overflow: 'hidden', borderRadius: '10px', cursor: 'zoom-in', background: '#111' }}
                 >
                   <img
-                    src={slide.src}
-                    alt={slide.caption}
+                    src={thumbnail(slide.image)}
+                    alt={tr(slide.caption)}
                     loading="lazy"
                     style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', transition: 'transform 0.3s' }}
                     onMouseEnter={e => e.currentTarget.style.transform = 'scale(1.05)'}
                     onMouseLeave={e => e.currentTarget.style.transform = 'scale(1)'}
                   />
-                  {slide.caption && (
+                  {tr(slide.caption) && (
                     <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '0.5rem 0.75rem', background: 'linear-gradient(to top, rgba(0,0,0,0.7), transparent)', color: 'rgba(255,255,255,0.85)', fontSize: '0.8rem' }}>
-                      {slide.caption}
+                      {tr(slide.caption)}
                     </div>
                   )}
                 </div>
@@ -159,8 +161,8 @@ export default function Education() {
                 style={{ position: 'absolute', left: '1rem', top: '50%', transform: 'translateY(-50%)', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', width: '48px', height: '48px', borderRadius: '50%', cursor: 'pointer', fontSize: '1.5rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>‹</button>
               {/* Image */}
               <img
-                src={slides[lightbox].src}
-                alt={slides[lightbox].caption}
+                src={slides[lightbox].image}
+                alt={tr(slides[lightbox].caption)}
                 onClick={e => e.stopPropagation()}
                 style={{ maxWidth: '90vw', maxHeight: '90vh', objectFit: 'contain', borderRadius: '8px', display: 'block' }}
               />
@@ -173,9 +175,9 @@ export default function Education() {
                 onClick={() => setLightbox(null)}
                 style={{ position: 'absolute', top: '1rem', right: '1rem', background: 'rgba(255,255,255,0.1)', border: '1px solid rgba(255,255,255,0.2)', color: '#fff', width: '40px', height: '40px', borderRadius: '50%', cursor: 'pointer', fontSize: '1.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>✕</button>
               {/* Caption */}
-              {slides[lightbox].caption && (
+              {tr(slides[lightbox].caption) && (
                 <div style={{ position: 'absolute', bottom: '1.5rem', left: '50%', transform: 'translateX(-50%)', color: 'rgba(255,255,255,0.7)', fontSize: '0.9rem', textAlign: 'center' }}>
-                  {slides[lightbox].caption}
+                  {tr(slides[lightbox].caption)}
                 </div>
               )}
             </div>

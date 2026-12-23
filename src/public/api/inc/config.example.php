@@ -5,6 +5,7 @@ return [
     'db_name'       => '',
     'db_user'       => '',
     'db_password'   => '',
+    'site_url'      => 'https://apex-cetacea.com',
     // Mot de passe à usage unique, demandé par /admin/install.php pour créer le premier compte.
     'install_token' => '',
 ];

@@ -6,6 +6,8 @@ if (!$user) {
     redirect('login.php');
 }
 
+sync_schema();
+
 $table = is_string($_GET['m'] ?? null) ? $_GET['m'] : 'stats';
 if ($table === 'users') {
     require __DIR__ . '/users.php';
@@ -23,6 +25,30 @@ function find_item(string $table, int $id): ?array
     return $row ? decode_row($table, $row) : null;
 }
 
+function post_i18n_fr(string $name): string
+{
+    return is_string($_POST[$name]['fr'] ?? null) ? $_POST[$name]['fr'] : '';
+}
+
+/** « Été à Capbreton ! » → « ete-a-capbreton » */
+function slugify(string $text): string
+{
+    $text = strtr(mb_strtolower($text), ['œ' => 'oe', 'æ' => 'ae', 'ß' => 'ss', 'à' => 'a', 'â' => 'a', 'ä' => 'a', 'á' => 'a', 'ç' => 'c',
+        'é' => 'e', 'è' => 'e', 'ê' => 'e', 'ë' => 'e', 'î' => 'i', 'ï' => 'i', 'í' => 'i', 'ñ' => 'n', 'ô' => 'o', 'ö' => 'o', 'ó' => 'o',
+        'ù' => 'u', 'û' => 'u', 'ü' => 'u', 'ú' => 'u']);
+    return trim(substr(preg_replace('/[^a-z0-9]+/', '-', $text), 0, 80), '-');
+}
+
+/** Ajoute -2, -3… si l'adresse est déjà prise. */
+function unique_slug(string $table, string $column, string $slug, int $id): string
+{
+    $slug = $slug ?: 'article';
+    for ($n = 1, $try = $slug; query("SELECT 1 FROM `$table` WHERE `$column` = ? AND id <> ?", [$try, $id])->fetch(); ) {
+        $try = $slug . '-' . ++$n;
+    }
+    return $try;
+}
+
 /** Lit et vérifie le formulaire. Renvoie [valeurs, erreurs]. */
 function read_form(array $fields, ?array $current): array
 {
@@ -37,7 +63,10 @@ function read_form(array $fields, ?array $current): array
             if (!empty($field['required']) && $values[$name]['fr'] === '') {
                 $errors[] = "« $label » est obligatoire en français.";
             }
-            if (max(array_map('mb_strlen', $values[$name])) > 2000) {
+            if ($field['type'] === 'i18n_rich') {
+                $values[$name] = array_map('clean_html', $values[$name]);
+            }
+            if (max(array_map('mb_strlen', $values[$name])) > ($field['type'] === 'i18n_rich' ? 100_000 : 2000)) {
                 $errors[] = "« $label » est trop long.";
             }
             continue;
@@ -45,15 +74,24 @@ function read_form(array $fields, ?array $current): array
         $values[$name] = match ($field['type']) {
             'bool'  => isset($_POST[$name]) ? 1 : 0,
             'image' => isset($_POST["{$name}_remove"]) ? '' : ($current[$name] ?? ''),
+            'date'  => post($name) ?: null,
+            'slug'  => slugify(post($name) ?: post_i18n_fr($field['from'])),
             default => post($name),
         };
+        if ($field['type'] === 'date' && $values[$name] && DateTime::createFromFormat('!Y-m-d', $values[$name])?->format('Y-m-d') !== $values[$name]) {
+            $errors[] = "« $label » : date invalide.";
+        }
         if ($field['type'] === 'select' && !isset($field['options'][$values[$name]])) {
             $errors[] = "« $label » : choix invalide.";
         }
         if ($field['type'] === 'url' && $values[$name] !== '' && !(filter_var($values[$name], FILTER_VALIDATE_URL) && preg_match('#^https?://#i', $values[$name]))) {
             $errors[] = "« $label » doit commencer par https://";
         }
-        if (!empty($field['required']) && $values[$name] === '') {
+        if (isset($field['domain']) && $values[$name] !== '' && !preg_match('/(^|\.)' . preg_quote($field['domain'], '/') . '$/i', (string) parse_url($values[$name], PHP_URL_HOST))) {
+            $errors[] = "« $label » doit être un lien $field[domain].";
+        }
+        $uploading = $field['type'] === 'image' && ($_FILES[$name]['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE;
+        if (!empty($field['required']) && !$uploading && ($values[$name] ?? '') === '') {
             $errors[] = "« $label » est obligatoire.";
         }
         if (is_string($values[$name]) && mb_strlen($values[$name]) > 500) {
@@ -128,6 +166,11 @@ if (is_post()) {
         case 'save':
             [$values, $errors] = read_form($module['fields'], $item);
             if (!$errors) {
+                foreach ($module['fields'] as $name => $field) {
+                    if ($field['type'] === 'slug') {
+                        $values[$name] = unique_slug($table, $name, $values[$name], $id);
+                    }
+                }
                 if (!$item) {
                     $values['position'] = 1 + (int) query("SELECT MAX(position) FROM `$table`")->fetchColumn();
                 }
@@ -146,6 +189,16 @@ function render_field(string $name, array $field, mixed $value): void
 {
     $label = e($field['label']) . (!empty($field['required']) ? ' *' : '');
     $help = isset($field['help']) ? '<small>' . e($field['help']) . '</small>' : '';
+    if ($field['type'] === 'i18n_rich') {
+        echo "<fieldset><legend>$label</legend>$help";
+        foreach (LANGS as $lang) {
+            // Texte d'origine lisible sans JavaScript ; editor.js le remplace par un éditeur.
+            echo '<details' . ($lang === 'fr' || !empty($value[$lang]) ? ' open' : '') . '><summary>' . strtoupper($lang) . '</summary>'
+                . "<textarea class=\"rich\" rows=\"14\" name=\"{$name}[$lang]\" lang=\"$lang\" aria-label=\"$label " . strtoupper($lang) . '">' . e($value[$lang] ?? '') . '</textarea></details>';
+        }
+        echo '</fieldset>';
+        return;
+    }
     if (str_starts_with($field['type'], 'i18n')) {
         echo "<fieldset><legend>$label</legend>$help<div class=\"langs\">";
         foreach (LANGS as $lang) {
@@ -178,7 +231,7 @@ function render_field(string $name, array $field, mixed $value): void
                 . '<small>JPG, PNG ou WebP, ' . e(ini_get('upload_max_filesize')) . ' maximum. Redimensionnée et compressée automatiquement.</small></fieldset>';
             break;
         default:
-            echo "<label>$label $help<input type=\"" . ($field['type'] === 'url' ? 'url' : 'text') . "\" name=\"$name\" maxlength=\"500\" value=\"" . e($value) . '"'
+            echo "<label>$label $help<input type=\"" . (in_array($field['type'], ['url', 'date'], true) ? $field['type'] : 'text') . "\" name=\"$name\" maxlength=\"500\" value=\"" . e($value) . '"'
                 . (!empty($field['required']) ? ' required' : '') . '></label>';
     }
 }
@@ -193,7 +246,7 @@ if ($editing) {
         echo '<p class="hint">Seul le français est obligatoire : une langue laissée vide affiche le texte français.</p>';
     }
     foreach ($module['fields'] as $name => $field) {
-        render_field($name, $field, $item[$name] ?? ($field['default'] ?? ''));
+        render_field($name, $field, $item[$name] ?? ($field['default'] ?? ($name === 'publish_from' ? date('Y-m-d') : '')));
     }
     render_field('visible', ['type' => 'bool', 'label' => 'Visible sur le site'], $item['visible'] ?? 1);
     echo '<div class="actions"><button name="action" value="save">Enregistrer</button><a href="' . e($list) . '">Annuler</a></div></form>';
@@ -202,7 +255,7 @@ if ($editing) {
             . '<p>Pour le retirer du site sans le perdre, décochez plutôt « Visible sur le site ».</p>'
             . '<button name="action" value="delete" class="delete">Oui, supprimer</button></form></details>';
     }
-    echo '</main></body></html>';
+    echo '</main><script src="editor.js"></script></body></html>';
     exit;
 }
 
@@ -211,12 +264,32 @@ if (isset($module['help'])) {
     echo '<p class="hint">' . e($module['help']) . '</p>';
 }
 echo '<p><a class="button" href="' . e($list) . '&amp;id=0">Ajouter</a></p><ul class="rows">';
-$rows = query("SELECT * FROM `$table` ORDER BY position, id")->fetchAll();
+function article_state(array $row): string
+{
+    $today = date('Y-m-d');
+    return match (true) {
+        $row['status'] === 'draft'                                 => 'Brouillon',
+        !$row['visible']                                           => 'Masqué',
+        $row['publish_from'] > $today                              => 'Programmé',
+        $row['publish_until'] && $row['publish_until'] < $today    => 'Terminé',
+        default                                                    => 'En ligne',
+    };
+}
+
+$rows = query("SELECT * FROM `$table` ORDER BY " . ($module['order'] ?? 'position, id'))->fetchAll();
 foreach ($rows as $i => $row) {
     $row = decode_row($table, $row);
-    $image = $row['logo'] ?? $row['photo'] ?? null;
-    $title = $table === 'stats' ? trim("$row[value] $row[unit]") . ' — ' . $row['label']['fr'] : (is_array($row['name']) ? $row['name']['fr'] : $row['name']);
+    $imageField = array_find_key($module['fields'], fn($f) => $f['type'] === 'image');
+    $image = $imageField ? $row[$imageField] : null;
+    $title = $row[$module['name']];
+    $title = (is_array($title) ? $title['fr'] ?? '' : $title) ?: "Sans titre (n° $row[id])";
     $tags = [];
+    if ($table === 'stats') {
+        $title = trim("$row[value] $row[unit]") . " — $title";
+    } elseif ($table === 'articles') {
+        $tags[] = article_state($row);
+        $tags[] = date('d/m/Y', strtotime($row['publish_from']));
+    }
     foreach ($module['fields'] as $name => $field) {
         if ($field['type'] === 'bool' && $row[$name]) {
             $tags[] = str_replace(['Afficher sur la page ', 'Afficher sur '], '', $field['label']);
@@ -227,7 +300,7 @@ foreach ($rows as $i => $row) {
         . '<div class="row-title"><a href="' . e("$list&id=$row[id]") . '">' . e($title) . '</a><small>' . e(implode(' · ', $tags)) . '</small></div>'
         . '<form method="post">' . csrf_field() . "<input type=\"hidden\" name=\"id\" value=\"$row[id]\">"
         . '<button name="action" value="toggle" class="link">' . ($row['visible'] ? 'Masquer' : 'Afficher') . '</button>'
-        . '<button name="action" value="up" class="link" aria-label="Monter"' . ($i === 0 ? ' disabled' : '') . '>↑</button>'
-        . '<button name="action" value="down" class="link" aria-label="Descendre"' . ($i === count($rows) - 1 ? ' disabled' : '') . '>↓</button></form></li>';
+        . (isset($module['order']) ? '' : '<button name="action" value="up" class="link" aria-label="Monter"' . ($i === 0 ? ' disabled' : '') . '>↑</button>'
+        . '<button name="action" value="down" class="link" aria-label="Descendre"' . ($i === count($rows) - 1 ? ' disabled' : '') . '>↓</button>') . '</form></li>';
 }
 echo '</ul></main></body></html>';

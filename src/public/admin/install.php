@@ -3,7 +3,7 @@
 // Se bloque dès qu'un compte existe.
 require __DIR__ . '/common.php';
 
-create_tables();
+sync_schema();
 if (query('SELECT COUNT(*) FROM users')->fetchColumn() > 0) {
     http_response_code(404);
     exit('Déjà installé.');
@@ -19,7 +19,6 @@ if (is_post()) {
     } elseif (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
         $error = 'E-mail invalide.';
     } elseif (!($error = check_password_rules(post('password')))) {
-        seed_tables();
         query('INSERT INTO users (email, password_hash) VALUES (?, ?)', [$email, password_hash(post('password'), PASSWORD_DEFAULT)]);
         redirect('login.php', 'Installation terminée, connectez-vous.');
     }

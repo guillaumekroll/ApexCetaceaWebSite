@@ -1,0 +1,10 @@
+# Adresses classiques (/en/rescue) : tout ce qui n'est pas un fichier passe par app.php
+Options -Indexes
+DirectoryIndex app.php index.php index.html
+
+RewriteEngine On
+RewriteRule ^sitemap\.xml$ sitemap.php [L]
+RewriteRule ^(admin|api|assets|images|uploads|vendor|videos)/ - [L]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ app.php [L]

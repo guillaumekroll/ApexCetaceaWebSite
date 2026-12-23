@@ -4,6 +4,7 @@ declare(strict_types=1);
 const LANGS = ['fr', 'en', 'es', 'de'];
 
 ini_set('display_errors', '0');
+date_default_timezone_set('Europe/Paris');
 
 function config(string $key): string
 {

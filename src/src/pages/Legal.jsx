@@ -23,7 +23,7 @@ export default function Legal() {
                 },
                 {
                   title: 'Hébergement',
-                  content: 'À définir',
+                  content: 'OVH SAS\n2 rue Kellermann, 59100 Roubaix, France\nRCS Lille Métropole 424 761 419 00045\nwww.ovhcloud.com',
                 },
                 {
                   title: 'Propriété intellectuelle',

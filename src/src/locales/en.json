@@ -198,29 +198,7 @@
       "participate": "Get involved"
     },
     "data": {
-      "title": "Data collected",
-      "axes": [
-        {
-          "key": "cartography",
-          "title": "Mapping & routes",
-          "text": "GPS data collection cross-referenced with direct observations to map sensitive areas, movement corridors and seasonal variations."
-        },
-        {
-          "key": "photoId",
-          "title": "Photo-identification",
-          "text": "Creating and updating individual catalogues using natural markings (dorsal fins, flukes). Goals: population monitoring, movement tracking, group identification and behavioural analysis."
-        },
-        {
-          "key": "acoustics",
-          "title": "Acoustics",
-          "text": "Recording and analysis of vocalisations to understand communication patterns, social organisation and behaviours in context (feeding, travelling, resting…)."
-        },
-        {
-          "key": "health",
-          "title": "Health & behaviour",
-          "text": "Observation of physical condition, social interactions, reproduction and behavioural stress. Non-intrusive and 100% opportunistic approach."
-        }
-      ]
+      "title": "Data collected"
     },
     "partners": {
       "title": "Partners & contributions",
@@ -239,7 +217,8 @@
         "title": "Scientific publications & communications",
         "items": [
           "Coming soon — our work is currently being finalised"
-        ]
+        ],
+        "read": "Read the publication"
       },
       "highlights": {
         "title": "Discoveries & notable contributions",
@@ -272,10 +251,6 @@
     }
   },
   "observation": {
-    "meta": {
-      "title": "Observation Area | Apex Cetacea",
-      "description": "Our observation area lies above the Gouf de Capbreton, an exceptional underwater canyon plunging to depths of 3,500 m."
-    },
     "hero": {
       "title": "Observation Area: The Gouf de Capbreton",
       "subtitle": "A unique study site",
@@ -341,10 +316,6 @@
     }
   },
   "rescue": {
-    "meta": {
-      "title": "Marine Rescue | Apex Cetacea",
-      "description": "Beyond observation and research, the Apex Cetacea team is trained, certified and mobilised to assist marine animals in distress."
-    },
     "hero": {
       "title": "Marine Rescue",
       "subtitle": "Our commitment: intervene, protect, save",
@@ -354,46 +325,10 @@
     "certifications": {
       "title": "A certified & recognised team",
       "intro": "Our members hold several essential certifications:",
-      "items": [
-        {
-          "title": "Green card \"Sea Turtles\" – RTMAE",
-          "text": "Official authorisation to intervene on sea turtles in France, issued by the National Stranding Network."
-        },
-        {
-          "title": "Large Whale Disentanglement training – LWDT",
-          "text": "Specialist training for the disentanglement of large cetaceans in emergency situations."
-        },
-        {
-          "title": "BDMLR certifications (British Divers Marine Life Rescue)",
-          "text": "Operational skills to intervene on stranded or injured cetaceans, pinnipeds in distress, refloating procedures and rapid health assessments."
-        },
-        {
-          "title": "Active collaboration with PELAGIS",
-          "text": "Transmission of stranding data and participation in the national monitoring network."
-        }
-      ],
       "note": "These certifications ensure that every intervention is conducted with rigour, safety and respect for the animal."
     },
     "interventions": {
-      "title": "Notable interventions",
-      "items": [
-        {
-          "title": "17 loggerhead turtles rescued — spring 2024",
-          "text": "Several Caretta caretta turtles, cold, weakened or in difficulty, were collected, stabilised and transferred to specialist care centres. A regional record and a major operation for our team."
-        },
-        {
-          "title": "Common dolphin – July 2023",
-          "text": "A Delphinus delphis in difficulty, entangled in a piece of fishing line. Net removal, health check, successful release."
-        },
-        {
-          "title": "Beluga whale from the Seine – August 2022",
-          "text": "Participation in monitoring, transport logistics and field expertise alongside the scientific committee. Unfortunately, the individual did not survive despite coordinated efforts."
-        },
-        {
-          "title": "Striped dolphin – Hossegor, 2021",
-          "text": "A Stenella coeruleoalba stranded alive. Refloating, assessment, guidance out to sea and post-release monitoring."
-        }
-      ]
+      "title": "Notable interventions"
     },
     "training": {
       "title": "Training & preparation",
@@ -414,10 +349,6 @@
     "cta": "Support our missions"
   },
   "education": {
-    "meta": {
-      "title": "Education | Apex Cetacea",
-      "description": "Apex Cetacea educates young people, students, adults and professionals about the protection of cetaceans and marine ecosystems."
-    },
     "hero": {
       "title": "Education and Awareness",
       "subtitle": "Raising awareness, sharing knowledge",
@@ -468,41 +399,7 @@
       ]
     },
     "carousel": {
-      "title": "Nos actions en images",
-      "slides": [
-        {
-          "src": "/images/education-carousel-1.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-2.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-3.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-4.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-5.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-6.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-7.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-8.jpg",
-          "caption": ""
-        }
-      ]
+      "title": "Our work in pictures"
     },
     "cta": {
       "title": "Want to get involved or host a session?",
@@ -518,7 +415,9 @@
     },
     "readMore": "Read more",
     "backToList": "Back to news",
-    "noArticles": "No news at the moment."
+    "noArticles": "No news at the moment.",
+    "linkedin": "On LinkedIn",
+    "viewPost": "View on LinkedIn"
   },
   "booking": {
     "hero": {
@@ -638,5 +537,10 @@
     "description": "They trust us and support our observation, research and rescue missions.",
     "scientific": "Scientific partners",
     "general": "General partners"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "text": "This page does not exist or is no longer available.",
+    "back": "Back to home"
   }
 }

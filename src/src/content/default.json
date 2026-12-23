@@ -918,5 +918,240 @@
    },
    "on_board": 1
   }
- ]
+ ],
+ "research_cards": [
+  {
+   "title": {
+    "fr": "Cartographie & trajets",
+    "en": "Mapping & routes",
+    "es": "Cartografía y trayectos",
+    "de": "Kartierung & Routen"
+   },
+   "text": {
+    "fr": "Collecte de données GPS et croisement avec les observations directes pour cartographier les zones sensibles, les corridors de déplacement et les variations saisonnières.",
+    "en": "GPS data collection cross-referenced with direct observations to map sensitive areas, movement corridors and seasonal variations.",
+    "es": "Recopilación de datos GPS cruzados con observaciones directas para cartografiar zonas sensibles, corredores de movimiento y variaciones estacionales.",
+    "de": "GPS-Datenerfassung und Abgleich mit direkten Beobachtungen zur Kartierung sensibler Zonen, Bewegungskorridore und saisonaler Variationen."
+   },
+   "image": "/images/research-observation.webp"
+  },
+  {
+   "title": {
+    "fr": "Photo-identification",
+    "en": "Photo-identification",
+    "es": "Foto-identificación",
+    "de": "Foto-Identifikation"
+   },
+   "text": {
+    "fr": "Création et mise à jour de catalogues d'individus grâce aux marques naturelles (dorsales, nageoires). Objectifs : suivi des populations, étude des déplacements, identification des groupes et des comportements.",
+    "en": "Creating and updating individual catalogues using natural markings (dorsal fins, flukes). Goals: population monitoring, movement tracking, group identification and behavioural analysis.",
+    "es": "Creación y actualización de catálogos individuales mediante marcas naturales (aletas dorsales, colas). Objetivos: seguimiento poblacional, estudio de movimientos, identificación de grupos y análisis conductual.",
+    "de": "Erstellung und Aktualisierung von Individualkatalogen anhand natürlicher Merkmale (Rückenflossen, Flossen). Ziele: Populationsmonitoring, Bewegungsverfolgung, Gruppenidentifikation und Verhaltensanalyse."
+   },
+   "image": "/images/research-photo-id.webp"
+  },
+  {
+   "title": {
+    "fr": "Acoustique",
+    "en": "Acoustics",
+    "es": "Acústica",
+    "de": "Akustik"
+   },
+   "text": {
+    "fr": "Enregistrement et analyse des vocalisations pour comprendre les modes de communication, l'organisation sociale et les comportements selon les contextes (nourrissage, déplacement, repos…).",
+    "en": "Recording and analysis of vocalisations to understand communication patterns, social organisation and behaviours in context (feeding, travelling, resting…).",
+    "es": "Grabación y análisis de vocalizaciones para comprender los patrones de comunicación, la organización social y los comportamientos según el contexto (alimentación, desplazamiento, descanso…).",
+    "de": "Aufzeichnung und Analyse von Lautäußerungen zum Verständnis von Kommunikationsmustern, sozialer Organisation und kontextabhängigen Verhaltensweisen (Nahrungsaufnahme, Wanderung, Ruhe…)."
+   },
+   "image": "/images/research-acoustique.webp"
+  },
+  {
+   "title": {
+    "fr": "État sanitaire & comportements",
+    "en": "Health & behaviour",
+    "es": "Estado sanitario y comportamientos",
+    "de": "Gesundheitszustand & Verhalten"
+   },
+   "text": {
+    "fr": "Observation de la condition physique, des interactions sociales, de la reproduction et du stress comportemental. Approche non intrusive et 100% opportuniste.",
+    "en": "Observation of physical condition, social interactions, reproduction and behavioural stress. Non-intrusive and 100% opportunistic approach.",
+    "es": "Observación de la condición física, interacciones sociales, reproducción y estrés conductual. Enfoque no intrusivo y 100% oportunista.",
+    "de": "Beobachtung des körperlichen Zustands, sozialer Interaktionen, Reproduktion und Verhaltensstress. Nicht-intrusiver und 100% opportunistischer Ansatz."
+   },
+   "image": "/images/research-comportement.webp"
+  }
+ ],
+ "certifications": [
+  {
+   "title": {
+    "fr": "Carte verte \"Tortues marines\" – RTMAE",
+    "en": "Green card \"Sea Turtles\" – RTMAE",
+    "es": "Tarjeta verde \"Tortugas marinas\" – RTMAE",
+    "de": "Grüne Karte \"Meeresschildkröten\" – RTMAE"
+   },
+   "text": {
+    "fr": "Autorisation officielle pour intervenir sur les tortues marines en France, délivrée par le Réseau National d'Échouages.",
+    "en": "Official authorisation to intervene on sea turtles in France, issued by the National Stranding Network.",
+    "es": "Autorización oficial para intervenir en tortugas marinas en Francia, expedida por la Red Nacional de Varamientos.",
+    "de": "Offizielle Genehmigung zum Eingreifen bei Meeresschildkröten in Frankreich, ausgestellt vom Nationalen Strandings-Netzwerk."
+   }
+  },
+  {
+   "title": {
+    "fr": "Formation \"Large Whale Disentanglement\" – LWDT",
+    "en": "Large Whale Disentanglement training – LWDT",
+    "es": "Formación \"Large Whale Disentanglement\" – LWDT",
+    "de": "Ausbildung \"Large Whale Disentanglement\" – LWDT"
+   },
+   "text": {
+    "fr": "Formation spécialisée pour le désenchevêtrement de grands cétacés en situation d'urgence.",
+    "en": "Specialist training for the disentanglement of large cetaceans in emergency situations.",
+    "es": "Formación especializada en el desenredo de grandes cetáceos en situaciones de emergencia.",
+    "de": "Spezialisierte Ausbildung für die Befreiung großer Wale aus Netzen in Notsituationen."
+   }
+  },
+  {
+   "title": {
+    "fr": "Certifications BDMLR (British Divers Marine Life Rescue)",
+    "en": "BDMLR certifications (British Divers Marine Life Rescue)",
+    "es": "Certificaciones BDMLR (British Divers Marine Life Rescue)",
+    "de": "BDMLR-Zertifizierungen (British Divers Marine Life Rescue)"
+   },
+   "text": {
+    "fr": "Compétences opérationnelles pour intervenir sur les cétacés échoués ou blessés, les pinnipèdes en détresse, les procédures de renflouage et les évaluations sanitaires rapides.",
+    "en": "Operational skills to intervene on stranded or injured cetaceans, pinnipeds in distress, refloating procedures and rapid health assessments.",
+    "es": "Competencias operativas para intervenir en cetáceos varados o heridos, pinnípedos en peligro, procedimientos de reflotamiento y evaluaciones sanitarias rápidas.",
+    "de": "Operative Kompetenzen für den Einsatz bei gestrandeten oder verletzten Walen, Flossenfüßern in Not, Wiederaufschwimmverfahren und schnellen Gesundheitsbewertungen."
+   }
+  },
+  {
+   "title": {
+    "fr": "Collaboration active avec PELAGIS",
+    "en": "Active collaboration with PELAGIS",
+    "es": "Colaboración activa con PELAGIS",
+    "de": "Aktive Zusammenarbeit mit PELAGIS"
+   },
+   "text": {
+    "fr": "Transmission des données d'échouages et participation au réseau national de suivi.",
+    "en": "Transmission of stranding data and participation in the national monitoring network.",
+    "es": "Transmisión de datos de varamientos y participación en la red nacional de seguimiento.",
+    "de": "Übermittlung von Strandungsdaten und Beteiligung am nationalen Überwachungsnetzwerk."
+   }
+  }
+ ],
+ "interventions": [
+  {
+   "title": {
+    "fr": "17 tortues Caouannes – Gouf, printemps 2024",
+    "en": "17 loggerhead turtles rescued — spring 2024",
+    "es": "17 tortugas Caouanne rescatadas — primavera 2024",
+    "de": "17 Unechte Karettschildkröten gerettet — Frühjahr 2024"
+   },
+   "text": {
+    "fr": "Plusieurs tortues Caretta caretta, froides, affaiblies ou en difficulté ont été recueillies, stabilisées puis transférées vers les centres de soins spécialisés. Un record régional et une opération majeure pour notre équipe.",
+    "en": "Several Caretta caretta turtles, cold, weakened or in difficulty, were collected, stabilised and transferred to specialist care centres. A regional record and a major operation for our team.",
+    "es": "Varias tortugas Caretta caretta, hipotérmicas, debilitadas o en dificultad fueron recogidas, estabilizadas y transferidas a centros de cuidados especializados. Un récord regional y una operación mayor para nuestro equipo.",
+    "de": "Mehrere Caretta caretta Schildkröten, unterkühlt, geschwächt oder in Schwierigkeiten, wurden aufgenommen, stabilisiert und in spezialisierte Pflegezentren transportiert. Ein regionaler Rekord und eine bedeutende Operation für unser Team."
+   },
+   "image": "/images/rescue-intervention-1.png"
+  },
+  {
+   "title": {
+    "fr": "Dauphin commun – Hossegor, juillet 2023",
+    "en": "Common dolphin – July 2023",
+    "es": "Delfín común – julio 2023",
+    "de": "Gemeiner Delphin – Juli 2023"
+   },
+   "text": {
+    "fr": "Un Delphinus delphis en difficulté, empêtré dans un morceau de ligne de pêche. Retrait du filet, vérification sanitaire, relâchement réussi.",
+    "en": "A Delphinus delphis in difficulty, entangled in a piece of fishing line. Net removal, health check, successful release.",
+    "es": "Un Delphinus delphis en dificultad, enredado en un trozo de línea de pesca. Retirada de la red, verificación sanitaria, liberación exitosa.",
+    "de": "Ein Delphinus delphis in Schwierigkeiten, in einem Stück Angelschnur verfangen. Entfernung des Netzes, Gesundheitsprüfung, erfolgreiche Freilassung."
+   },
+   "image": "/images/rescue-intervention-2.jpg"
+  },
+  {
+   "title": {
+    "fr": "Béluga 'Lys' – La Seine, août 2022",
+    "en": "Beluga whale from the Seine – August 2022",
+    "es": "Beluga del Sena – agosto 2022",
+    "de": "Beluga der Seine – August 2022"
+   },
+   "text": {
+    "fr": "Participation au suivi, à la logistique de transport et à l'expertise terrain auprès du comité scientifique. Malheureusement, l'individu n'a pas survécu malgré les efforts coordonnés.",
+    "en": "Participation in monitoring, transport logistics and field expertise alongside the scientific committee. Unfortunately, the individual did not survive despite coordinated efforts.",
+    "es": "Participación en el seguimiento, la logística de transporte y la experiencia de campo junto al comité científico. Lamentablemente, el individuo no sobrevivió a pesar de los esfuerzos coordinados.",
+    "de": "Beteiligung an Überwachung, Transportlogistik und Feldeinsatz beim wissenschaftlichen Komitee. Leider überlebte das Tier trotz koordinierter Bemühungen nicht."
+   },
+   "image": "/images/rescue-intervention-3.png"
+  },
+  {
+   "title": {
+    "fr": "Dauphin bleu-et-blanc – Hossegor, juillet 2021",
+    "en": "Striped dolphin – Hossegor, 2021",
+    "es": "Delfín listado – Hossegor, 2021",
+    "de": "Blau-weißer Delphin – Hossegor, 2021"
+   },
+   "text": {
+    "fr": "Un Stenella coeruleoalba échoué vivant. Renflouage, évaluation, guidage vers le large et suivi post-relâche.",
+    "en": "A Stenella coeruleoalba stranded alive. Refloating, assessment, guidance out to sea and post-release monitoring.",
+    "es": "Un Stenella coeruleoalba varado vivo. Reflotamiento, evaluación, guía hacia mar abierto y seguimiento post-liberación.",
+    "de": "Ein lebend gestrandeter Stenella coeruleoalba. Wiederaufschwimmen, Beurteilung, Leitung ins offene Meer und Nachverfolgung nach der Freilassung."
+   },
+   "image": "/images/rescue-intervention-4.png"
+  }
+ ],
+ "gallery": [
+  {
+   "image": "/images/education-carousel-1.jpg",
+   "caption": {
+    "fr": ""
+   }
+  },
+  {
+   "image": "/images/education-carousel-2.jpg",
+   "caption": {
+    "fr": ""
+   }
+  },
+  {
+   "image": "/images/education-carousel-3.jpg",
+   "caption": {
+    "fr": ""
+   }
+  },
+  {
+   "image": "/images/education-carousel-4.jpg",
+   "caption": {
+    "fr": ""
+   }
+  },
+  {
+   "image": "/images/education-carousel-5.jpg",
+   "caption": {
+    "fr": ""
+   }
+  },
+  {
+   "image": "/images/education-carousel-6.jpg",
+   "caption": {
+    "fr": ""
+   }
+  },
+  {
+   "image": "/images/education-carousel-7.jpg",
+   "caption": {
+    "fr": ""
+   }
+  },
+  {
+   "image": "/images/education-carousel-8.jpg",
+   "caption": {
+    "fr": ""
+   }
+  }
+ ],
+ "articles": [],
+ "linkedin_posts": [],
+ "publications": []
 }

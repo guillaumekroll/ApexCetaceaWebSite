@@ -5,19 +5,16 @@ import { usePath } from '../paths';
 import { useContent } from '../content/content';
 
 export default function Research() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
+  const { t } = useTranslation();
   const path = usePath();
 
-  const dataAxes       = t('research.data.axes',                  { returnObjects: true }) || [];
   const contributions  = t('research.partners.contributions',     { returnObjects: true }) || [];
-  const { stats, partners, tr } = useContent();
+  const { stats, partners, research_cards: cards, publications, tr } = useContent();
   const partnersList   = partners.filter(p => p.is_scientific).map(p => tr(p.name));
   const statsItems     = stats.filter(s => s.on_research);
   const pubItems       = t('research.results.publications.items', { returnObjects: true }) || [];
   const roles          = t('research.contribute.join.roles',      { returnObjects: true }) || [];
 
-  const obsPath = { fr: '/zone-observation', en: '/en/observation-area', es: '/es/zona-observacion', de: '/de/beobachtungsgebiet' };
 
   return (
     <>
@@ -46,7 +43,7 @@ export default function Research() {
             {/* Photo */}
             <div className="col-12 col-lg-5" style={{ minHeight: '420px', position: 'relative' }}>
               <img
-                src="/images/research-objectif.png"
+                src="/images/research-objectif.webp"
                 alt="Globicéphale"
                 style={{
                   position: 'absolute', inset: 0,
@@ -68,39 +65,32 @@ export default function Research() {
             <h2 className="section-title mb-0">{t('research.data.title')}</h2>
           </div>
           <div className="row g-4">
-            {dataAxes.map((axis, i) => {
-              const images = [
-                '/images/research-observation.png',
-                '/images/research-photo-id.jpg',
-                '/images/research-acoustique.png',
-                '/images/research-comportement.png',
-              ];
-              return (
-                <div key={axis.key || i} className="col-12 col-md-6">
+            {cards.map((card, i) => (
+                <div key={card.id ?? i} className="col-12 col-md-6">
                   <div style={{ height: '100%', display: 'flex', flexDirection: 'column', border: '1px solid rgba(255,255,255,0.07)', overflow: 'hidden' }}>
                     {/* Image */}
                     <div className="no-radius" style={{ position: 'relative', height: '392px', overflow: 'hidden', flexShrink: 0 }}>
                       <img
-                        src={images[i]}
-                        alt={axis.title}
+                        src={card.image}
+                        alt=""
+                        loading="lazy"
                         style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', filter: 'brightness(1.2)' }}
                       />
                       {/* Content */}
                       <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(17,17,17,0.9) 0%, transparent 20%)' }} />
                       <div style={{ position: 'absolute', bottom: '1.25rem', left: '1.25rem', fontFamily: "'Barlow Condensed',sans-serif", fontWeight: 800, fontSize: '1.4rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#fff', lineHeight: 1 }}>
-                        {axis.title}
+                        {tr(card.title)}
                       </div>
                     </div>
                     {/* Content */}
                     <div className="no-radius" style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', flex: 1, borderTop: '2px solid rgba(0,180,216,0.4)' }}>
                       <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', lineHeight: 1.75, marginBottom: 0 }}>
-                        {axis.text}
+                        {tr(card.text)}
                       </p>
                     </div>
                   </div>
                 </div>
-              );
-            })}
+            ))}
           </div>
         </div>
       </section>
@@ -126,7 +116,7 @@ export default function Research() {
               </ul>
             </div>
             <div className="col-12 col-lg-5 d-flex align-items-center">
-              <Link to={obsPath[lang]} className="btn btn-outline-light btn-sm">
+              <Link to={path('observation')} className="btn btn-outline-light btn-sm">
                 {t('research.partners.ctaObs')} →
               </Link>
             </div>
@@ -179,7 +169,14 @@ export default function Research() {
                 {t('research.results.publications.title')}
               </h3>
               <div style={{ borderLeft: '2px solid rgba(0,180,216,0.3)', paddingLeft: '1.5rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
-                {pubItems.map((item, i) => (
+                {publications.map(pub => (
+                  <div key={pub.id} style={{ color: 'rgba(255,255,255,0.7)', fontSize: '0.95rem', lineHeight: 1.7 }}>
+                    <strong style={{ color: '#fff' }}>{pub.title}</strong>
+                    <div>{[pub.authors, pub.journal, pub.year].filter(Boolean).join(' · ')}</div>
+                    {pub.url && <a href={pub.url} target="_blank" rel="noopener noreferrer">{t('research.results.publications.read')} →</a>}
+                  </div>
+                ))}
+                {publications.length === 0 && pubItems.map((item, i) => (
                   <p key={i} style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.9rem', lineHeight: 1.8, margin: 0, fontStyle: 'italic' }}>
                     {item}
                   </p>
