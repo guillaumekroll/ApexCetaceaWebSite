@@ -1,11 +1,12 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/ui/PageHero';
+import { usePath } from '../paths';
 
 export default function Education() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
 
   const actions = t('education.actions.items', { returnObjects: true });
   const objectives = t('education.objectives.items', { returnObjects: true });
@@ -14,37 +15,13 @@ export default function Education() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="page-hero">
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/education-hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'top' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 60%, transparent 100%)' }} />
-
-        {/* Texte visible uniquement sur desktop */}
-        <div className="container pb-5 d-none d-md-block" style={{ position: 'relative', zIndex: 1 }}>
-          <h1 className="section-title" style={{ fontSize: 'clamp(1.6rem,4vw,3.2rem)', marginBottom: '0.5rem' }}>
-            {t('education.hero.title')}
-          </h1>
-          <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 400, fontSize: '1.3rem', color: '#00b4d8', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem' }}>
-            {t('education.hero.subtitle')}
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '680px', lineHeight: 1.8, fontSize: '1rem', marginBottom: 0 }}>
-            {t('education.hero.description')}
-          </p>
-        </div>
-      </section>
-
-      {/* Titre/sous-titre sous le hero — mobile uniquement */}
-      <div className="container d-md-none" style={{ padding: '1.5rem 1rem 0' }}>
-        <h1 className="section-title" style={{ fontSize: 'clamp(1.6rem,4vw,3.2rem)', marginBottom: '0.5rem' }}>
-          {t('education.hero.title')}
-        </h1>
-        <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 400, fontSize: '1.3rem', color: '#00b4d8', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem' }}>
-          {t('education.hero.subtitle')}
-        </h2>
-        <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '680px', lineHeight: 1.8, fontSize: '1rem', marginBottom: 0 }}>
-          {t('education.hero.description')}
-        </p>
-      </div>
+      <PageHero
+        title={t('education.hero.title')}
+        subtitle={t('education.hero.subtitle')}
+        description={t('education.hero.description')}
+        image="/images/education-hero.jpg"
+        position="center 25%"
+      />
 
       {/* Nos actions concrètes */}
       <section id="actions" className="section section-dark">
@@ -236,7 +213,7 @@ export default function Education() {
               </a>
             </div>
             <div style={{ flexShrink: 0 }}>
-              <Link to={`${prefix}/contact`} className="btn btn-primary btn-lg">
+              <Link to={path('contact')} className="btn btn-primary btn-lg">
                 {t('education.cta.ctaContact')}
               </Link>
             </div>

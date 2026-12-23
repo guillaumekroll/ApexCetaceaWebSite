@@ -1,44 +1,41 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import Icon from '../components/ui/Icon';
+import { usePath } from '../paths';
+import { useContent } from '../content/content';
 
 // ── Hero ──────────────────────────────────────────────────────
 function HeroSection() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
 
   return (
-    <section style={{ background: '#000000' }}>
+    <section className="home-hero">
+      {/* L'image d'attente est aussi l'image fixe si l'utilisateur a désactivé les animations */}
+      <video
+        className="home-hero-video"
+        poster="/images/hero-poster.jpg"
+        autoPlay={!window.matchMedia('(prefers-reduced-motion: reduce)').matches}
+        loop muted playsInline aria-hidden="true"
+      >
+        <source src="/videos/hero-loop-mobile.mp4" type="video/mp4" media="(max-width: 767px)" />
+        <source src="/videos/hero-loop.mp4" type="video/mp4" />
+      </video>
+      <div className="home-hero-overlay" />
 
-      {/* Bloc 1 — Vidéo pleine largeur */}
-      <div style={{ position: 'relative' }}>
-        <video
-          autoPlay loop muted playsInline
-          style={{ width: '100%', aspectRatio: '16/9', display: 'block', objectFit: 'cover' }}
-        >
-          <source src="/videos/hero.mp4" type="video/mp4" />
-        </video>
-  
-      </div>
-
-      {/* Bloc 2 — Texte + boutons centré */}
-      <div className="container text-center" style={{ padding: '2.5rem 1rem 1.5rem', position: 'relative', zIndex: 1 }}>
+      <div className="container home-hero-content">
         <h1 className="hero-title mb-3">{t('home.hero.title')}</h1>
-        <p className="hero-subtitle mb-4" style={{ maxWidth: '75%', margin: '0 auto 1.5rem' }}>{t('home.hero.subtitle')}</p>
+        <p className="hero-subtitle">{t('home.hero.subtitle')}</p>
         <div className="d-flex flex-wrap gap-3 justify-content-center">
-          <Link to={`${prefix}/reservation`} className="btn btn-primary btn-lg">{t('home.hero.ctaPrimary')}</Link>
-          <Link to={`${prefix}/expeditions`} className="btn btn-outline-light btn-lg">{t('home.hero.ctaSecondary')}</Link>
+          <Link to={path('booking')} className="btn btn-primary btn-lg">{t('home.hero.ctaPrimary')}</Link>
+          <Link to={path('expeditions')} className="btn btn-outline-light btn-lg">{t('home.hero.ctaSecondary')}</Link>
         </div>
       </div>
 
-      {/* Bloc 3 — Scroll indicator */}
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', padding: '1.25rem 0 2rem', gap: '0.5rem' }}>
-        <span style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase' }}>
-          {t('home.hero.scroll')}
-        </span>
-        <div style={{ width: '1px', height: '36px', background: 'linear-gradient(to bottom, rgba(255,255,255,0.4), transparent)', animation: 'bounce 2s infinite' }} />
+      <div className="home-hero-scroll" aria-hidden="true">
+        <span>{t('home.hero.scroll')}</span>
+        <div className="home-hero-scroll-line" />
       </div>
-
     </section>
   );
 }
@@ -46,10 +43,8 @@ function HeroSection() {
 // ── Stats ─────────────────────────────────────────────────────
 function StatsSection() {
   const { t } = useTranslation();
-  const stats = ['members', 'animals', 'rescues', 'species'].map(key => ({
-    value: t(`home.stats.${key}.value`),
-    label: t(`home.stats.${key}.label`),
-  }));
+  const { stats: allStats, tr } = useContent();
+  const stats = allStats.filter(s => s.on_home);
 
   return (
     <section style={{
@@ -65,7 +60,7 @@ function StatsSection() {
       <div className="container" style={{ position: 'relative', zIndex: 1 }}>
         <p className="section-label text-center mb-4">{t('home.stats.label')}</p>
         <div className="row g-4 justify-content-center">
-          {stats.map(({ value, label }, i) => (
+          {stats.map(({ value, unit, label }, i) => (
             <div key={i} className="col-6 col-md-3 text-center">
               <div style={{
                 background: 'linear-gradient(135deg, rgba(0,180,216,0.15) 0%, rgba(0,180,216,0.05) 100%)',
@@ -73,8 +68,8 @@ function StatsSection() {
                 padding: '1.25rem 1rem',
                 height: '100%',
               }}>
-                <div className="stat-number">{value}</div>
-                <div className="stat-label mt-1">{label}</div>
+                <div className="stat-number">{value}{unit && ` ${unit}`}</div>
+                <div className="stat-label mt-1">{tr(label)}</div>
               </div>
             </div>
           ))}
@@ -86,33 +81,28 @@ function StatsSection() {
 
 // ── Pillars ───────────────────────────────────────────────────
 function PillarsSection() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
 
   const pillars = [
     {
       key: 'observation',
-      icon: '🔭',
-      to: `${prefix}/expeditions`,
+      to: path('expeditions'),
       bg: '/images/observation.jpg',
     },
     {
       key: 'research',
-      icon: '🔬',
-      to: `${prefix}/recherche`,
+      to: path('research'),
       bg: '/images/underwater-light.jpg',
     },
     {
       key: 'rescue',
-      icon: '🛟',
-      to: `${prefix}/sauvetage`,
+      to: path('rescue'),
       bg: '/images/rescue-boat.jpg',
     },
     {
       key: 'education',
-      icon: '📡',
-      to: `${prefix}/sensibilisation`,
+      to: path('education'),
       bg: '/images/dolphins-underwater.jpg',
     },
   ];
@@ -130,10 +120,10 @@ function PillarsSection() {
         </div>
 
         <div className="row g-3">
-          {pillars.map(({ key, icon, to }) => (
+          {pillars.map(({ key, to }) => (
             <div key={key} className="col-12 col-sm-6 col-lg-3">
               <div className="pillar-card">
-                <div className="pillar-icon">{icon}</div>
+                <div className="pillar-icon"><Icon name={key} size={34} /></div>
                 <div className="pillar-title">{t(`home.pillars.${key}.title`)}</div>
                 <p className="pillar-text">{t(`home.pillars.${key}.text`)}</p>
                 <Link to={to} className="pillar-link">
@@ -151,9 +141,8 @@ function PillarsSection() {
 
 // ── CTA Banner ────────────────────────────────────────────────
 function CTABannerSection() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
 
   return (
     <section className="cta-banner">
@@ -190,11 +179,11 @@ function CTABannerSection() {
             </p>
           </div>
           <div className="col-12 col-md-4 d-flex flex-column flex-sm-row flex-md-column gap-2">
-            <Link to={`${prefix}/reservation`} className="btn btn-lg">
+            <Link to={path('booking')} className="btn btn-lg">
               {t('home.ctaBanner.cta')}
             </Link>
             <Link
-              to={`${prefix}/reservation`}
+              to={path('booking')}
               className="btn btn-lg"
               style={{
                 background: 'transparent',
@@ -217,9 +206,8 @@ function CTABannerSection() {
 
 // ── Expedition Preview ────────────────────────────────────────
 function ExpeditionPreviewSection() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
 
   return (
     <section className="section section-mid">
@@ -265,12 +253,12 @@ function ExpeditionPreviewSection() {
                 <div className="price-amount">{t('expeditions.booking.price')}</div>
                 <div className="price-label">{t('expeditions.booking.priceLabel')}</div>
               </div>
-              <Link to={`${prefix}/expeditions#reserver`} className="btn btn-primary">
+              <Link to={`${path('expeditions')}#reserver`} className="btn btn-primary">
                 {t('expeditions.cta')}
               </Link>
             </div>
             <div>
-              <Link to={`${prefix}/expeditions`} className="btn btn-outline-light btn-sm">
+              <Link to={path('expeditions')} className="btn btn-outline-light btn-sm">
                 {t('common.learnMore')}
               </Link>
             </div>
@@ -300,7 +288,7 @@ function LocationSection() {
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginBottom: '2rem' }}>
               <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
-                <span style={{ color: '#00d4ff', fontSize: '1.1rem', marginTop: '0.05rem', flexShrink: 0 }}>📍</span>
+                <Icon name="pin" size={20} style={{ color: '#00b4d8', marginTop: '0.1rem' }} />
                 <div>
                   <div style={{ color: '#fff', fontWeight: 500, fontSize: '0.9rem', marginBottom: '0.2rem' }}>{t('location.detail')}</div>
                   <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.85rem' }}>{t('location.address')}</div>

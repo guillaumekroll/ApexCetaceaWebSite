@@ -1,10 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/ui/PageHero';
+import { usePath } from '../paths';
 
 export default function ObservationArea() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
 
   const geologyStats = t('observation.why.geology.stats', { returnObjects: true });
   const magnetReasons = t('observation.why.magnet.reasons', { returnObjects: true });
@@ -19,24 +20,13 @@ export default function ObservationArea() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="page-hero">
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/observation-hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 60%, transparent 100%)' }} />
-
-
-        <div className="container pb-5" style={{ position: 'relative', zIndex: 1 }}>
-          <h1 className="section-title" style={{ fontSize: 'clamp(1.6rem,4vw,3.2rem)', marginBottom: '0.5rem' }}>
-            {t('observation.hero.title')}
-          </h1>
-          <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 400, fontSize: '1.3rem', color: '#00b4d8', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem' }}>
-            {t('observation.hero.subtitle')}
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.7)', maxWidth: '680px', lineHeight: 1.8, fontSize: '1rem', marginBottom: 0 }}>
-            {t('observation.hero.description')}
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title={t('observation.hero.title')}
+        subtitle={t('observation.hero.subtitle')}
+        description={t('observation.hero.description')}
+        image="/images/observation-hero.jpg"
+        position="75% center"
+      />
 
       {/* Pourquoi ce lieu est spécial — 50/50 image + texte */}
       <section className="section section-dark">
@@ -44,13 +34,15 @@ export default function ObservationArea() {
           <div className="row align-items-stretch g-5">
 
             {/* Carte / image */}
-            <div className="col-12 col-lg-5 order-lg-2" style={{ minHeight: '400px', position: 'relative' }}>
-              <img
-                src="/images/gouf-map.jpg"
-                alt="Carte du Gouf de Capbreton"
-                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-                onError={e => { e.target.style.display = 'none'; }}
-              />
+            <div className="col-12 col-lg-5 order-lg-2">
+              <div style={{ position: 'relative', height: '100%', minHeight: '400px' }}>
+                <img
+                  src="/images/gouf-map.jpg"
+                  alt="Carte du Gouf de Capbreton"
+                  style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                  onError={e => { e.target.style.display = 'none'; }}
+                />
+              </div>
             </div>
 
             {/* Texte */}
@@ -145,7 +137,7 @@ export default function ObservationArea() {
             </div>
 
             <div className="col-12 col-lg-5 text-lg-center">
-              <Link to={`${prefix}/expeditions#reserver`} className="btn btn-primary btn-lg">
+              <Link to={`${path('expeditions')}#reserver`} className="btn btn-primary btn-lg">
                 {t('observation.science.cta')}
               </Link>
             </div>

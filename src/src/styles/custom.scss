@@ -41,6 +41,8 @@ $navbar-padding-y:           1rem;
 
 * { box-sizing: border-box; }
 
+:root { --nav-h: 93px; } // hauteur de .navbar-apex en haut de page
+
 html {
   scroll-behavior: smooth;
   overflow-x: hidden;
@@ -58,10 +60,12 @@ body {
 }
 
 // Compense la navbar fixed pour éviter l'overlap sur le contenu
-main { padding-top: 72px; }
+main { padding-top: var(--nav-h); }
 
-// Sur les sections hero fullscreen, annule le padding-top du main
-.hero-fullscreen-fix { margin-top: -72px; }
+// Les gouttières g-5 (3rem) débordent du container sous 992px : on les réduit
+@include media-breakpoint-down(lg) {
+  .row.g-5 { --bs-gutter-x: #{$grid-gutter-width}; }
+}
 
 // ── Typography ──────────────────────────────────────────────
 
@@ -191,9 +195,26 @@ h4, h5, h6,
     text-transform: uppercase;
     color: rgba(255,255,255,0.8) !important;
     padding: 0.4rem 0.75rem !important;
+    white-space: nowrap;
     transition: color 0.2s;
 
     &:hover, &.active { color: $primary !important; }
+  }
+
+  // Petits téléphones : logo + bouton + burger doivent tenir sur une ligne
+  @media (max-width: 400px) {
+    .navbar-brand { margin-right: 0; img { height: 34px; } }
+    .btn { padding-left: 1rem; padding-right: 1rem; letter-spacing: 0.04em; font-size: 0.8rem; }
+  }
+
+  // 1200–1400px : resserré pour que les libellés longs (ES) tiennent
+  @media (min-width: 1200px) and (max-width: 1399.98px) {
+    .nav-link { padding-left: 0.55rem !important; padding-right: 0.55rem !important; }
+  }
+
+  // Menu mobile : défile si plus haut que l'écran (téléphone en paysage)
+  @include media-breakpoint-down(xl) {
+    .navbar-collapse { max-height: calc(100vh - var(--nav-h)); overflow-y: auto; }
   }
 
   .lang-btn {
@@ -221,84 +242,68 @@ h4, h5, h6,
 // HERO
 // ============================================================
 
-// Section hero : pleine largeur fenêtre, vidéo toujours 100% de la section
-.hero-section {
+// Accueil : vidéo en fond plein écran, texte par-dessus. Passe sous la navbar.
+.home-hero {
   position: relative;
-  width: 100%;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--nav-h));
+  padding-top: var(--nav-h);
   overflow: hidden;
   background: #0d0d0d;
-
-  // Desktop : hauteur plein écran, texte superposé
-  @include media-breakpoint-up(md) {
-    height: 100vh;
-    min-height: 600px;
-  }
 }
 
-.hero-video-wrapper {
-  position: relative;
-  width: 100%;
-  overflow: hidden;
-
-  // Desktop : absolute couvrant toute la section
-  @include media-breakpoint-up(md) {
-    position: absolute;
-    inset: 0;
-    height: 100%;
-  }
-
-  // Mobile : padding-bottom trick pour forcer ratio 16/9
-  @include media-breakpoint-down(md) {
-    height: 0;
-    padding-bottom: 56.25%; // 9/16 = 56.25%
-  }
-
-  video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center top;
-    display: block;
-  }
-}
-
-.hero-overlay {
+.home-hero-video {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.4) 32%, rgba(0,0,0,0.08) 55%, transparent 70%);
-
-  @include media-breakpoint-down(md) {
-    display: none;
-  }
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-// Contenu desktop : superposé sur la vidéo
-.hero-content-desktop {
+.home-hero-overlay {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: clamp(90px, 13vh, 135px);
-  z-index: 2;
-
-  @include media-breakpoint-down(md) {
-    display: none !important;
-  }
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.5) 55%, #0d0d0d 100%);
 }
 
-// Contenu mobile : sous la vidéo
-.hero-content-mobile {
-  padding: 2rem 1.25rem 2.5rem;
+.home-hero-content {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+  text-align: center;
+}
 
-  @include media-breakpoint-up(md) {
-    display: none !important;
-  }
+.home-hero-scroll {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 1.5rem;
+  color: rgba(255,255,255,0.6);
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.home-hero-scroll-line {
+  width: 1px;
+  height: 36px;
+  background: linear-gradient(to bottom, rgba(255,255,255,0.6), transparent);
+  animation: bounce 2s infinite;
 }
 
 .hero-title {
-  font-size: clamp(1.6rem, 4vw, 2.8rem);
-  line-height: 1;
+  font-size: clamp(1.6rem, 4vw, 3.4rem);
+  line-height: 1.15;
   text-shadow: 0 2px 20px rgba(0,0,0,0.5);
 }
 
@@ -306,13 +311,15 @@ h4, h5, h6,
   font-family: 'Inter', sans-serif;
   font-weight: 300;
   font-size: clamp(1rem, 2vw, 1.25rem);
-  color: rgba(255,255,255,0.75);
+  color: rgba(255,255,255,0.85);
   letter-spacing: 0.05em;
+  max-width: 720px;
+  margin-bottom: 2rem;
 }
 
 @keyframes bounce {
-  0%, 100% { transform: translateX(-50%) translateY(0); }
-  50% { transform: translateX(-50%) translateY(6px); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(6px); }
 }
 
 // ============================================================
@@ -329,19 +336,56 @@ h4, h5, h6,
 .section-darker  { background-color: #080808; }
 .section-mid     { background-color: #111; }
 
-// Hero banner des pages intérieures
+// Hero des pages intérieures (components/ui/PageHero.jsx)
 .page-hero {
   position: relative;
-  height: 55vh;
-  min-height: 380px;
   display: flex;
   align-items: flex-end;
-  overflow: hidden;
+  min-height: clamp(280px, 55vh, 620px);
+}
 
-  @include media-breakpoint-down(md) {
-    height: 34vh;
-    min-height: 210px;
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0.45) 50%, rgba(0,0,0,0.1) 100%);
   }
+}
+
+.page-hero-content {
+  position: relative;
+  padding-top: 6rem;
+  padding-bottom: 2.5rem;
+
+  // Sur mobile : on laisse voir la photo au-dessus du texte
+  @include media-breakpoint-down(md) { padding-top: 8rem; padding-bottom: 1.75rem; }
+}
+
+.page-hero-title {
+  font-size: clamp(1.6rem, 4.5vw, 3.5rem);
+  line-height: 1.2;
+  margin-bottom: 0.5rem;
+}
+
+.page-hero-subtitle {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  color: $primary;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.page-hero-description {
+  color: rgba(255,255,255,0.8);
+  max-width: 680px;
+  line-height: 1.7;
+  margin-bottom: 0;
 }
 
 // Section avec image de fond
@@ -400,7 +444,7 @@ h4, h5, h6,
 // ── Images arrondies — même radius que les boîtes ───────────────
 
 // Toutes les images de contenu (hors hero/navbar/footer)
-main img:not(.navbar-apex img):not(.page-hero img):not(.hero-section img) {
+main img:not(.navbar-apex img) {
   border-radius: 30px;
 }
 
@@ -489,6 +533,78 @@ main img:not(.navbar-apex img):not(.page-hero img):not(.hero-section img) {
 
     &:hover { gap: 0.7rem; color: $primary; }
   }
+}
+
+// ── Fiches membres et partenaires ────────────────────────────
+
+.member-card,
+.partner-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 30px;
+}
+
+.member-card {
+  img, .member-card-placeholder {
+    width: 100%;
+    aspect-ratio: 3/4;
+    object-fit: cover;
+    object-position: top;
+    border-radius: 0 !important;
+  }
+
+  .member-card-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba($primary, 0.08);
+    color: rgba($primary, 0.6);
+    font-size: 4rem;
+  }
+}
+
+.member-card-body { padding: 1.1rem 1.25rem 1.35rem; }
+.member-card-role { color: $primary; font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.25rem; }
+.member-card-name { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.1rem; letter-spacing: 0.05em; margin-bottom: 0.5rem; }
+.member-card-bio { color: rgba(255,255,255,0.6); font-size: 0.85rem; line-height: 1.6; margin-bottom: 0; }
+.member-card-badge { display: inline-block; margin-top: 0.85rem; padding: 0.2rem 0.7rem; border: 1px solid rgba($primary, 0.5); border-radius: 99px; color: $primary; font-size: 0.75rem; }
+
+.partner-card {
+  color: #fff;
+  text-decoration: none;
+}
+
+a.partner-card {
+  transition: border-color 0.2s, transform 0.2s;
+  &:hover, &:focus-visible { border-color: $primary; transform: translateY(-3px); }
+}
+
+.partner-card-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  padding: 1.5rem;
+  background: #fff;
+
+  img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 4px !important; }
+}
+
+.partner-card-name {
+  padding: 0.85rem 1rem;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  text-align: center;
+  text-transform: uppercase;
+
+  span { display: block; color: rgba(255,255,255,0.55); font-weight: 400; text-transform: none; }
 }
 
 // ── CTA Banner ───────────────────────────────────────────────
@@ -582,6 +698,11 @@ main img:not(.navbar-apex img):not(.page-hero img):not(.hero-section img) {
   padding: 1rem 1.5rem;
   margin-bottom: 2rem;
 
+  .price-gift {
+    text-align: right;
+    @include media-breakpoint-down(sm) { text-align: left; }
+  }
+
   .price-amount {
     font-family: 'Inter', sans-serif;
     font-weight: 300;
@@ -606,7 +727,6 @@ main img:not(.navbar-apex img):not(.page-hero img):not(.hero-section img) {
 // ============================================================
 
 @include media-breakpoint-down(sm) {
-  .hero-title { font-size: 1.6rem; }
   .section { padding: 3.5rem 0; }
   .pillar-card { padding: 1.5rem 1.25rem; }
 }

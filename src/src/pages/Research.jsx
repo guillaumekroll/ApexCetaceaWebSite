@@ -1,38 +1,39 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/ui/PageHero';
+import { usePath } from '../paths';
+import { useContent } from '../content/content';
 
 export default function Research() {
   const { t, i18n } = useTranslation();
   const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const path = usePath();
 
   const dataAxes       = t('research.data.axes',                  { returnObjects: true }) || [];
   const contributions  = t('research.partners.contributions',     { returnObjects: true }) || [];
-  const partnersList   = t('research.partners.list',             { returnObjects: true }) || [];
-  const statsItems     = t('research.results.stats.items',        { returnObjects: true }) || [];
+  const { stats, partners, tr } = useContent();
+  const partnersList   = partners.filter(p => p.is_scientific).map(p => tr(p.name));
+  const statsItems     = stats.filter(s => s.on_research);
   const pubItems       = t('research.results.publications.items', { returnObjects: true }) || [];
   const roles          = t('research.contribute.join.roles',      { returnObjects: true }) || [];
 
-  const expPath = { fr: '/expeditions', en: '/en/expeditions', es: '/es/expediciones', de: '/de/expeditionen' };
   const obsPath = { fr: '/zone-observation', en: '/en/observation-area', es: '/es/zona-observacion', de: '/de/beobachtungsgebiet' };
 
   return (
     <>
-      {/* Hero */}
-      <section className="page-hero">
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/research-hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 100%)' }} />
-        <div className="container pb-5" style={{ position: 'relative', zIndex: 1 }}>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2rem,4.8vw,4rem)' }}>{t('research.hero.title')}</h1>
-        </div>
-      </section>
+      <PageHero
+        title={t('research.hero.title')}
+        subtitle={t('research.hero.subtitle')}
+        image="/images/research-hero.jpg"
+        position="center 55%"
+      />
 
       {/* Mission */}
       <section className="section section-dark" style={{ overflow: 'hidden' }}>
         <div className="container">
           <div className="row align-items-stretch g-0">
             {/* Texte */}
-            <div className="col-12 col-lg-7" style={{ padding: '3rem 3rem 3rem 0', display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
+            <div className="col-12 col-lg-7 d-flex flex-column justify-content-center py-lg-5 pe-lg-5">
               <div style={{ borderLeft: '3px solid #00b4d8', paddingLeft: '2rem', marginBottom: '2rem' }}>
                 <h2 className="section-title mb-0">{t('research.mission.title')}</h2>
               </div>
@@ -166,8 +167,8 @@ export default function Research() {
           <div className="row g-5 mb-5">
             {statsItems.map((s, i) => (
               <div key={i} className="col-6 col-md-3 text-center" style={{ padding: '1.5rem 1rem' }}>
-                <div className="stat-number">{s.value}</div>
-                <div className="stat-label mt-2">{s.label}</div>
+                <div className="stat-number">{s.value}{s.unit && ` ${s.unit}`}</div>
+                <div className="stat-label mt-2">{tr(s.label)}</div>
               </div>
             ))}
           </div>
@@ -232,8 +233,8 @@ export default function Research() {
                   </p>
                 </div>
                 <div className="d-flex flex-column flex-sm-row gap-2">
-                  <Link to={`${prefix}/contact`} className="btn btn-primary">{t('research.contribute.cta.ctaContact')}</Link>
-                  <Link to={`${expPath[lang]}#reserver`} className="btn btn-outline-light">{t('research.contribute.cta.ctaBook')}</Link>
+                  <Link to={path('contact')} className="btn btn-primary">{t('research.contribute.cta.ctaContact')}</Link>
+                  <Link to={`${path('expeditions')}#reserver`} className="btn btn-outline-light">{t('research.contribute.cta.ctaBook')}</Link>
                 </div>
               </div>
             </div>

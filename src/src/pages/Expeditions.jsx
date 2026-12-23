@@ -1,22 +1,15 @@
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
+import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/ui/PageHero';
+import Icon from '../components/ui/Icon';
+import MemberCard from '../components/ui/MemberCard';
+import { useContent } from '../content/content';
+import { usePath } from '../paths';
 
 const MAPS_URL = 'https://www.google.fr/maps/place/APEX+CETACEA/@43.6547343,-1.4415508,889m/data=!3m2!1e3!4b1!4m6!3m5!1s0xd515bce0e0fb92b:0xbd701036f8131664!8m2!3d43.6547343!4d-1.4389705!16s%2Fg%2F11rfmz1n6q';
 const EMBED_URL = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2795.0!2d-1.4389705!3d43.6547343!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd515bce0e0fb92b%3A0xbd701036f8131664!2sAPEX%20CETACEA!5e0!3m2!1sfr!2sfr!4v1710000000000!5m2!1sfr!2sfr';
-
-function HeroBanner({ title, subtitle, bg }) {
-  return (
-    <section className="page-hero">
-      <div style={{ position: 'absolute', inset: 0, backgroundImage: `url(${bg})`, backgroundSize: 'cover', backgroundPosition: 'top' }} />
-      <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 100%)' }} />
-      <div className="container pb-5" style={{ position: 'relative', zIndex: 1 }}>
-        <h1 className="section-title" style={{ fontSize: 'clamp(2rem,4.8vw,4rem)' }}>{title}</h1>
-        {subtitle && <p style={{ color: 'rgba(255,255,255,0.65)', fontSize: '1.1rem', marginTop: '0.5rem', maxWidth: '700px' }}>{subtitle}</p>}
-      </div>
-    </section>
-  );
-}
 
 const DEBUG_MODE = false;
 
@@ -166,7 +159,8 @@ function BookingPanel({ t }) {
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.5rem' }}>
             <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: '1.4rem', textTransform: 'uppercase', color: '#fff', margin: 0, letterSpacing: '0.05em' }}>
-              🎁 Bon cadeau
+              <Icon name="gift" size={22} style={{ color: '#00b4d8', marginRight: '0.5rem', verticalAlign: '-0.15em' }} />
+              Bon cadeau
             </h3>
             <button onClick={() => setShowGiftModal(false)} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', cursor: 'pointer', fontSize: '1.3rem', lineHeight: 1 }}>✕</button>
           </div>
@@ -227,7 +221,7 @@ function BookingPanel({ t }) {
 
               {giftStatus === 'error' && (
                 <div style={{ background: 'rgba(255,60,60,0.1)', border: '1px solid rgba(255,60,60,0.4)', borderRadius: '8px', padding: '0.75rem 1rem', color: '#ff6b6b', fontSize: '0.85rem', marginBottom: '1rem' }}>
-                  ⚠ {giftErrorMsg}
+                  {giftErrorMsg}
                 </div>
               )}
               <button type="submit" className="btn btn-primary w-100" disabled={giftStatus === 'sending'}>
@@ -293,7 +287,7 @@ function BookingPanel({ t }) {
           <div className="price-label">{t('expeditions.booking.priceLabel')}</div>
         </div>
         {/* Bon cadeau */}
-        <div style={{ textAlign: 'right', flexShrink: 0 }}>
+        <div className="price-gift">
           <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.75rem', marginBottom: '0.4rem' }}>
             {t('expeditions.booking.giftText')}
           </div>
@@ -306,7 +300,8 @@ function BookingPanel({ t }) {
               padding: '0.4rem 0.75rem', background: 'none', cursor: 'pointer', whiteSpace: 'nowrap',
             }}
           >
-            🎁 {t('expeditions.booking.gift')}
+            <Icon name="gift" size={16} style={{ marginRight: '0.4rem', verticalAlign: '-0.2em' }} />
+            {t('expeditions.booking.gift')}
           </button>
         </div>
       </div>
@@ -365,7 +360,7 @@ function BookingPanel({ t }) {
             {status === 'error' && (
               <div className="col-12">
                 <div style={{ background: 'rgba(255,60,60,0.1)', border: '1px solid rgba(255,60,60,0.4)', borderRadius: '8px', padding: '0.75rem 1rem', color: '#ff6b6b', fontSize: '0.85rem' }}>
-                  ⚠ {errorMsg}
+                  {errorMsg}
                 </div>
               </div>
             )}
@@ -434,7 +429,7 @@ function BookingPanel({ t }) {
           {t('location.label')}
         </p>
         <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'flex-start', marginBottom: '1rem' }}>
-          <span style={{ color: '#00b4d8', fontSize: '1rem', flexShrink: 0 }}>📍</span>
+          <Icon name="pin" size={18} style={{ color: '#00b4d8', marginTop: '0.1rem' }} />
           <div>
             <div style={{ color: 'rgba(255,255,255,0.75)', fontSize: '0.85rem', fontWeight: 500 }}>{t('location.detail')}</div>
             <div style={{ color: 'rgba(255,255,255,0.4)', fontSize: '0.8rem' }}>{t('location.address')}</div>
@@ -475,6 +470,8 @@ function BookingPanel({ t }) {
 
 export default function Expeditions() {
   const { t } = useTranslation();
+  const { members } = useContent();
+  const path = usePath();
 
   const steps = t('expeditions.steps.items', { returnObjects: true });
   const equipmentItems = t('expeditions.practical.equipment.items', { returnObjects: true });
@@ -483,10 +480,11 @@ export default function Expeditions() {
 
   return (
     <>
-      <HeroBanner
+      <PageHero
         title={t('expeditions.hero.title')}
-        subtitle={t('expeditions.hero.subtitle')}
-        bg="/images/observation.jpg"
+        description={t('expeditions.hero.subtitle')}
+        image="/images/observation.jpg"
+        position="center 30%"
       />
 
       {/* Layout principal 2 colonnes */}
@@ -571,22 +569,14 @@ export default function Expeditions() {
                 {t('expeditions.team.text')}
               </p>
               <div className="row g-4" style={{ marginBottom: '3rem' }}>
-                {t('expeditions.team.members', { returnObjects: true }).map((member, i) => (
-                  <div key={i} className="col-12 col-sm-4">
-                    <div style={{ background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '4px', overflow: 'hidden' }}>
-                      <img
-                        src={member.photo}
-                        alt={member.name}
-                        style={{ width: '100%', aspectRatio: '3/4', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
-                      />
-                      <div style={{ padding: '1rem' }}>
-                        <p style={{ color: '#00b4d8', fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase', margin: '0 0 0.25rem' }}>{member.role}</p>
-                        <p style={{ color: '#fff', fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: '1.1rem', margin: '0 0 0.5rem', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{member.name}</p>
-                        <p style={{ color: 'rgba(255,255,255,0.55)', fontSize: '0.85rem', lineHeight: 1.6, margin: 0 }}>{member.bio}</p>
-                      </div>
-                    </div>
+                {members.filter(m => m.on_board).map((member, i) => (
+                  <div key={member.id ?? i} className="col-12 col-sm-4">
+                    <MemberCard member={member} />
                   </div>
                 ))}
+                <div className="col-12">
+                  <Link to={path('members')} className="btn btn-outline-light">{t('expeditions.team.seeAll')}</Link>
+                </div>
               </div>
 
               {/* FAQ */}

@@ -1,32 +1,29 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/ui/PageHero';
+import { usePath } from '../paths';
+import { useContent } from '../content/content';
 
 export default function Rescue() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
 
-  const rescueStats    = t('rescue.stats.items',          { returnObjects: true }) || [];
+  const { stats, partners: allPartners, tr } = useContent();
+  const rescueStats    = stats.filter(s => s.on_rescue);
   const certifications = t('rescue.certifications.items', { returnObjects: true }) || [];
   const interventions  = t('rescue.interventions.items',  { returnObjects: true }) || [];
   const trainingItems  = t('rescue.training.items',       { returnObjects: true }) || [];
-  const partners       = t('rescue.network.partners',     { returnObjects: true }) || [];
+  const partners       = allPartners.filter(p => p.is_operational).map(p => tr(p.operational_label) || tr(p.name));
 
   return (
     <>
-      {/* Hero */}
-      <section className="page-hero">
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/rescue-hero.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 100%)' }} />
-        <div className="container pb-5" style={{ position: 'relative', zIndex: 1 }}>
-          
-          <h1 className="section-title" style={{ fontSize: 'clamp(2rem,4.8vw,4rem)' }}>{t('rescue.hero.title')}</h1>
-          <h2 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 400, fontSize: '1.3rem', color: '#00b4d8', textTransform: 'uppercase', letterSpacing: '0.1em', marginBottom: '1.25rem' }}>
-            {t('rescue.hero.subtitle')}
-          </h2>
-          <p style={{ color: 'rgba(255,255,255,0.7)', fontSize: '1rem', maxWidth: '620px', lineHeight: 1.75 }}>{t('rescue.hero.description')}</p>
-        </div>
-      </section>
+      <PageHero
+        title={t('rescue.hero.title')}
+        subtitle={t('rescue.hero.subtitle')}
+        description={t('rescue.hero.description')}
+        image="/images/rescue-hero.jpg"
+        position="center 35%"
+      />
 
       {/* Stats */}
       <section className="section section-dark" style={{ paddingTop: '3rem', paddingBottom: '3rem' }}>
@@ -34,8 +31,8 @@ export default function Rescue() {
           <div className="row g-3 text-center">
             {rescueStats.map((s, i) => (
               <div key={i} className="col-6 col-sm-3">
-                <div className="stat-number">{s.value}</div>
-                <div className="stat-label mt-1">{s.label}</div>
+                <div className="stat-number">{s.value}{s.unit && ` ${s.unit}`}</div>
+                <div className="stat-label mt-1">{tr(s.label)}</div>
               </div>
             ))}
           </div>
@@ -133,7 +130,7 @@ export default function Rescue() {
               <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '0.9rem', marginTop: '1.25rem', lineHeight: 1.7 }}>{t('rescue.training.text')}</p>
             </div>
             <div className="col-12 col-lg-6" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-              <img src="/images/rescue-training.jpeg" alt="Entraînements sauvetage" loading="lazy" style={{ width: '100%', maxHeight: '700px', objectFit: 'contain', display: 'block', borderRadius: '30px' }} />
+              <img src="/images/rescue-training.jpeg" alt="Entraînements sauvetage" loading="lazy" style={{ maxWidth: '100%', maxHeight: '460px', display: 'block', borderRadius: '30px' }} />
             </div>
           </div>
         </div>
@@ -171,7 +168,7 @@ export default function Rescue() {
             <a href="https://www.helloasso.com/associations/apex-cetacea/formulaires/1" target="_blank" rel="noopener noreferrer" className="btn btn-primary" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
               {t('common.donate')}
             </a>
-            <Link to={`${prefix}/contact`} className="btn btn-outline-light" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
+            <Link to={path('contact')} className="btn btn-outline-light" style={{ padding: '1rem 2.5rem', fontSize: '1.1rem' }}>
               {t('research.contribute.cta.ctaContact')}
             </Link>
           </div>
