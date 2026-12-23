@@ -32,13 +32,13 @@ if (is_post()) {
     }
 }
 
-page_start('Comptes', 'users');
+page_start('Comptes', 'users', 'Chaque compte peut modifier tous les contenus et gérer les comptes.');
 error_box($error);
-echo '<p class="hint">Chaque compte peut modifier tous les contenus et gérer les comptes.</p><ul class="rows">';
+echo '<ul class="rows">';
 foreach (query('SELECT id, email FROM users ORDER BY email')->fetchAll() as $row) {
-    echo '<li><div class="row-title">' . e($row['email']) . '</div>';
+    echo '<li><span class="avatar" aria-hidden="true">' . e(mb_strtoupper(mb_substr($row['email'], 0, 1))) . '</span><div class="row-title">' . e($row['email']) . '</div>';
     if ($row['id'] === $user['id']) {
-        echo '<small>Vous</small>';
+        echo badge('Vous', 'cyan');
     } else {
         echo '<details class="danger"><summary>Supprimer</summary><form method="post">' . csrf_field() . "<input type=\"hidden\" name=\"id\" value=\"$row[id]\">"
             . '<button name="action" value="delete" class="delete">Confirmer</button></form></details>';
@@ -47,18 +47,20 @@ foreach (query('SELECT id, email FROM users ORDER BY email')->fetchAll() as $row
 }
 ?>
 </ul>
-<h2>Ajouter un compte</h2>
-<form method="post" class="card narrow">
-  <?= csrf_field() ?>
-  <label>E-mail <input type="email" name="email" required autocomplete="off"></label>
-  <label>Mot de passe provisoire <small>12 caractères minimum</small><input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
-  <button name="action" value="add">Créer le compte</button>
-</form>
-<h2>Changer mon mot de passe</h2>
-<form method="post" class="card narrow">
-  <?= csrf_field() ?>
-  <label>Mot de passe actuel <input type="password" name="current" required autocomplete="current-password"></label>
-  <label>Nouveau mot de passe <small>12 caractères minimum</small><input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
-  <button name="action" value="password">Modifier</button>
-</form>
-</main></body></html>
+<div class="columns even">
+  <form method="post" class="card">
+    <h2>Ajouter un compte</h2>
+    <?= csrf_field() ?>
+    <label class="field"><span>E-mail</span><input type="email" name="email" required autocomplete="off"></label>
+    <label class="field"><span>Mot de passe provisoire</span><small>12 caractères minimum</small><input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
+    <button name="action" value="add">Créer le compte</button>
+  </form>
+  <form method="post" class="card">
+    <h2>Changer mon mot de passe</h2>
+    <?= csrf_field() ?>
+    <label class="field"><span>Mot de passe actuel</span><input type="password" name="current" required autocomplete="current-password"></label>
+    <label class="field"><span>Nouveau mot de passe</span><small>12 caractères minimum</small><input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
+    <button name="action" value="password">Modifier</button>
+  </form>
+</div>
+<?php page_end();

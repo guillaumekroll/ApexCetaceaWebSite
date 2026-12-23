@@ -35,10 +35,10 @@ if (is_post()) {
 page_start('Connexion');
 error_box($error);
 ?>
-<form method="post" class="card narrow">
+<form method="post" class="auth-form">
   <?= csrf_field() ?>
-  <label>E-mail <input type="email" name="email" value="<?= e(post('email')) ?>" required autofocus autocomplete="username"></label>
-  <label>Mot de passe <input type="password" name="password" required autocomplete="current-password"></label>
+  <label class="field"><span>E-mail</span><input type="email" name="email" value="<?= e(post('email')) ?>" required autofocus autocomplete="username"></label>
+  <label class="field"><span>Mot de passe</span><input type="password" name="password" required autocomplete="current-password"></label>
   <button>Se connecter</button>
 </form>
-</main></body></html>
+<?php page_end();

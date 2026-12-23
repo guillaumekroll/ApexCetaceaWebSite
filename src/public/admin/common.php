@@ -8,7 +8,7 @@ require __DIR__ . '/../api/inc/richtext.php';
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex');
-header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; img-src 'self' blob:; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 header('Cache-Control: no-store');
 
 set_exception_handler(function (Throwable $e): void {
@@ -72,28 +72,4 @@ function check_password_rules(string $password): ?string
     return mb_strlen($password) < 12 || strlen($password) > 72 ? 'Le mot de passe doit faire entre 12 et 72 caractères.' : null;
 }
 
-function page_start(string $title, ?string $current = null): void
-{
-    echo '<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-        . '<title>' . e($title) . ' — Apex Cetacea</title><link rel="stylesheet" href="admin.css"></head><body>';
-    if ($current !== null) {
-        echo '<header><img src="/images/logo-white.png" alt="Apex Cetacea"><nav>';
-        foreach (array_map(fn($m) => $m['title'], MODULES) + ['users' => 'Comptes'] as $key => $label) {
-            echo '<a href="./?m=' . $key . '"' . ($key === $current ? ' class="active"' : '') . '>' . e($label) . '</a>';
-        }
-        echo '</nav><a href="/" target="_blank">Voir le site</a><form method="post" action="login.php">' . csrf_field()
-            . '<button name="logout" value="1" class="link">Déconnexion</button></form></header>';
-    }
-    echo '<main><h1>' . e($title) . '</h1>';
-    if (!empty($_SESSION['flash'])) {
-        echo '<p class="notice" role="status">' . e($_SESSION['flash']) . '</p>';
-        unset($_SESSION['flash']);
-    }
-}
-
-function error_box(?string $error): void
-{
-    if ($error) {
-        echo '<p class="error" role="alert">' . e($error) . '</p>';
-    }
-}
+require __DIR__ . '/view.php';
