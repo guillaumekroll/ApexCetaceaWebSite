@@ -7,7 +7,7 @@ export default function ContentProvider({ children }) {
   useEffect(() => {
     fetch('/api/content.php')
       .then(res => (res.ok ? res.json() : Promise.reject(new Error(`HTTP ${res.status}`))))
-      .then(setContent)
+      .then(data => setContent({ ...defaultContent, ...data }))
       .catch(err => console.warn('Contenu par défaut affiché, API indisponible :', err.message));
   }, []);
 

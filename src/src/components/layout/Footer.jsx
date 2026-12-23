@@ -1,70 +1,15 @@
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { usePath } from '../../paths';
 
 export default function Footer() {
-  const { t, i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0];
-  const lang = ['fr', 'en', 'es', 'de'].includes(rawLang) ? rawLang : 'fr';
-
-  const linksMap = {
-    fr: [
-      { key: 'expeditions', to: '/expeditions' },
-      { key: 'research',    to: '/recherche' },
-      { key: 'observation', to: '/zone-observation' },
-      { key: 'rescue',      to: '/sauvetage' },
-      { key: 'education',   to: '/sensibilisation' },
-      { key: 'actu',        to: '/actualites' },
-      { key: 'partners',    to: '/partenaires' },
-      { key: 'members',     to: '/membres' },
-      { key: 'booking',     to: '/reservation' },
-      { key: 'contact',     to: '/contact' },
-      { key: 'legal',       to: '/mentions-legales' },
-    ],
-    en: [
-      { key: 'expeditions', to: '/en/expeditions' },
-      { key: 'research',    to: '/en/research' },
-      { key: 'observation', to: '/en/observation-area' },
-      { key: 'rescue',      to: '/en/rescue' },
-      { key: 'education',   to: '/en/education' },
-      { key: 'actu',        to: '/en/whats-on' },
-      { key: 'partners',    to: '/en/partners' },
-      { key: 'members',     to: '/en/members' },
-      { key: 'booking',     to: '/en/booking' },
-      { key: 'contact',     to: '/en/contact' },
-      { key: 'legal',       to: '/en/legal-notice' },
-    ],
-    es: [
-      { key: 'expeditions', to: '/es/expediciones' },
-      { key: 'research',    to: '/es/investigacion' },
-      { key: 'observation', to: '/es/zona-observacion' },
-      { key: 'rescue',      to: '/es/rescate' },
-      { key: 'education',   to: '/es/educacion' },
-      { key: 'actu',        to: '/es/actualidad' },
-      { key: 'partners',    to: '/es/socios' },
-      { key: 'members',     to: '/es/miembros' },
-      { key: 'booking',     to: '/es/reservar' },
-      { key: 'contact',     to: '/es/contacto' },
-      { key: 'legal',       to: '/es/aviso-legal' },
-    ],
-    de: [
-      { key: 'expeditions', to: '/de/expeditionen' },
-      { key: 'research',    to: '/de/forschung' },
-      { key: 'observation', to: '/de/beobachtungsgebiet' },
-      { key: 'rescue',      to: '/de/rettung' },
-      { key: 'education',   to: '/de/bildung' },
-      { key: 'actu',        to: '/de/aktuelles' },
-      { key: 'partners',    to: '/de/partner' },
-      { key: 'members',     to: '/de/mitglieder' },
-      { key: 'booking',     to: '/de/buchen' },
-      { key: 'contact',     to: '/de/kontakt' },
-      { key: 'legal',       to: '/de/impressum' },
-    ],
-  };
-  const links = linksMap[lang] || linksMap.fr;
-
-  const bookingPath = { fr: '/reservation', en: '/en/booking', es: '/es/reservar', de: '/de/buchen' };
-  const legalPath = { fr: '/mentions-legales', en: '/en/legal-notice', es: '/es/aviso-legal', de: '/de/impressum' };
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
+  const { t } = useTranslation();
+  const path = usePath();
+  const links = [
+    ['expeditions', 'expeditions'], ['research', 'research'], ['observation', 'observation'], ['rescue', 'rescue'],
+    ['education', 'education'], ['actu', 'whatsOn'], ['partners', 'partners'], ['members', 'members'],
+    ['booking', 'booking'], ['contact', 'contact'], ['legal', 'legal'],
+  ].map(([key, page]) => ({ key, to: path(page) }));
 
   return (
     <footer className="footer">
@@ -123,7 +68,7 @@ export default function Footer() {
             </div>
 
             <div className="mt-4">
-              <Link to={bookingPath[lang] || '/reservation'} className="btn btn-primary btn-sm w-100 mb-2">
+              <Link to={path('booking')} className="btn btn-primary btn-sm w-100 mb-2">
                 {t('common.bookNow')}
               </Link>
               <a
@@ -141,7 +86,7 @@ export default function Footer() {
         {/* Bottom */}
         <div className="footer-bottom d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
           <span>{t('footer.copyright')}</span>
-          <Link to={legalPath[lang] || '/mentions-legales'} style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.8rem', textDecoration: 'none' }}>
+          <Link to={path('legal')} style={{ color: 'rgba(255,255,255,0.3)', fontSize: '0.8rem', textDecoration: 'none' }}>
             {t('footer.links.legal')}
           </Link>
         </div>

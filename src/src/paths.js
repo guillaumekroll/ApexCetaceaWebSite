@@ -1,21 +1,27 @@
 import { useTranslation } from 'react-i18next';
+import PAGES from './pages.json';
 
-// Adresse de chaque page dans chaque langue. Doit rester aligné avec les <Route> de App.jsx.
-const PATHS = {
-  expeditions: { fr: '/expeditions',      en: '/en/expeditions',      es: '/es/expediciones',     de: '/de/expeditionen' },
-  research:    { fr: '/recherche',        en: '/en/research',         es: '/es/investigacion',    de: '/de/forschung' },
-  rescue:      { fr: '/sauvetage',        en: '/en/rescue',           es: '/es/rescate',          de: '/de/rettung' },
-  education:   { fr: '/sensibilisation',  en: '/en/education',        es: '/es/educacion',        de: '/de/bildung' },
-  whatsOn:     { fr: '/actualites',       en: '/en/whats-on',         es: '/es/actualidad',       de: '/de/aktuelles' },
-  partners:    { fr: '/partenaires',      en: '/en/partners',         es: '/es/socios',           de: '/de/partner' },
-  members:     { fr: '/membres',          en: '/en/members',          es: '/es/miembros',         de: '/de/mitglieder' },
-  booking:     { fr: '/reservation',      en: '/en/booking',          es: '/es/reservar',         de: '/de/buchen' },
-  contact:     { fr: '/contact',          en: '/en/contact',          es: '/es/contacto',         de: '/de/kontakt' },
-};
+// pages.json : adresse, titre et description SEO de chaque page dans chaque langue.
+// Sert au routage, aux liens, et à app.php / sitemap.php côté serveur.
+export { PAGES };
+export const LANGS = ['fr', 'en', 'es', 'de'];
+
+export const langFromPath = pathname => pathname.match(/^\/(en|es|de)(?=\/|$)/)?.[1] ?? 'fr';
 
 // const path = usePath();  path('contact')  →  '/de/kontakt' si le site est en allemand
 export function usePath() {
   const { i18n } = useTranslation();
-  const lang = i18n.language?.split('-')[0];
-  return (page) => PATHS[page][lang] ?? PATHS[page].fr;
+  return page => PAGES[page].path[i18n.language];
+}
+
+export const findPage = pathname =>
+  Object.keys(PAGES).find(key => Object.values(PAGES[key].path).includes(pathname.replace(/(.)\/$/, '$1')));
+
+// Même page dans une autre langue (les articles gardent le même identifiant dans toutes les langues)
+export function translatePath(pathname, lang) {
+  const page = findPage(pathname);
+  if (page) return PAGES[page].path[lang];
+  const news = PAGES.whatsOn.path;
+  const base = `${news[langFromPath(pathname)]}/`;
+  return pathname.startsWith(base) ? `${news[lang]}/${pathname.slice(base.length)}` : PAGES.home.path[lang];
 }

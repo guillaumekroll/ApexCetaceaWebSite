@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { usePath } from '../../paths';
+import { usePath, translatePath } from '../../paths';
 
 const PRESS_URL = 'https://drive.google.com/drive/folders/1USfIMhn2j4hDB4uXV_gYLDqFC6RQgfwG?usp=sharing';
 
@@ -13,8 +13,8 @@ export default function Navbar() {
   const [whatsOpen, setWhatsOpen] = useState(false);
   const whatsRef = useRef(null);
   const location = useLocation();
-  const rawLang = i18n.language?.split('-')[0];
-  const lang = ['fr', 'en', 'es', 'de'].includes(rawLang) ? rawLang : 'fr';
+  const navigate = useNavigate();
+  const lang = i18n.language;
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 60);
@@ -22,10 +22,13 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    setMenuOpen(false);
-    setWhatsOpen(false);
-  }, [location]);
+  // Un clic sur un lien referme le menu
+  const closeOnLink = (e) => {
+    if (e.target.closest('a')) {
+      setMenuOpen(false);
+      setWhatsOpen(false);
+    }
+  };
 
   // Fermer le dropdown si clic en dehors
   useEffect(() => {
@@ -38,51 +41,9 @@ export default function Navbar() {
     return () => document.removeEventListener('mousedown', handler);
   }, []);
 
-  const switchLang = (l) => {
-    i18n.changeLanguage(l);
-    const prefixMap = { fr: '/', en: '/en', es: '/es', de: '/de' };
-    window.location.hash = prefixMap[l];
-  };
+  const switchLang = l => navigate(translatePath(location.pathname, l));
 
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
-
-  const linksMap = {
-    fr: [
-      { key: 'expeditions', to: '/expeditions' },
-      { key: 'research',    to: '/recherche' },
-      { key: 'observation', to: '/zone-observation' },
-      { key: 'rescue',      to: '/sauvetage' },
-      { key: 'education',   to: '/sensibilisation' },
-      // { key: 'whatsOn',  to: '/actualites' }, // TODO: réactiver
-    ],
-    en: [
-      { key: 'expeditions', to: '/en/expeditions' },
-      { key: 'research',    to: '/en/research' },
-      { key: 'observation', to: '/en/observation-area' },
-      { key: 'rescue',      to: '/en/rescue' },
-      { key: 'education',   to: '/en/education' },
-      // { key: 'whatsOn',  to: '/en/whats-on' }, // TODO: réactiver
-    ],
-    es: [
-      { key: 'expeditions', to: '/es/expediciones' },
-      { key: 'research',    to: '/es/investigacion' },
-      { key: 'observation', to: '/es/zona-observacion' },
-      { key: 'rescue',      to: '/es/rescate' },
-      { key: 'education',   to: '/es/educacion' },
-      // { key: 'whatsOn',  to: '/es/actualidad' }, // TODO: réactiver
-    ],
-    de: [
-      { key: 'expeditions', to: '/de/expeditionen' },
-      { key: 'research',    to: '/de/forschung' },
-      { key: 'observation', to: '/de/beobachtungsgebiet' },
-      { key: 'rescue',      to: '/de/rettung' },
-      { key: 'education',   to: '/de/bildung' },
-      // { key: 'whatsOn',  to: '/de/aktuelles' }, // TODO: réactiver
-    ],
-  };
-  const links = linksMap[lang] || linksMap.fr;
-
-  const bookingPath  = { fr: '/reservation',  en: '/en/booking',  es: '/es/reservar',   de: '/de/buchen' };
+  const links = ['expeditions', 'research', 'observation', 'rescue', 'education'].map(key => ({ key, to: path(key) }));
 
   const whatsPages = [
     { key: 'news',     to: path('whatsOn') },
@@ -103,16 +64,16 @@ export default function Navbar() {
   );
 
   return (
-    <nav className={`navbar navbar-apex navbar-expand-xl${scrolled ? ' scrolled' : ''}`}>
+    <nav className={`navbar navbar-apex navbar-expand-xl${scrolled ? ' scrolled' : ''}`} onClick={closeOnLink}>
       <div className="container">
         {/* Brand */}
-        <Link className="navbar-brand" to={prefix || '/'}>
+        <Link className="navbar-brand" to={path('home')}>
           <img src="/images/logo-white.png" alt="Apex Cetacea" />
         </Link>
 
         {/* CTA mobile (toujours visible) */}
         <Link
-          to={bookingPath[lang] || '/reservation'}
+          to={path('booking')}
           className="btn btn-primary btn-sm d-xl-none ms-auto me-2"
           style={{ whiteSpace: 'nowrap' }}
         >
@@ -201,7 +162,7 @@ export default function Navbar() {
 
             {/* CTA desktop */}
             <Link
-              to={bookingPath[lang] || '/reservation'}
+              to={path('booking')}
               className="btn btn-primary btn-sm ms-2 d-none d-xl-inline-flex"
               style={{ whiteSpace: 'nowrap' }}
             >

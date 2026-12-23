@@ -607,6 +607,49 @@ a.partner-card {
   span { display: block; color: rgba(255,255,255,0.55); font-weight: 400; text-transform: none; }
 }
 
+// ── Actualités ───────────────────────────────────────────────
+
+.news-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  background: #141414;
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 30px;
+  color: rgba(255,255,255,0.7);
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+
+  &:hover, &:focus-visible { border-color: $primary; transform: translateY(-3px); }
+  img { width: 100%; aspect-ratio: 16/10; object-fit: cover; border-radius: 0 !important; }
+  time { font-size: 0.8rem; color: rgba(255,255,255,0.6); }
+  h2, h3 { font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 1.4rem; line-height: 1.25; letter-spacing: 0.03em; margin: 0.4rem 0 0.6rem; }
+  p { font-size: 0.95rem; line-height: 1.6; margin-bottom: 1rem; white-space: pre-line; }
+  .pillar-link { margin-top: auto; }
+}
+
+.news-card-body { display: flex; flex-direction: column; flex: 1; padding: 1.5rem; }
+
+.pillar-link { color: $primary; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 0.85rem; letter-spacing: 0.1em; text-transform: uppercase; }
+
+.article-container { max-width: 760px; }
+.article-excerpt { font-size: 1.2rem; line-height: 1.7; color: #fff; margin-bottom: 2rem; }
+
+.article-body {
+  line-height: 1.85;
+  color: rgba(255,255,255,0.8);
+  overflow-wrap: anywhere;
+
+  h2 { font-size: 1.4rem; margin: 2.5rem 0 1rem; }
+  h3 { font-size: 1.1rem; margin: 2rem 0 0.75rem; }
+  p, ul, ol { margin-bottom: 1.25rem; }
+  blockquote { border-left: 3px solid $primary; padding-left: 1.5rem; margin: 2rem 0; font-size: 1.1rem; color: #fff; }
+}
+
+// L'ancre du formulaire ne doit pas passer sous la navbar
+#reserver { scroll-margin-top: calc(var(--nav-h) + 1rem); }
+
 // ── CTA Banner ───────────────────────────────────────────────
 
 .cta-banner {
@@ -691,6 +734,8 @@ a.partner-card {
 
 .price-tag {
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: center;
   gap: 1.25rem;
   background: linear-gradient(135deg, rgba(0,180,216,0.15) 0%, rgba(0,180,216,0.05) 100%);

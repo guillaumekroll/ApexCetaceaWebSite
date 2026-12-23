@@ -1,18 +1,8 @@
-import { useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useTranslation } from 'react-i18next';
+import { Navigate } from 'react-router-dom';
+import { usePath } from '../paths';
 
+// Pas de page dédiée : renvoie au formulaire de la page Expéditions
 export default function Booking() {
-  const navigate = useNavigate();
-  const { i18n } = useTranslation();
-  const rawLang = i18n.language?.split('-')[0]; const lang = ['fr','en','es','de'].includes(rawLang) ? rawLang : 'fr';
-  const prefix = lang === 'fr' ? '' : `/${lang}`;
-
-  const expPath = { fr: '/expeditions', en: '/en/expeditions', es: '/es/expediciones', de: '/de/expeditionen' };
-
-  useEffect(() => {
-    navigate(`${expPath[lang] || '/expeditions'}#reserver`, { replace: true });
-  }, [navigate, lang]);
-
-  return null;
+  const path = usePath();
+  return <Navigate to={`${path('expeditions')}#reserver`} replace />;
 }

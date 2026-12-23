@@ -200,29 +200,7 @@
       "participate": "Mitmachen"
     },
     "data": {
-      "title": "Gesammelte Daten",
-      "axes": [
-        {
-          "key": "cartography",
-          "title": "Kartierung & Routen",
-          "text": "GPS-Datenerfassung und Abgleich mit direkten Beobachtungen zur Kartierung sensibler Zonen, Bewegungskorridore und saisonaler Variationen."
-        },
-        {
-          "key": "photoId",
-          "title": "Foto-Identifikation",
-          "text": "Erstellung und Aktualisierung von Individualkatalogen anhand natürlicher Merkmale (Rückenflossen, Flossen). Ziele: Populationsmonitoring, Bewegungsverfolgung, Gruppenidentifikation und Verhaltensanalyse."
-        },
-        {
-          "key": "acoustics",
-          "title": "Akustik",
-          "text": "Aufzeichnung und Analyse von Lautäußerungen zum Verständnis von Kommunikationsmustern, sozialer Organisation und kontextabhängigen Verhaltensweisen (Nahrungsaufnahme, Wanderung, Ruhe…)."
-        },
-        {
-          "key": "health",
-          "title": "Gesundheitszustand & Verhalten",
-          "text": "Beobachtung des körperlichen Zustands, sozialer Interaktionen, Reproduktion und Verhaltensstress. Nicht-intrusiver und 100% opportunistischer Ansatz."
-        }
-      ]
+      "title": "Gesammelte Daten"
     },
     "partners": {
       "title": "Partner & Beiträge",
@@ -241,7 +219,8 @@
         "title": "Wissenschaftliche Publikationen & Mitteilungen",
         "items": [
           "Demnächst — unsere Arbeiten werden derzeit abgeschlossen"
-        ]
+        ],
+        "read": "Publikation lesen"
       },
       "highlights": {
         "title": "Entdeckungen & bemerkenswerte Beiträge",
@@ -275,10 +254,6 @@
     }
   },
   "observation": {
-    "meta": {
-      "title": "Beobachtungsgebiet | Apex Cetacea",
-      "description": "Unser Beobachtungsgebiet liegt über dem Gouf de Capbreton, einem außergewöhnlichen Unterwassercañon, der bis zu 3.500 m Tiefe reicht."
-    },
     "hero": {
       "title": "Beobachtungsgebiet: Der Gouf de Capbreton",
       "subtitle": "Ein einzigartiger Forschungsstandort",
@@ -344,10 +319,6 @@
     }
   },
   "rescue": {
-    "meta": {
-      "title": "Meeresrettung | Apex Cetacea",
-      "description": "Über Beobachtung und Forschung hinaus ist das Apex Cetacea Team ausgebildet, zertifiziert und bereit, bei in Not geratenen Meerestieren einzugreifen."
-    },
     "hero": {
       "title": "Meeresrettung",
       "subtitle": "Unser Engagement: eingreifen, schützen, retten",
@@ -357,46 +328,10 @@
     "certifications": {
       "title": "Ein zertifiziertes und anerkanntes Team",
       "intro": "Unsere Mitglieder verfügen über mehrere wesentliche Zertifizierungen:",
-      "items": [
-        {
-          "title": "Grüne Karte \"Meeresschildkröten\" – RTMAE",
-          "text": "Offizielle Genehmigung zum Eingreifen bei Meeresschildkröten in Frankreich, ausgestellt vom Nationalen Strandings-Netzwerk."
-        },
-        {
-          "title": "Ausbildung \"Large Whale Disentanglement\" – LWDT",
-          "text": "Spezialisierte Ausbildung für die Befreiung großer Wale aus Netzen in Notsituationen."
-        },
-        {
-          "title": "BDMLR-Zertifizierungen (British Divers Marine Life Rescue)",
-          "text": "Operative Kompetenzen für den Einsatz bei gestrandeten oder verletzten Walen, Flossenfüßern in Not, Wiederaufschwimmverfahren und schnellen Gesundheitsbewertungen."
-        },
-        {
-          "title": "Aktive Zusammenarbeit mit PELAGIS",
-          "text": "Übermittlung von Strandungsdaten und Beteiligung am nationalen Überwachungsnetzwerk."
-        }
-      ],
       "note": "Diese Ausbildungen gewährleisten, dass jeder Einsatz mit Sorgfalt, Sicherheit und Respekt gegenüber dem Tier durchgeführt wird."
     },
     "interventions": {
-      "title": "Bedeutende Einsätze",
-      "items": [
-        {
-          "title": "17 Unechte Karettschildkröten gerettet — Frühjahr 2024",
-          "text": "Mehrere Caretta caretta Schildkröten, unterkühlt, geschwächt oder in Schwierigkeiten, wurden aufgenommen, stabilisiert und in spezialisierte Pflegezentren transportiert. Ein regionaler Rekord und eine bedeutende Operation für unser Team."
-        },
-        {
-          "title": "Gemeiner Delphin – Juli 2023",
-          "text": "Ein Delphinus delphis in Schwierigkeiten, in einem Stück Angelschnur verfangen. Entfernung des Netzes, Gesundheitsprüfung, erfolgreiche Freilassung."
-        },
-        {
-          "title": "Beluga der Seine – August 2022",
-          "text": "Beteiligung an Überwachung, Transportlogistik und Feldeinsatz beim wissenschaftlichen Komitee. Leider überlebte das Tier trotz koordinierter Bemühungen nicht."
-        },
-        {
-          "title": "Blau-weißer Delphin – Hossegor, 2021",
-          "text": "Ein lebend gestrandeter Stenella coeruleoalba. Wiederaufschwimmen, Beurteilung, Leitung ins offene Meer und Nachverfolgung nach der Freilassung."
-        }
-      ]
+      "title": "Bedeutende Einsätze"
     },
     "training": {
       "title": "Training & Vorbereitung",
@@ -417,10 +352,6 @@
     "cta": "Unsere Missionen unterstützen"
   },
   "education": {
-    "meta": {
-      "title": "Bildung | Apex Cetacea",
-      "description": "Apex Cetacea sensibilisiert Jugendliche, Schüler, Erwachsene und Fachleute für den Schutz der Wale und mariner Ökosysteme."
-    },
     "hero": {
       "title": "Bildung und Sensibilisierung",
       "subtitle": "Bewusstsein wecken, Wissen weitergeben",
@@ -471,41 +402,7 @@
       ]
     },
     "carousel": {
-      "title": "Nos actions en images",
-      "slides": [
-        {
-          "src": "/images/education-carousel-1.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-2.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-3.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-4.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-5.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-6.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-7.jpg",
-          "caption": ""
-        },
-        {
-          "src": "/images/education-carousel-8.jpg",
-          "caption": ""
-        }
-      ]
+      "title": "Unsere Arbeit in Bildern"
     },
     "cta": {
       "title": "Möchten Sie teilnehmen oder eine Intervention beherbergen?",
@@ -521,7 +418,9 @@
     },
     "readMore": "Mehr lesen",
     "backToList": "Zurück zu den Nachrichten",
-    "noArticles": "Derzeit keine Nachrichten."
+    "noArticles": "Derzeit keine Nachrichten.",
+    "linkedin": "Auf LinkedIn",
+    "viewPost": "Auf LinkedIn ansehen"
   },
   "booking": {
     "hero": {
@@ -641,5 +540,10 @@
     "description": "Sie vertrauen uns und unterstützen unsere Beobachtungs-, Forschungs- und Rettungseinsätze.",
     "scientific": "Wissenschaftliche Partner",
     "general": "Allgemeine Partner"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "text": "Diese Seite existiert nicht oder nicht mehr.",
+    "back": "Zurück zur Startseite"
   }
 }

@@ -1,6 +1,8 @@
-import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect } from 'react';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import ContentProvider from './content/ContentProvider';
+import { PAGES, LANGS, findPage, langFromPath } from './paths';
 import './i18n';
 import './styles/custom.scss';
 
@@ -14,80 +16,50 @@ import ObservationArea from './pages/ObservationArea';
 import Rescue          from './pages/Rescue';
 import Education       from './pages/Education';
 import WhatsOn         from './pages/WhatsOn';
+import Article         from './pages/Article';
 import Partners        from './pages/Partners';
 import Members         from './pages/Members';
 import Booking         from './pages/Booking';
 import Contact         from './pages/Contact';
 import Legal           from './pages/Legal';
+import NotFound        from './pages/NotFound';
 
-function ScrollToTop() {
-  const { pathname } = useLocation();
-  useEffect(() => { window.scrollTo(0, 0); }, [pathname]);
-  return null;
-}
+// Composant de chaque page de pages.json
+const COMPONENTS = {
+  home: Home, expeditions: Expeditions, research: Research, observation: ObservationArea,
+  rescue: Rescue, education: Education, whatsOn: WhatsOn, members: Members,
+  partners: Partners, booking: Booking, contact: Contact, legal: Legal,
+};
 
 function AppLayout() {
+  const { pathname, hash } = useLocation();
+  const { i18n } = useTranslation();
+
+  useLayoutEffect(() => {
+    const lang = langFromPath(pathname);
+    if (i18n.language !== lang) i18n.changeLanguage(lang);
+    document.documentElement.lang = lang;
+    const page = findPage(pathname);
+    if (page) document.title = `${PAGES[page].title[lang]} | Apex Cetacea`;
+  }, [pathname, i18n]);
+
+  useEffect(() => {
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname, hash]);
+
   return (
     <>
-      <ScrollToTop />
       <Navbar />
       <main>
         <Routes>
-          {/* Français */}
-          <Route path="/"                    element={<Home />} />
-          <Route path="/expeditions"         element={<Expeditions />} />
-          <Route path="/recherche"           element={<Research />} />
-          <Route path="/zone-observation"    element={<ObservationArea />} />
-          <Route path="/sauvetage"           element={<Rescue />} />
-          <Route path="/sensibilisation"     element={<Education />} />
-          <Route path="/actualites"           element={<WhatsOn />} />
-          <Route path="/partenaires"          element={<Partners />} />
-          <Route path="/membres"             element={<Members />} />
-          <Route path="/reservation"         element={<Booking />} />
-          <Route path="/contact"             element={<Contact />} />
-          <Route path="/mentions-legales"    element={<Legal />} />
-
-          {/* English */}
-          <Route path="/en"                  element={<Home />} />
-          <Route path="/en/expeditions"      element={<Expeditions />} />
-          <Route path="/en/research"         element={<Research />} />
-          <Route path="/en/observation-area" element={<ObservationArea />} />
-          <Route path="/en/rescue"           element={<Rescue />} />
-          <Route path="/en/education"        element={<Education />} />
-          <Route path="/en/whats-on"          element={<WhatsOn />} />
-          <Route path="/en/partners"          element={<Partners />} />
-          <Route path="/en/members"          element={<Members />} />
-          <Route path="/en/booking"          element={<Booking />} />
-          <Route path="/en/contact"          element={<Contact />} />
-          <Route path="/en/legal-notice"     element={<Legal />} />
-
-          {/* Español */}
-          <Route path="/es"                        element={<Home />} />
-          <Route path="/es/expediciones"           element={<Expeditions />} />
-          <Route path="/es/investigacion"          element={<Research />} />
-          <Route path="/es/zona-observacion"       element={<ObservationArea />} />
-          <Route path="/es/rescate"                element={<Rescue />} />
-          <Route path="/es/educacion"              element={<Education />} />
-          <Route path="/es/actualidad"             element={<WhatsOn />} />
-          <Route path="/es/socios"                 element={<Partners />} />
-          <Route path="/es/miembros"         element={<Members />} />
-          <Route path="/es/reservar"               element={<Booking />} />
-          <Route path="/es/contacto"               element={<Contact />} />
-          <Route path="/es/aviso-legal"            element={<Legal />} />
-
-          {/* Deutsch */}
-          <Route path="/de"                        element={<Home />} />
-          <Route path="/de/expeditionen"           element={<Expeditions />} />
-          <Route path="/de/forschung"              element={<Research />} />
-          <Route path="/de/beobachtungsgebiet"     element={<ObservationArea />} />
-          <Route path="/de/rettung"                element={<Rescue />} />
-          <Route path="/de/bildung"                element={<Education />} />
-          <Route path="/de/aktuelles"              element={<WhatsOn />} />
-          <Route path="/de/partner"                element={<Partners />} />
-          <Route path="/de/mitglieder"       element={<Members />} />
-          <Route path="/de/buchen"                 element={<Booking />} />
-          <Route path="/de/kontakt"                element={<Contact />} />
-          <Route path="/de/impressum"              element={<Legal />} />
+          {Object.keys(COMPONENTS).flatMap(page => {
+            const Page = COMPONENTS[page];
+            return LANGS.map(lang => <Route key={page + lang} path={PAGES[page].path[lang]} element={<Page />} />);
+          })}
+          {LANGS.map(lang => <Route key={lang} path={`${PAGES.whatsOn.path[lang]}/:slug`} element={<Article />} />)}
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
       <Footer />
@@ -97,10 +69,10 @@ function AppLayout() {
 
 export default function App() {
   return (
-    <HashRouter>
+    <BrowserRouter>
       <ContentProvider>
         <AppLayout />
       </ContentProvider>
-    </HashRouter>
+    </BrowserRouter>
   );
 }

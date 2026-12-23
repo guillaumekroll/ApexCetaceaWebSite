@@ -6,5 +6,5 @@ export default defineConfig({
   plugins: [react()],
   // PHP local (docker compose up) : API, back-office et images envoyées
   server: { proxy: Object.fromEntries(['/api', '/admin', '/uploads'].map(p => [p, 'http://localhost:8080'])) },
-  base: './',   // chemins relatifs — compatible hébergement mutualisé OVH
+  base: '/',   // le site doit être à la racine du domaine (adresses du type /en/rescue)
 })

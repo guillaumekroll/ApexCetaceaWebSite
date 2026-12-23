@@ -8,10 +8,8 @@ export default function Rescue() {
   const { t } = useTranslation();
   const path = usePath();
 
-  const { stats, partners: allPartners, tr } = useContent();
+  const { stats, partners: allPartners, certifications, interventions, tr } = useContent();
   const rescueStats    = stats.filter(s => s.on_rescue);
-  const certifications = t('rescue.certifications.items', { returnObjects: true }) || [];
-  const interventions  = t('rescue.interventions.items',  { returnObjects: true }) || [];
   const trainingItems  = t('rescue.training.items',       { returnObjects: true }) || [];
   const partners       = allPartners.filter(p => p.is_operational).map(p => tr(p.operational_label) || tr(p.name));
 
@@ -53,8 +51,8 @@ export default function Rescue() {
                   <div style={{ color: '#00d4ff', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.75rem' }}>
                     {String(i + 1).padStart(2, '0')}
                   </div>
-                  <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#fff', marginBottom: '0.75rem' }}>{item.title}</h3>
-                  <p style={{ color: 'rgba(255,255,255,0.6)', lineHeight: 1.75, fontSize: '0.9rem', margin: 0 }}>{item.text}</p>
+                  <h3 style={{ fontSize: '1rem', fontWeight: 600, color: '#fff', marginBottom: '0.75rem' }}>{tr(item.title)}</h3>
+                  <p style={{ color: 'rgba(255,255,255,0.6)', lineHeight: 1.75, fontSize: '0.9rem', margin: 0 }}>{tr(item.text)}</p>
                 </div>
               </div>
             ))}
@@ -71,14 +69,6 @@ export default function Rescue() {
           <div style={{ borderLeft: '3px solid #00b4d8', paddingLeft: '2rem', marginBottom: '3rem' }}>
             <h2 className="section-title mb-0">{t('rescue.interventions.title')}</h2>
           </div>
-          {(() => {
-              const images = [
-                '/images/rescue-intervention-1.png',
-                '/images/rescue-intervention-2.jpg',
-                '/images/rescue-intervention-3.png',
-                '/images/rescue-intervention-4.png',
-              ];
-              return (
                 <div className="row g-4">
                   {interventions.map((item, i) => (
                     <div key={i} className="col-12 col-md-6">
@@ -86,8 +76,8 @@ export default function Rescue() {
                         {/* Image */}
                         <div className="no-radius" style={{ position: 'relative', height: '360px', overflow: 'hidden', flexShrink: 0 }}>
                           <img
-                            src={images[i]}
-                            alt={item.title}
+                            src={item.image}
+                            alt=""
                             loading="lazy"
                             style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                           />
@@ -98,15 +88,13 @@ export default function Rescue() {
                         </div>
                         {/* Content */}
                         <div className="no-radius" style={{ background: 'rgba(255,255,255,0.03)', padding: '1.5rem', flex: 1, borderTop: '2px solid rgba(0,180,216,0.4)' }}>
-                          <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: '1.4rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#fff', marginBottom: '0.75rem' }}>{item.title}</h3>
-                          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', lineHeight: 1.75, marginBottom: 0 }}>{item.text}</p>
+                          <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, fontSize: '1.4rem', textTransform: 'uppercase', letterSpacing: '0.06em', color: '#fff', marginBottom: '0.75rem' }}>{tr(item.title)}</h3>
+                          <p style={{ color: 'rgba(255,255,255,0.6)', fontSize: '0.9rem', lineHeight: 1.75, marginBottom: 0 }}>{tr(item.text)}</p>
                         </div>
                       </div>
                     </div>
                   ))}
                 </div>
-              );
-            })()}
         </div>
       </section>
 

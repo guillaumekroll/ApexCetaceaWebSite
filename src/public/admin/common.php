@@ -3,10 +3,12 @@ declare(strict_types=1);
 require __DIR__ . '/../api/inc/bootstrap.php';
 require __DIR__ . '/../api/inc/images.php';
 
+require __DIR__ . '/../api/inc/richtext.php';
+
 header('X-Frame-Options: DENY');
 header('X-Content-Type-Options: nosniff');
 header('X-Robots-Tag: noindex');
-header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
+header("Content-Security-Policy: default-src 'none'; img-src 'self'; style-src 'self'; script-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'");
 header('Cache-Control: no-store');
 
 set_exception_handler(function (Throwable $e): void {

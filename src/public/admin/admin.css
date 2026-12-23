@@ -42,3 +42,9 @@ button.delete { background: #ff6b6b; }
 .thumb img { width: 100%; height: 100%; object-fit: contain; }
 .preview { max-width: 220px; max-height: 220px; background: #fff; border-radius: 8px; }
 @media (max-width: 600px) { .rows li { flex-wrap: wrap; } .rows form { width: 100%; } }
+.rich-toolbar { display: flex; flex-wrap: wrap; gap: .35rem; margin: .5rem 0; }
+.rich-toolbar button { padding: .3rem .7rem; background: #262626; color: #fff; font-size: .85rem; font-weight: 400; border-radius: 6px; }
+.rich-editor { min-height: 220px; padding: .75rem 1rem; background: #0d0d0d; border: 1px solid rgba(255,255,255,.25); border-radius: 8px; line-height: 1.7; overflow-wrap: anywhere; }
+.rich-editor blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid var(--accent); }
+summary { cursor: pointer; }
+[hidden] { display: none !important; }
