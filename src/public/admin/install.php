@@ -27,11 +27,11 @@ if (is_post()) {
 page_start('Installation');
 error_box($error);
 ?>
-<form method="post" class="card narrow">
+<form method="post" class="auth-form">
   <?= csrf_field() ?>
-  <label>Code d'installation <input type="password" name="token" required autocomplete="off"></label>
-  <label>Votre e-mail <input type="email" name="email" value="<?= e(post('email')) ?>" required autocomplete="username"></label>
-  <label>Mot de passe <small>12 caractères minimum</small><input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
+  <label class="field"><span>Code d'installation</span><input type="password" name="token" required autocomplete="off"></label>
+  <label class="field"><span>Votre e-mail</span><input type="email" name="email" value="<?= e(post('email')) ?>" required autocomplete="username"></label>
+  <label class="field"><span>Mot de passe</span><small>12 caractères minimum</small><input type="password" name="password" required minlength="12" autocomplete="new-password"></label>
   <button>Installer</button>
 </form>
-</main></body></html>
+<?php page_end();

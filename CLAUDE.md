@@ -41,7 +41,7 @@ React 19, Vite 7, react-router 7 (`BrowserRouter`, adresses classiques), i18next
 | `public/api/content.php`, `article.php` | API publique, lecture seule |
 | `public/api/inc/richtext.php` | Nettoie le HTML des articles à l'enregistrement (liste blanche de balises) |
 | `public/api/inc/modules.php` | **Définition des modules** : tables, formulaires et API en découlent |
-| `public/admin/` | Back-office PHP sans framework : connexion, liste, édition, comptes |
+| `public/admin/` | Back-office PHP sans framework. `index.php` = logique, `view.php` = affichage et icônes, `admin.css`, `admin.js` = onglets de langue, éditeur, aperçus |
 | `public/uploads/` | Images envoyées, converties en WebP (1600px + miniature 480px). Hors Git |
 | `src/pages/` | Une page par fichier, beaucoup de styles inline |
 | `src/locales/{fr,en,es,de}.json` | Presque tous les textes, **et les données** (chiffres, équipe, cartes, galerie) |
@@ -104,6 +104,9 @@ Après la mise en ligne : vérifier `/en/rescue`, une adresse inconnue (404) et 
 - [x] Hébergeur ajouté aux mentions légales
 - [x] Débordements vérifiés sur toutes les pages, 4 langues, de 320 à 1920px (navigateur simulé)
 - [ ] Vérification sur de vrais téléphones et tablettes
+
+### Habillage du back-office — refait le 23 décembre 2026
+Menu latéral par page du site, onglets de langue avec repère des traductions manquantes, aperçu des images. PHP conservé : shadcn/ui a été écarté (il aurait fallu tout refaire en React).
 
 ### Choix faits par défaut, à confirmer
 - Page nommée « Membres » ; API sur le même hébergement que le site

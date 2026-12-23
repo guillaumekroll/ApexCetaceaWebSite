@@ -2,11 +2,13 @@
 // Description des modules éditables. Tout en découle : tables, formulaires d'admin et API.
 // Types : text, i18n, i18n_long, i18n_rich, url, bool, select, image, date, slug.
 // Chaque table a en plus : id, position (ordre d'affichage), visible.
-// Options d'un module : « name » = champ servant de titre dans la liste, « order » = tri imposé (sinon manuel).
+// Options d'un module : « group » et « icon » = menu du back-office (icônes dans admin/view.php), « name » = champ servant de titre dans la liste, « order » = tri imposé (sinon manuel).
 // Champ « private » : jamais envoyé par l'API publique.
 const MODULES = [
     'stats' => [
         'title' => 'Chiffres',
+        'group' => 'Général',
+        'icon'  => 'chart',
         'name'  => 'label',
         'help'  => 'Un chiffre modifié ici change sur toutes les pages cochées, dans toutes les langues.',
         'fields' => [
@@ -20,7 +22,10 @@ const MODULES = [
     ],
     'partners' => [
         'title' => 'Partenaires',
+        'group' => 'Général',
+        'icon'  => 'link',
         'name'  => 'name',
+        'help'  => 'Les cases à cocher de chaque fiche décident des pages où le partenaire apparaît.',
         'fields' => [
             'name'              => ['type' => 'i18n', 'label' => 'Nom', 'required' => true],
             'logo'              => ['type' => 'image', 'label' => 'Logo'],
@@ -38,7 +43,10 @@ const MODULES = [
     ],
     'members' => [
         'title' => 'Équipage et membres',
+        'group' => 'Général',
+        'icon'  => 'users',
         'name'  => 'name',
+        'help'  => 'Tous les membres sont sur la page Membres ; ceux « À bord » aussi sur Expéditions.',
         'fields' => [
             'name'     => ['type' => 'text', 'label' => 'Nom', 'required' => true],
             'photo'    => ['type' => 'image', 'label' => 'Photo', 'help' => 'Format portrait conseillé'],
@@ -48,7 +56,9 @@ const MODULES = [
         ],
     ],
     'articles' => [
-        'title' => 'Actualités',
+        'title' => 'Articles',
+        'group' => 'Actualités',
+        'icon'  => 'news',
         'name'  => 'title',
         'order' => 'publish_from DESC, id DESC',
         'help'  => 'Un article apparaît sur le site s\'il est « Publié », visible, et entre ses dates de début et de fin.',
@@ -66,7 +76,9 @@ const MODULES = [
         ],
     ],
     'linkedin_posts' => [
-        'title' => 'LinkedIn',
+        'title' => 'Posts LinkedIn',
+        'group' => 'Actualités',
+        'icon'  => 'share',
         'name'  => 'author',
         'help'  => 'Posts mis en avant sur la page Actualités.',
         'fields' => [
@@ -78,8 +90,11 @@ const MODULES = [
         ],
     ],
     'research_cards' => [
-        'title' => 'Recherche : données collectées',
+        'title' => 'Données collectées',
+        'group' => 'Recherche',
+        'icon'  => 'layers',
         'name'  => 'title',
+        'help'  => 'Cartes « Les données collectées » de la page Recherche.',
         'fields' => [
             'title' => ['type' => 'i18n', 'label' => 'Titre', 'required' => true],
             'text'  => ['type' => 'i18n_long', 'label' => 'Texte'],
@@ -87,7 +102,9 @@ const MODULES = [
         ],
     ],
     'publications' => [
-        'title' => 'Recherche : publications',
+        'title' => 'Publications',
+        'group' => 'Recherche',
+        'icon'  => 'book',
         'name'  => 'title',
         'help'  => 'Tant que la liste est vide, le site affiche « À venir ».',
         'fields' => [
@@ -99,16 +116,22 @@ const MODULES = [
         ],
     ],
     'certifications' => [
-        'title' => 'Sauvetage : équipe certifiée',
+        'title' => 'Équipe certifiée',
+        'group' => 'Sauvetage',
+        'icon'  => 'award',
         'name'  => 'title',
+        'help'  => 'Cartes « Une équipe certifiée » de la page Sauvetage.',
         'fields' => [
             'title' => ['type' => 'i18n', 'label' => 'Titre', 'required' => true],
             'text'  => ['type' => 'i18n_long', 'label' => 'Texte'],
         ],
     ],
     'interventions' => [
-        'title' => 'Sauvetage : interventions',
+        'title' => 'Interventions',
+        'group' => 'Sauvetage',
+        'icon'  => 'buoy',
         'name'  => 'title',
+        'help'  => 'Cartes « Interventions marquantes » de la page Sauvetage.',
         'fields' => [
             'title' => ['type' => 'i18n', 'label' => 'Titre', 'required' => true],
             'text'  => ['type' => 'i18n_long', 'label' => 'Texte'],
@@ -116,8 +139,11 @@ const MODULES = [
         ],
     ],
     'gallery' => [
-        'title' => 'Sensibilisation : galerie',
+        'title' => 'Galerie',
+        'group' => 'Sensibilisation',
+        'icon'  => 'image',
         'name'  => 'caption',
+        'help'  => 'Photos « Nos actions en images » de la page Sensibilisation.',
         'fields' => [
             'image'   => ['type' => 'image', 'label' => 'Image', 'required' => true],
             'caption' => ['type' => 'i18n', 'label' => 'Légende', 'help' => 'Facultatif'],
