@@ -1,5 +1,6 @@
 import { HashRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { useEffect } from 'react';
+import ContentProvider from './content/ContentProvider';
 import './i18n';
 import './styles/custom.scss';
 
@@ -14,6 +15,7 @@ import Rescue          from './pages/Rescue';
 import Education       from './pages/Education';
 import WhatsOn         from './pages/WhatsOn';
 import Partners        from './pages/Partners';
+import Members         from './pages/Members';
 import Booking         from './pages/Booking';
 import Contact         from './pages/Contact';
 import Legal           from './pages/Legal';
@@ -40,6 +42,7 @@ function AppLayout() {
           <Route path="/sensibilisation"     element={<Education />} />
           <Route path="/actualites"           element={<WhatsOn />} />
           <Route path="/partenaires"          element={<Partners />} />
+          <Route path="/membres"             element={<Members />} />
           <Route path="/reservation"         element={<Booking />} />
           <Route path="/contact"             element={<Contact />} />
           <Route path="/mentions-legales"    element={<Legal />} />
@@ -53,6 +56,7 @@ function AppLayout() {
           <Route path="/en/education"        element={<Education />} />
           <Route path="/en/whats-on"          element={<WhatsOn />} />
           <Route path="/en/partners"          element={<Partners />} />
+          <Route path="/en/members"          element={<Members />} />
           <Route path="/en/booking"          element={<Booking />} />
           <Route path="/en/contact"          element={<Contact />} />
           <Route path="/en/legal-notice"     element={<Legal />} />
@@ -66,6 +70,7 @@ function AppLayout() {
           <Route path="/es/educacion"              element={<Education />} />
           <Route path="/es/actualidad"             element={<WhatsOn />} />
           <Route path="/es/socios"                 element={<Partners />} />
+          <Route path="/es/miembros"         element={<Members />} />
           <Route path="/es/reservar"               element={<Booking />} />
           <Route path="/es/contacto"               element={<Contact />} />
           <Route path="/es/aviso-legal"            element={<Legal />} />
@@ -79,6 +84,7 @@ function AppLayout() {
           <Route path="/de/bildung"                element={<Education />} />
           <Route path="/de/aktuelles"              element={<WhatsOn />} />
           <Route path="/de/partner"                element={<Partners />} />
+          <Route path="/de/mitglieder"       element={<Members />} />
           <Route path="/de/buchen"                 element={<Booking />} />
           <Route path="/de/kontakt"                element={<Contact />} />
           <Route path="/de/impressum"              element={<Legal />} />
@@ -92,7 +98,9 @@ function AppLayout() {
 export default function App() {
   return (
     <HashRouter>
-      <AppLayout />
+      <ContentProvider>
+        <AppLayout />
+      </ContentProvider>
     </HashRouter>
   );
 }

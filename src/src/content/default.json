@@ -1,0 +1,922 @@
+{
+ "stats": [
+  {
+   "value": "20",
+   "unit": "",
+   "label": {
+    "fr": "membres actifs",
+    "en": "active members",
+    "es": "miembros activos",
+    "de": "aktive Mitglieder"
+   },
+   "on_home": 1,
+   "on_research": 0,
+   "on_rescue": 0
+  },
+  {
+   "value": "+1000",
+   "unit": "",
+   "label": {
+    "fr": "heures d'observation en mer",
+    "en": "hours of observation at sea",
+    "es": "horas de observación en el mar",
+    "de": "Stunden Beobachtung auf See"
+   },
+   "on_home": 0,
+   "on_research": 1,
+   "on_rescue": 0
+  },
+  {
+   "value": "+600",
+   "unit": "",
+   "label": {
+    "fr": "animaux identifiés",
+    "en": "animals identified",
+    "es": "animales identificados",
+    "de": "identifizierte Tiere"
+   },
+   "on_home": 1,
+   "on_research": 1,
+   "on_rescue": 0
+  },
+  {
+   "value": "5+",
+   "unit": "",
+   "label": {
+    "fr": "années d'observation continue",
+    "en": "years of continuous observation",
+    "es": "años de observación continua",
+    "de": "Jahre kontinuierlicher Beobachtung"
+   },
+   "on_home": 0,
+   "on_research": 1,
+   "on_rescue": 0
+  },
+  {
+   "value": "34",
+   "unit": "",
+   "label": {
+    "fr": "sauvetages",
+    "en": "rescues",
+    "es": "rescates",
+    "de": "Rettungen"
+   },
+   "on_home": 1,
+   "on_research": 0,
+   "on_rescue": 1
+  },
+  {
+   "value": "17",
+   "unit": "",
+   "label": {
+    "fr": "espèces observées",
+    "en": "species observed",
+    "es": "especies observadas",
+    "de": "beobachtete Arten"
+   },
+   "on_home": 1,
+   "on_research": 1,
+   "on_rescue": 0
+  },
+  {
+   "value": "23",
+   "unit": "",
+   "label": {
+    "fr": "tortues marines",
+    "en": "sea turtles",
+    "es": "tortugas marinas",
+    "de": "Meeresschildkröten"
+   },
+   "on_home": 0,
+   "on_research": 0,
+   "on_rescue": 1
+  },
+  {
+   "value": "8",
+   "unit": "",
+   "label": {
+    "fr": "cétacés",
+    "en": "cetaceans",
+    "es": "cetáceos",
+    "de": "Wale"
+   },
+   "on_home": 0,
+   "on_research": 0,
+   "on_rescue": 1
+  },
+  {
+   "value": "3",
+   "unit": "",
+   "label": {
+    "fr": "phoques",
+    "en": "seals",
+    "es": "focas",
+    "de": "Robben"
+   },
+   "on_home": 0,
+   "on_research": 0,
+   "on_rescue": 1
+  }
+ ],
+ "partners": [
+  {
+   "name": {
+    "fr": "Union européenne"
+   },
+   "logo": "/images/partenaires/01.png",
+   "url": "",
+   "category": "institutions",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Région Nouvelle-Aquitaine"
+   },
+   "logo": "/images/partenaires/02.jpg",
+   "url": "",
+   "category": "institutions",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "MACS"
+   },
+   "logo": "/images/partenaires/03.jpg",
+   "url": "",
+   "category": "institutions",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Ville de Capbreton"
+   },
+   "logo": "/images/partenaires/04.png",
+   "url": "",
+   "category": "institutions",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Port de Capbreton"
+   },
+   "logo": "/images/partenaires/05.png",
+   "url": "",
+   "category": "institutions",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Université Côte d'Azur"
+   },
+   "logo": "/images/partenaires/06.png",
+   "url": "",
+   "category": "science",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Université de Nantes"
+   },
+   "logo": "/images/partenaires/07.png",
+   "url": "",
+   "category": "science",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Université de Pau"
+   },
+   "logo": "/images/partenaires/08.png",
+   "url": "",
+   "category": "science",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Université de La Rochelle"
+   },
+   "logo": "/images/partenaires/09.png",
+   "url": "",
+   "category": "science",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Université de Floride"
+   },
+   "logo": "/images/partenaires/10.png",
+   "url": "",
+   "category": "science",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Université de Bordeaux"
+   },
+   "logo": "/images/partenaires/11.png",
+   "url": "",
+   "category": "science",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Université des Antilles"
+   },
+   "logo": "/images/partenaires/12.png",
+   "url": "",
+   "category": "science",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Observatoire Pelagis"
+   },
+   "logo": "/images/partenaires/37.png",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 1,
+   "operational_label": {
+    "fr": "Observatoire Pelagis",
+    "en": "Observatoire Pelagis",
+    "es": "Observatoire Pelagis",
+    "de": "Observatoire Pelagis"
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "BDMLR — British Divers Marine Life Rescue"
+   },
+   "logo": "/images/partenaires/13.png",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 1,
+   "operational_label": {
+    "fr": "BDMLR – cétacés & pinnipèdes",
+    "en": "BDMLR – cetaceans & pinnipeds",
+    "es": "BDMLR – cetáceos y pinnípedos",
+    "de": "BDMLR – Wale & Flossenfüßer"
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "LWDT — Large Whale Disentanglement Team"
+   },
+   "logo": "/images/partenaires/14.jpg",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 1,
+   "operational_label": {
+    "fr": "LWDT – désenchevêtrement des grands cétacés",
+    "en": "LWDT – large whale disentanglement",
+    "es": "LWDT – desenredo de grandes cetáceos",
+    "de": "LWDT – Befreiung großer Wale"
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Sea Shepherd France"
+   },
+   "logo": "/images/partenaires/15.png",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Aquarium de La Rochelle"
+   },
+   "logo": "/images/partenaires/16.jpg",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Bureaux d'études Aquasearch"
+   },
+   "logo": "/images/partenaires/17.png",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Institut Polytechnique de Paris — ENSTA"
+   },
+   "logo": "/images/partenaires/ensta.jpg",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Bureau d'études Biotope"
+   },
+   "logo": "/images/partenaires/biotope.png",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Office français de la Biodiversité (OFB)"
+   },
+   "logo": "/images/partenaires/ofb.jpg",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Association AL LARK"
+   },
+   "logo": "/images/partenaires/18.png",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 1,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Association Save La Mermaid"
+   },
+   "logo": "/images/partenaires/19.png",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Association Les Voiles s'en mêlent"
+   },
+   "logo": "/images/partenaires/20.svg",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Planet Sporting Club — fonds de dotation"
+   },
+   "logo": "/images/partenaires/21.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Nomads Surfing"
+   },
+   "logo": "/images/partenaires/22.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Be Cause"
+   },
+   "logo": "/images/partenaires/be-cause.webp",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Centre de plongée Les Aquanautes"
+   },
+   "logo": "/images/partenaires/23.jpg",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Collège Jean Rostand Capbreton"
+   },
+   "logo": "/images/partenaires/24.png",
+   "url": "",
+   "category": "education",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Efflorescence — Maternelle, Primaire et Collège"
+   },
+   "logo": "/images/partenaires/25.png",
+   "url": "",
+   "category": "education",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Joe & Jo"
+   },
+   "logo": "/images/partenaires/26.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Hossegor Villas"
+   },
+   "logo": "/images/partenaires/27.svg",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "70 Hectares et l'Océan"
+   },
+   "logo": "/images/partenaires/70hectares.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Chipiron Shop & Surfschool"
+   },
+   "logo": "/images/partenaires/29.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "VOITED"
+   },
+   "logo": "/images/partenaires/30.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Quiksilver France & Quiksilver Festival"
+   },
+   "logo": "/images/partenaires/31.svg",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Orca Tecnic"
+   },
+   "logo": "/images/partenaires/32.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Moken Organic Eyewear"
+   },
+   "logo": "/images/partenaires/33.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "OLATU — Jus et boissons bio"
+   },
+   "logo": "/images/partenaires/34.jpg",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Volt Café & Brûlerie"
+   },
+   "logo": "/images/partenaires/35.png",
+   "url": "",
+   "category": "partenaires",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "Stop THT 40"
+   },
+   "logo": "/images/partenaires/36.jpg",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 0,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 1
+  },
+  {
+   "name": {
+    "fr": "RTMAE – carte verte tortues marines",
+    "en": "RTMAE – sea turtle green card",
+    "es": "RTMAE – tarjeta verde tortugas marinas",
+    "de": "RTMAE – Grüne Karte Meeresschildkröten"
+   },
+   "logo": "",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 1,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 0
+  },
+  {
+   "name": {
+    "fr": "Associations & centres de soins régionaux",
+    "en": "Regional associations & care centres",
+    "es": "Asociaciones y centros de cuidados regionales",
+    "de": "Regionale Verbände und Pflegezentren"
+   },
+   "logo": "",
+   "url": "",
+   "category": "associations",
+   "subcategory": {
+    "fr": ""
+   },
+   "is_scientific": 0,
+   "is_operational": 1,
+   "operational_label": {
+    "fr": ""
+   },
+   "on_partners_page": 0
+  }
+ ],
+ "members": [
+  {
+   "name": "Clément",
+   "photo": "/images/team-clement.jpg",
+   "role": {
+    "fr": "Comportementaliste animalier & Skipper",
+    "en": "Animal Behaviourist & Skipper",
+    "es": "Etólogo y patrón",
+    "de": "Verhaltensforscher und Skipper"
+   },
+   "bio": {
+    "fr": "Comportementaliste animalier avec plus de 15 ans d'expériences auprès des cétacés.",
+    "en": "Animal behaviourist with over 15 years of experience with cetaceans.",
+    "es": "Etólogo con más de 15 años de experiencia con cetáceos.",
+    "de": "Verhaltensforscher mit über 15 Jahren Erfahrung mit Walen und Delfinen."
+   },
+   "on_board": 1
+  },
+  {
+   "name": "Leyna",
+   "photo": "/images/team-leyna.jpg",
+   "role": {
+    "fr": "Skipper",
+    "en": "Skipper",
+    "es": "Patrona",
+    "de": "Skipperin"
+   },
+   "bio": {
+    "fr": "Skipper spécialisée dans l'approche de mammifère marins.",
+    "en": "Skipper specialised in approaching marine mammals.",
+    "es": "Patrona especializada en el acercamiento a mamíferos marinos.",
+    "de": "Skipperin mit Spezialisierung auf die Annäherung an Meeressäuger."
+   },
+   "on_board": 1
+  },
+  {
+   "name": "Ella",
+   "photo": "/images/team-ella.jpg",
+   "role": {
+    "fr": "Biologiste marine",
+    "en": "Marine Biologist",
+    "es": "Bióloga marina",
+    "de": "Meeresbiologin"
+   },
+   "bio": {
+    "fr": "Diplomée spécialisée dans les aires marines protégées et les mammifères marins.",
+    "en": "Graduate specialised in marine protected areas and marine mammals.",
+    "es": "Titulada especializada en áreas marinas protegidas y mamíferos marinos.",
+    "de": "Absolventin mit Schwerpunkt Meeresschutzgebiete und Meeressäuger."
+   },
+   "on_board": 1
+  }
+ ]
+}

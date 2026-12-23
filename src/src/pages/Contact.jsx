@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import PageHero from '../components/ui/PageHero';
 
 export default function Contact() {
   const { t } = useTranslation();
@@ -24,13 +25,10 @@ export default function Contact() {
 
   return (
     <>
-      <section style={{ position: 'relative', height: '40vh', minHeight: '280px', display: 'flex', alignItems: 'flex-end', overflow: 'hidden' }}>
-        <div style={{ position: 'absolute', inset: 0, backgroundImage: 'url(/images/hero-bg.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
-        <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(to top, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.05) 100%)' }} />
-        <div className="container pb-5" style={{ position: 'relative', zIndex: 1 }}>
-          <h1 className="section-title" style={{ fontSize: 'clamp(2rem,4.8vw,4rem)' }}>{t('contact.hero.title')}</h1>
-        </div>
-      </section>
+      <PageHero
+        title={t('contact.hero.title')}
+        image="/images/hero-bg.jpg"
+      />
 
       <section className="section section-dark">
         <div className="container">

@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { usePath } from '../../paths';
+
+const PRESS_URL = 'https://drive.google.com/drive/folders/1USfIMhn2j4hDB4uXV_gYLDqFC6RQgfwG?usp=sharing';
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
+  const path = usePath();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [whatsOpen, setWhatsOpen] = useState(false);
@@ -79,11 +83,27 @@ export default function Navbar() {
   const links = linksMap[lang] || linksMap.fr;
 
   const bookingPath  = { fr: '/reservation',  en: '/en/booking',  es: '/es/reservar',   de: '/de/buchen' };
-  const whatsOnPath  = { fr: '/actualites',   en: '/en/whats-on', es: '/es/actualidad',  de: '/de/aktuelles' };
-  const partnersPath = { fr: '/partenaires',  en: '/en/partners', es: '/es/socios',      de: '/de/partner' };
+
+  const whatsPages = [
+    { key: 'news',     to: path('whatsOn') },
+    { key: 'members',  to: path('members') },
+    { key: 'partners', to: path('partners') },
+  ];
+  const whatsLinks = (style) => (
+    <>
+      {whatsPages.map(({ key, to }) => (
+        <li key={key}><Link to={to} className="nav-link" style={style}>{t(`nav.links.${key}`)}</Link></li>
+      ))}
+      <li>
+        <a href={PRESS_URL} target="_blank" rel="noopener noreferrer" className="nav-link" style={style}>
+          {t('nav.links.press')}
+        </a>
+      </li>
+    </>
+  );
 
   return (
-    <nav className={`navbar navbar-apex navbar-expand-lg${scrolled ? ' scrolled' : ''}`}>
+    <nav className={`navbar navbar-apex navbar-expand-xl${scrolled ? ' scrolled' : ''}`}>
       <div className="container">
         {/* Brand */}
         <Link className="navbar-brand" to={prefix || '/'}>
@@ -93,7 +113,7 @@ export default function Navbar() {
         {/* CTA mobile (toujours visible) */}
         <Link
           to={bookingPath[lang] || '/reservation'}
-          className="btn btn-primary btn-sm d-lg-none me-2"
+          className="btn btn-primary btn-sm d-xl-none ms-auto me-2"
           style={{ whiteSpace: 'nowrap' }}
         >
           {t('nav.cta')}
@@ -141,70 +161,34 @@ export default function Navbar() {
             <li className="nav-item" ref={whatsRef} style={{ position: 'relative' }}>
               <button
                 onClick={() => setWhatsOpen(o => !o)}
-                className={`nav-link${[whatsOnPath[lang], partnersPath[lang]].includes(location.pathname) ? ' active' : ''}`}
+                className={`nav-link${whatsPages.some(p => p.to === location.pathname) ? ' active' : ''}`}
                 style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.3rem' }}
               >
                 What's On
                 <span style={{ fontSize: '0.6rem', transition: 'transform 0.2s', display: 'inline-block', transform: whatsOpen ? 'rotate(180deg)' : 'rotate(0deg)' }}>▼</span>
               </button>
 
-              {/* Desktop dropdown */}
+              {/* Ordinateur : au clic */}
               {whatsOpen && (
-                <ul className="d-none d-lg-block" style={{
+                <ul className="d-none d-xl-block" style={{
                   position: 'absolute', top: '100%', left: '50%', transform: 'translateX(-50%)',
                   background: '#0d0d0d', border: '1px solid rgba(255,255,255,0.1)',
                   listStyle: 'none', padding: '0.5rem 0', margin: 0, minWidth: '160px', zIndex: 9999,
                 }}>
-                  <li>
-                    <Link to={whatsOnPath[lang]} className="nav-link" style={{ padding: '0.5rem 1.2rem', display: 'block', whiteSpace: 'nowrap' }}>
-                      Actu
-                    </Link>
-                  </li>
-                  <li>
-                    <Link to={partnersPath[lang]} className="nav-link" style={{ padding: '0.5rem 1.2rem', display: 'block', whiteSpace: 'nowrap' }}>
-                      Partenaires
-                    </Link>
-                  </li>
-                  <li>
-                    <a
-                      href="https://drive.google.com/drive/folders/1USfIMhn2j4hDB4uXV_gYLDqFC6RQgfwG?usp=sharing"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="nav-link"
-                      style={{ padding: '0.5rem 1.2rem', display: 'block', whiteSpace: 'nowrap' }}
-                    >
-                      Dossier de presse
-                    </a>
-                  </li>
+                  {whatsLinks({ padding: '0.5rem 1.2rem', display: 'block' })}
                 </ul>
               )}
 
               {/* Mobile : toujours visible */}
-              <ul className="d-lg-none" style={{ listStyle: 'none', padding: '0 0 0 1rem', margin: 0 }}>
-                <li>
-                  <Link to={whatsOnPath[lang]} className="nav-link" style={{ padding: '0.35rem 0' }}>Actu</Link>
-                </li>
-                <li>
-                  <Link to={partnersPath[lang]} className="nav-link" style={{ padding: '0.35rem 0' }}>Partenaires</Link>
-                </li>
-                <li>
-                  <a
-                    href="https://drive.google.com/drive/folders/1USfIMhn2j4hDB4uXV_gYLDqFC6RQgfwG?usp=sharing"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="nav-link"
-                    style={{ padding: '0.35rem 0' }}
-                  >
-                    Dossier de presse
-                  </a>
-                </li>
+              <ul className="d-xl-none" style={{ listStyle: 'none', padding: '0 0 0 1rem', margin: 0 }}>
+                {whatsLinks({ padding: '0.35rem 0' })}
               </ul>
             </li>
           </ul>
 
           <div className="d-flex align-items-center gap-2">
             {/* Lang switcher */}
-            <div className="d-flex align-items-center flex-wrap gap-1">
+            <div className="d-flex align-items-center gap-1">
               {['fr', 'en', 'es', 'de'].map((l, i, arr) => (
                 <span key={l} className="d-flex align-items-center">
                   <button className={`lang-btn${lang === l ? ' active' : ''}`} onClick={() => switchLang(l)}>
@@ -218,7 +202,7 @@ export default function Navbar() {
             {/* CTA desktop */}
             <Link
               to={bookingPath[lang] || '/reservation'}
-              className="btn btn-primary btn-sm ms-2 d-none d-lg-inline-flex"
+              className="btn btn-primary btn-sm ms-2 d-none d-xl-inline-flex"
               style={{ whiteSpace: 'nowrap' }}
             >
               {t('nav.cta')}

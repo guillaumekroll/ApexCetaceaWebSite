@@ -1,0 +1,5 @@
+# Images envoyées depuis le back-office : seules les images .webp sont servies.
+Options -Indexes
+<FilesMatch "(?<!\.webp)$">
+  Require all denied
+</FilesMatch>

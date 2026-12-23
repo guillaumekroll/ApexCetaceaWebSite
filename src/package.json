@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "vite build && node -e \"fs.copyFileSync('src/content/default.json', 'dist/api/inc/seed.json')\"",
     "lint": "eslint .",
     "preview": "vite preview"
   },

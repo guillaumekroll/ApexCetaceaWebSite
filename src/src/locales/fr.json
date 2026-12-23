@@ -8,12 +8,18 @@
       "education": "Sensibilisation",
       "whatsOn": "What's On",
       "booking": "Réserver",
-      "contact": "Contact"
+      "contact": "Contact",
+      "news": "Actu",
+      "partners": "Partenaires",
+      "members": "Membres",
+      "press": "Dossier de presse"
     },
     "cta": "Réserver",
-    "lang": { "fr": "FR", "en": "EN" }
+    "lang": {
+      "fr": "FR",
+      "en": "EN"
+    }
   },
-
   "home": {
     "hero": {
       "title": "Immersion dans l'univers des cétacés",
@@ -23,11 +29,7 @@
       "scroll": "Découvrir"
     },
     "stats": {
-      "label": "Chiffres clés",
-      "members": { "value": "20", "label": "membres actifs" },
-      "animals": { "value": "+600", "label": "animaux identifiés" },
-      "rescues": { "value": "34", "label": "sauvetages" },
-      "species": { "value": "17", "label": "espèces observées" }
+      "label": "Chiffres clés"
     },
     "pillars": {
       "label": "Nos missions",
@@ -66,7 +68,6 @@
       "role": "Fondateur, Directeur"
     }
   },
-
   "expeditions": {
     "hero": {
       "title": "Nos expéditions en mer",
@@ -126,29 +127,10 @@
       }
     },
     "team": {
-      "title": "Notre équipe",
+      "title": "Notre équipage",
       "subtitle": "Une équipe passionnée et expérimentée",
       "text": "Notre équipe scientifique est engagée dans la protection des cétacés. Leur approche combine expertise scientifique, respect des animaux et passion du partage.",
-      "members": [
-        {
-          "name": "Clément",
-          "role": "Comportementaliste animalier & Skipper",
-          "bio": "Comportementaliste animalier avec plus de 15 ans d'expériences auprès des cétacés.",
-          "photo": "/images/team-clement.jpg"
-        },
-        {
-          "name": "Leyna",
-          "role": "Skipper",
-          "bio": "Skipper spécialisée dans l'approche de mammifère marins.",
-          "photo": "/images/team-leyna.jpg"
-        },
-        {
-          "name": "Ella",
-          "role": "Biologiste marine",
-          "bio": "Diplomée spécialisée dans les aires marines protégées et les mammifères marins.",
-          "photo": "/images/team-ella.jpg"
-        }
-      ]
+      "seeAll": "Voir nos autres membres"
     },
     "faq": {
       "title": "FAQ",
@@ -200,10 +182,15 @@
       }
     }
   },
-
   "research": {
-    "hero": { "title": "Recherche Scientifique", "subtitle": "Comprendre pour mieux protéger" },
-    "mission": { "title": "Notre objectif", "text": "Produire des données utiles pour la conservation, enrichir la connaissance scientifique, et contribuer à une approche plus respectueuse des océans.\n\n Pour Apex Cetacea la recherche n’est pas un simple volet de nos activités : c’est le cœur de notre engagement. \n\n Nous étudions les cétacés dans leur environnement naturel, afin de mieux comprendre leurs comportements, leurs déplacements, leurs interactions sociales et les pressions auxquelles ils sont exposés." },
+    "hero": {
+      "title": "Recherche Scientifique",
+      "subtitle": "Comprendre pour mieux protéger"
+    },
+    "mission": {
+      "title": "Notre objectif",
+      "text": "Produire des données utiles pour la conservation, enrichir la connaissance scientifique, et contribuer à une approche plus respectueuse des océans.\n\n Pour Apex Cetacea la recherche n’est pas un simple volet de nos activités : c’est le cœur de notre engagement. \n\n Nous étudions les cétacés dans leur environnement naturel, afin de mieux comprendre leurs comportements, leurs déplacements, leurs interactions sociales et les pressions auxquelles ils sont exposés."
+    },
     "nav": {
       "data": "Les données collectées",
       "partners": "Partenaires & contributions",
@@ -244,18 +231,7 @@
         "Des projets d'analyse acoustique",
         "Des travaux de recherche menés en interne et en collaboration avec des chercheurs"
       ],
-      "ctaObs": "En savoir plus sur notre zone d'observation",
-      "list": [
-        "Université Côte d'Azur",
-        "Université de Nantes",
-        "Université de Pau",
-        "Université de La Rochelle",
-        "Université de Bordeaux",
-        "Université des Antilles",
-        "Université de Floride",
-        "Bureau d’études Aquasearch",
-        "Association Al Lark"
-      ]
+      "ctaObs": "En savoir plus sur notre zone d'observation"
     },
     "results": {
       "title": "Résultats & publications",
@@ -263,15 +239,6 @@
         "title": "Publications / communications scientifiques",
         "items": [
           "À venir — nos travaux en cours de finalisation"
-        ]
-      },
-      "stats": {
-        "title": "Données clés",
-        "items": [
-          { "value": "+1000", "label": "heures d'observation en mer" },
-          { "value": "+600", "label": "individus identifiés" },
-          { "value": "5+", "label": "années d'observation continue" },
-          { "value": "17", "label": "espèces observées" }
         ]
       },
       "highlights": {
@@ -304,7 +271,6 @@
       }
     }
   },
-
   "observation": {
     "meta": {
       "title": "Zone d'observation | Apex Cetacea",
@@ -329,18 +295,38 @@
       "magnet": {
         "title": "Un aimant à cétacés",
         "intro": "Le Gouf attire les mammifères marins pour :",
-        "reasons": ["Se nourrir","Se reproduire, mettre bas" , "Se reposer","Migrer"],
+        "reasons": [
+          "Se nourrir",
+          "Se reproduire, mettre bas",
+          "Se reposer",
+          "Migrer"
+        ],
         "result": ""
       }
     },
     "species": {
       "title": "Espèces fréquemment observées",
       "items": [
-        { "name": "Dauphin commun", "frequency": "Fréquent" },
-        { "name": "Dauphin bleu et blanc", "frequency": "Fréquent" },
-        { "name": "Grand dauphin", "frequency": "Régulier" },
-        { "name": "Globicéphale noir", "frequency": "Régulier" },
-        { "name": "Autres espèces migratrices", "frequency": "Saisonnier" }
+        {
+          "name": "Dauphin commun",
+          "frequency": "Fréquent"
+        },
+        {
+          "name": "Dauphin bleu et blanc",
+          "frequency": "Fréquent"
+        },
+        {
+          "name": "Grand dauphin",
+          "frequency": "Régulier"
+        },
+        {
+          "name": "Globicéphale noir",
+          "frequency": "Régulier"
+        },
+        {
+          "name": "Autres espèces migratrices",
+          "frequency": "Saisonnier"
+        }
       ]
     },
     "science": {
@@ -355,7 +341,6 @@
       "cta": "Réserver une expédition"
     }
   },
-
   "rescue": {
     "meta": {
       "title": "Sauvetage marin | Apex Cetacea",
@@ -366,14 +351,6 @@
       "subtitle": "Notre engagement : intervenir, protéger, sauver",
       "description": "Au-delà de l'observation et de la recherche, l'équipe Apex Cetacea est formée, certifiée et mobilisée pour intervenir auprès d'animaux marins en détresse.",
       "cta": "Découvrez nos actions"
-    },
-    "stats": {
-      "items": [
-        { "value": "34", "label": "sauvetages recensés" },
-        { "value": "23", "label": "tortues marines" },
-        { "value": "8",  "label": "cétacés" },
-        { "value": "3",  "label": "phoques" }
-      ]
     },
     "certifications": {
       "title": "Une équipe certifiée & reconnue",
@@ -433,12 +410,10 @@
     "network": {
       "title": "Un réseau partenaire opérationnel",
       "intro": "Notre travail s'inscrit dans un écosystème de partenaires officiels :",
-      "partners": ["Observatoire Pelagis", "BDMLR – cétacés & pinnipèdes", "RTMAE – carte verte tortues marines", "LWDT – désenchevêtrement des grands cétacés", "Associations & centres de soins régionaux"],
       "text": "Chaque intervention génère des données biologiques précieuses, ensuite transmises aux réseaux nationaux pour alimenter la recherche sur les causes d'échouages, les impacts humains, les pathologies, les migrations et les statistiques long terme."
     },
     "cta": "Soutenir nos missions"
   },
-
   "education": {
     "meta": {
       "title": "Sensibilisation | Apex Cetacea",
@@ -496,14 +471,38 @@
     "carousel": {
       "title": "Nos actions en images",
       "slides": [
-        { "src": "/images/education-carousel-1.jpg", "caption": "" },
-        { "src": "/images/education-carousel-2.jpg", "caption": "" },
-        { "src": "/images/education-carousel-3.jpg", "caption": "" },
-        { "src": "/images/education-carousel-4.jpg", "caption": "" },
-        { "src": "/images/education-carousel-5.jpg", "caption": "" },
-        { "src": "/images/education-carousel-6.jpg", "caption": "" },
-        { "src": "/images/education-carousel-7.jpg", "caption": "" },
-        { "src": "/images/education-carousel-8.jpg", "caption": "" }
+        {
+          "src": "/images/education-carousel-1.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/images/education-carousel-2.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/images/education-carousel-3.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/images/education-carousel-4.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/images/education-carousel-5.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/images/education-carousel-6.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/images/education-carousel-7.jpg",
+          "caption": ""
+        },
+        {
+          "src": "/images/education-carousel-8.jpg",
+          "caption": ""
+        }
       ]
     },
     "cta": {
@@ -513,16 +512,19 @@
       "ctaContact": "Nous contacter"
     }
   },
-
   "whatsOn": {
-    "hero": { "title": "Nos actualités", "subtitle": "Actualités et récits récents" },
+    "hero": {
+      "title": "Nos actualités",
+      "subtitle": "Actualités et récits récents"
+    },
     "readMore": "Lire la suite",
     "backToList": "Retour aux actualités",
     "noArticles": "Aucune actualité pour le moment."
   },
-
   "booking": {
-    "hero": { "title": "Réserver une expédition" },
+    "hero": {
+      "title": "Réserver une expédition"
+    },
     "intro": "Remplissez le formulaire ci-dessous et nous vous recontacterons au plus vite.",
     "form": {
       "firstname": "Prénom",
@@ -536,22 +538,45 @@
       "success": "Votre demande a bien été envoyée. Nous vous recontacterons au plus vite.",
       "error": "Une erreur est survenue. Veuillez réessayer ou nous contacter par email."
     },
-    "gift": { "title": "Bon cadeau", "text": "Offrez une expédition Apex Cetacea à vos proches.", "cta": "Commander un bon cadeau" },
+    "gift": {
+      "title": "Bon cadeau",
+      "text": "Offrez une expédition Apex Cetacea à vos proches.",
+      "cta": "Commander un bon cadeau"
+    },
     "faq": {
       "title": "FAQ",
       "items": [
-        { "q": "Quelle est la durée d'une expédition ?", "a": "Une expédition dure environ 6 heures." },
-        { "q": "Y a-t-il un âge minimum ?", "a": "Les enfants à partir de 6 ans sont acceptés, accompagnés d'un adulte." },
-        { "q": "Que se passe-t-il en cas de mauvais temps ?", "a": "La sortie peut être annulée ou reportée selon les conditions météo. Vous serez prévenus la veille." },
-        { "q": "Que dois-je apporter ?", "a": "Des vêtements chauds, des chaussures antidérapantes, crème solaire et médicaments contre le mal de mer si nécessaire." },
-        { "q": "Comment annuler ma réservation ?", "a": "Les annulations sont acceptées jusqu'à 48h avant la sortie. Au-delà, des frais peuvent s'appliquer." }
+        {
+          "q": "Quelle est la durée d'une expédition ?",
+          "a": "Une expédition dure environ 6 heures."
+        },
+        {
+          "q": "Y a-t-il un âge minimum ?",
+          "a": "Les enfants à partir de 6 ans sont acceptés, accompagnés d'un adulte."
+        },
+        {
+          "q": "Que se passe-t-il en cas de mauvais temps ?",
+          "a": "La sortie peut être annulée ou reportée selon les conditions météo. Vous serez prévenus la veille."
+        },
+        {
+          "q": "Que dois-je apporter ?",
+          "a": "Des vêtements chauds, des chaussures antidérapantes, crème solaire et médicaments contre le mal de mer si nécessaire."
+        },
+        {
+          "q": "Comment annuler ma réservation ?",
+          "a": "Les annulations sont acceptées jusqu'à 48h avant la sortie. Au-delà, des frais peuvent s'appliquer."
+        }
       ]
     },
-    "conditions": { "title": "Conditions générales", "cta": "Télécharger les conditions (PDF)" }
+    "conditions": {
+      "title": "Conditions générales",
+      "cta": "Télécharger les conditions (PDF)"
+    }
   },
-
   "contact": {
-    "hero": { "title": "Nous contacter" },
+    "hero": {
+      "title": "Nous contacter"
+    },
     "form": {
       "firstname": "Prénom",
       "lastname": "Nom",
@@ -563,9 +588,9 @@
       "error": "Une erreur est survenue. Veuillez réessayer."
     }
   },
-
-  "legal": { "title": "Mentions légales" },
-
+  "legal": {
+    "title": "Mentions légales"
+  },
   "footer": {
     "tagline": "Immersion totale dans l'univers des cétacés",
     "links": {
@@ -575,16 +600,18 @@
       "observation": "Zone d'Observation",
       "rescue": "Sauvetage",
       "education": "Sensibilisation",
-      "actu": "Actualités",
+      "actu": "Actu",
       "partners": "Partenaires",
       "booking": "Réserver",
       "contact": "Contact",
-      "legal": "Mentions légales"
+      "legal": "Mentions légales",
+      "members": "Membres"
     },
-    "social": { "title": "Suivez-nous" },
+    "social": {
+      "title": "Suivez-nous"
+    },
     "copyright": "© 2026 Apex Cetacea. Tous droits réservés."
   },
-
   "location": {
     "label": "Nous trouver",
     "title": " Port de Capbreton",
@@ -593,7 +620,6 @@
     "openMaps": "Ouvrir dans Google Maps",
     "directions": "Itinéraire"
   },
-
   "common": {
     "required": "Champ obligatoire",
     "loading": "Chargement...",
@@ -601,5 +627,16 @@
     "learnMore": "En savoir plus",
     "donate": "Faire un don",
     "bookNow": "Réserver"
+  },
+  "members": {
+    "title": "Nos membres",
+    "description": "Celles et ceux qui font vivre l'association, en mer comme à terre.",
+    "onBoard": "À bord"
+  },
+  "partners": {
+    "title": "Partenaires",
+    "description": "Ils nous font confiance et soutiennent nos missions d'observation, de recherche et de sauvetage.",
+    "scientific": "Partenaires scientifiques",
+    "general": "Partenaires généraux"
   }
 }

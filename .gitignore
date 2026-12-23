@@ -21,3 +21,12 @@ resaviewer.php
 
 # Matériel brut
 INFOS/
+
+# Notes locales
+CLAUDE.local.md
+
+# Back-office : accès MySQL, images envoyées, copie de src/content/default.json
+src/public/api/inc/config.php
+src/public/api/inc/seed.json
+src/public/uploads/*
+!src/public/uploads/.htaccess
